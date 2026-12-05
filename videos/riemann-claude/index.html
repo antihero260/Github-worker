@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="fr" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-800.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "JB Mono"; src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #080B1A; }
+      #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+      #camera, #pousse { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .plein, .raccord, .scene { position: absolute; inset: 0; }
+      .scene { opacity: 0; }
+      #fond-sombre { background: radial-gradient(ellipse 60% 55% at 50% 50%, #1B2A6B 0%, #0D1230 45%, #080B1A 100%); opacity: 0; }
+      #soie { position: absolute; left: -300px; top: -250px; width: 2600px; height: 1700px; }
+      #fond-bleu { background: radial-gradient(ellipse 70% 70% at 45% 40%, #3653CC 0%, #2645B6 40%, #1C3AAA 70%, #183396 100%); opacity: 0; }
+      #fond-clair { background: radial-gradient(ellipse 45% 55% at 25% 30%, #DDE3F5 0%, rgba(221,227,245,0) 70%),
+                                radial-gradient(ellipse 45% 55% at 80% 75%, #E3E6F6 0%, rgba(227,230,246,0) 70%), #F1F3F8; opacity: 0; }
+      .trait { position: absolute; left: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.5); filter: blur(2px); opacity: 0; }
+      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+      .ligne { position: absolute; line-height: 1.02; white-space: nowrap; transform-origin: 0% 50%; }
+      .mot { display: inline-block; opacity: 0; }
+      .cle { position: relative; display: inline-block; }
+      .souligne { position: absolute; left: 0; right: 0.04em; bottom: -0.08em; height: 0.06em; min-height: 6px; border-radius: 4px; transform-origin: 0 50%; }
+      .pt { display: inline-block; opacity: 0; }
+
+      .carte-media { position: absolute; border-radius: 30px; overflow: hidden; background: #0B0F24; box-shadow: 0 40px 90px rgba(5,10,40,0.55);
+                     border: 1.5px solid rgba(255,255,255,0.14); }
+      .carte-media .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(0.92); }
+      .carte-media .teinte { position: absolute; inset: 0; mix-blend-mode: color; }
+      .coins { position: absolute; pointer-events: none; }
+      .coins i { position: absolute; width: 46px; height: 46px; border-color: rgba(255,255,255,0.85); border-style: solid; border-width: 0; }
+      .coins .c1 { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+      .coins .c2 { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+      .coins .c3 { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+      .coins .c4 { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+
+      .puce { position: absolute; padding: 14px 26px 14px 24px; border-radius: 40px; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+              background: #11162E; color: #fff; border: 1.5px solid rgba(255,255,255,0.16); opacity: 0; }
+      .puce::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #7C92FF; margin-right: 14px; vertical-align: 5px; }
+      .puce .barre { position: absolute; left: 56px; right: 24px; top: 50%; height: 4px; margin-top: -2px; background: #fff; border-radius: 2px; transform-origin: 0 50%; }
+      .puce.clair { background: #fff; color: #0F1A4F; border: none; box-shadow: 0 10px 30px rgba(20,40,120,0.12); }
+
+      .carte { position: absolute; border-radius: 34px; }
+      .carte.claire { background: #fff; box-shadow: 0 30px 70px rgba(20,40,120,0.16); }
+      .carte.sombre { background: #0B0F24; border: 1.5px solid rgba(255,255,255,0.12); box-shadow: 0 40px 90px rgba(0,0,0,0.55); }
+      .carte .label { position: absolute; left: 44px; top: 34px; font-size: 26px; font-weight: 600; color: #7A84A8; }
+      .formule { position: absolute; left: 44px; top: 104px; font-family: "JB Mono", monospace; font-size: 38px; color: #0F1A4F; white-space: nowrap; }
+      .carte .haut { position: absolute; left: 40px; right: 40px; top: 30px; display: flex; justify-content: space-between; font-family: "JB Mono", monospace;
+                     font-size: 28px; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; }
+      .carte .haut b { font-weight: 500; }
+      .point-rec { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #6F86FF; margin-right: 10px; vertical-align: 1px; }
+      .code-l { position: relative; margin-left: 40px; font-family: "JB Mono", monospace; font-size: 30px; color: #E6EAFF; white-space: nowrap; line-height: 1.9; }
+      .code { position: absolute; left: 0; right: 0; top: 96px; }
+      .code-l i { display: inline-block; width: 50px; color: rgba(255,255,255,0.3); font-style: normal; }
+
+      .pers { position: absolute; left: 44px; right: 44px; display: flex; align-items: center; gap: 24px; top: 60px; }
+      .pers.ia { top: 270px; }
+      .pers b { display: block; font-size: 40px; font-weight: 800; color: #0F1A4F; letter-spacing: -0.02em; }
+      .pers span { display: block; font-size: 26px; font-weight: 600; color: #7A84A8; margin-top: 4px; }
+      .avatar { width: 96px; height: 96px; border-radius: 50%; background: #1B37A5; color: #fff; font-size: 36px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+      .avatar.ia { background: #F4EFE8; }
+      .avatar img { width: 60px; height: 60px; }
+      .lien { position: absolute; left: 91px; top: 160px; width: 4px; height: 110px; background: #2341C9; border-radius: 2px; transform-origin: 50% 0%; }
+
+      .citation { position: absolute; left: 50px; right: 50px; top: 100px; font-size: 54px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.18; color: #0F1A4F; white-space: normal; }
+      .vignette { position: absolute; width: 190px; height: 158px; border-radius: 18px; overflow: hidden; opacity: 0.55; }
+      .vignette img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.7) sepia(1) hue-rotate(190deg) saturate(2.2); }
+      .vignette.allumee { opacity: 1; box-shadow: 0 0 0 4px #fff, 0 20px 50px rgba(0,0,0,0.5); z-index: 2; }
+      .vignette.allumee img { filter: grayscale(1) contrast(1.1) brightness(1.05); }
+
+      #murcode { position: absolute; left: 0; top: 80px; width: 1920px; height: 1600px; }
+      .ligne-code { position: absolute; left: 120px; height: 10px; border-radius: 5px; background: rgba(124,146,255,0.16); }
+      .chiffre { position: absolute; left: 0; width: 1920px; text-align: center; color: #fff; font-weight: 800; letter-spacing: -0.04em; font-size: 150px; line-height: 1; }
+      .chiffre small { display: block; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; color: rgba(255,255,255,0.7); margin-top: 12px; }
+      .gros-chiffre { font-size: 200px; }
+
+      .verif { position: absolute; left: 44px; right: 44px; height: 86px; display: flex; align-items: center; font-size: 32px; font-weight: 700; color: #0F1A4F;
+               border-top: 1.5px solid #EDF0F8; }
+      .verif .ok { width: 46px; height: 46px; border-radius: 50%; background: #E8ECFA; color: #2341C9; display: inline-flex; align-items: center; justify-content: center;
+                   margin-right: 20px; font-size: 26px; }
+      .inter { position: absolute; right: 0; width: 92px; height: 50px; border-radius: 25px; background: #D9DEEE; }
+      .inter i { position: absolute; left: 5px; top: 5px; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+
+      .barres { position: absolute; left: 150px; width: 1620px; opacity: 0; }
+      .barre-l { position: relative; height: 150px; color: #fff; }
+      .barre-l span { font-size: 30px; font-weight: 700; color: rgba(255,255,255,0.8); }
+      .barre-l b { position: absolute; right: 0; top: 0; font-size: 34px; font-weight: 800; }
+      .jauge { position: relative; margin-top: 18px; height: 34px; border-radius: 17px; background: rgba(255,255,255,0.12); }
+      .jauge i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 17px; background: #fff; transform-origin: 0 50%; }
+      #j1 { width: 100%; }
+      #j2 { width: 1%; min-width: 34px; }
+
+      .citation-carte .guillemet { position: absolute; left: 40px; top: 10px; font-size: 140px; font-weight: 800; color: #1B37A5; line-height: 1; }
+      .citation-carte .qtxt { position: absolute; left: 44px; right: 44px; top: 120px; font-size: 40px; font-weight: 800; color: #0F1A4F; letter-spacing: -0.02em; line-height: 1.2; white-space: normal; }
+      .citation-carte .qaut { position: absolute; left: 44px; right: 44px; bottom: 36px; font-size: 26px; font-weight: 600; color: #7A84A8; }
+
+      .statut { position: absolute; left: 0; width: 720px; height: 96px; border-radius: 26px; background: rgba(17,22,46,0.92); border: 1.5px solid rgba(255,255,255,0.14);
+                display: flex; align-items: center; padding: 0 28px; font-size: 30px; font-weight: 700; color: #fff; }
+      .statut b { margin-left: auto; font-size: 28px; color: #9DB0FF; }
+      .pastille { width: 44px; height: 44px; border-radius: 50%; background: #2D4BE0; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+                  font-size: 24px; font-weight: 800; margin-right: 20px; }
+      .pilule { position: absolute; left: 50%; top: 820px; transform: translateX(-50%); padding: 16px 34px; border-radius: 40px; background: #fff; color: #1C3AAA;
+                font-size: 28px; font-weight: 800; white-space: nowrap; opacity: 0; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63.6" data-width="1920" data-height="1080">
+      <div id="camera">
+        <div id="pousse">
+          <div id="fond-sombre" class="plein">
+            <svg id="soie" viewBox="0 0 2600 1700" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="flou" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30" /></filter>
+                <filter id="flou2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" /></filter>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA6C8" stop-opacity="0" /><stop offset="0.5" stop-color="#C9D1E8" stop-opacity="0.5" /><stop offset="1" stop-color="#9AA6C8" stop-opacity="0" /></linearGradient>
+              </defs>
+              <g filter="url(#flou)" fill="none" stroke="url(#g1)">
+                <path d="M-100 500 C 500 200, 1000 900, 1600 600 S 2400 300, 2700 700" stroke-width="190" />
+                <path d="M-100 1100 C 600 800, 1200 1500, 1800 1150 S 2500 900, 2700 1300" stroke-width="160" />
+              </g>
+              <g filter="url(#flou2)" fill="none" stroke="#DCE2F5" stroke-opacity="0.32">
+                <path d="M-100 440 C 500 140, 1000 840, 1600 540 S 2400 240, 2700 640" stroke-width="5" />
+                <path d="M-100 1040 C 600 740, 1200 1440, 1800 1090 S 2500 840, 2700 1240" stroke-width="4" />
+              </g>
+            </svg>
+          </div>
+          <div id="fond-bleu" class="plein"></div>
+          <div id="fond-clair" class="plein"></div>
+          <div class="trait" style="top: 250px; width: 900px"></div>
+          <div class="trait" style="top: 540px; width: 1300px"></div>
+          <div class="trait" style="top: 830px; width: 800px"></div>
+          <div class="scene" id="sc1"><div class="carte-media" id="riem" style="left: 1100px; top: 150px; width: 600px; height: 680px; opacity: 0"><img id="riem-v" class="media" src="assets/img/riemann.jpg" alt="" /><div class="teinte" style="background: rgba(20,32,90,0.5)"></div></div><div class="coins" id="co1" style="left: 1080px; top: 130px; width: 640px; height: 720px; opacity: 0"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div class="ligne" id="l1" style="left: 150px; top: 330px; width: 900px; text-align: left; font-size: 76px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m2">Une</span> <span class="mot" id="m3">question</span></div><div class="ligne" id="l4" style="left: 150px; top: 420px; width: 900px; text-align: left; font-size: 76px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m5">posée</span> <span class="mot" id="m6">en</span></div><div class="ligne" id="l7" style="left: 150px; top: 500px; width: 900px; text-align: left; font-size: 190px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="cle"><span class="mot" id="m8">1859</span><span class="souligne" id="s9" style="background: #fff"></span></span><span class="pt" id="p10">.</span></div><div class="puce" id="c11" style="left: 1150px; top: 880px">Bernhard Riemann, mathématicien<span class="barre"></span></div></div><div class="raccord" id="r12" style="opacity: 0; background: #F1F3F8; clip-path: inset(150px 220px 250px 1100px round 32px)"></div><div class="scene" id="sc2"><div class="carte claire" id="form" style="left: 150px; top: 520px; width: 760px; height: 230px; opacity: 0"><div class="label">La fonction zêta</div><div class="formule"><span id="zeta-0" style="opacity: 0">ζ</span><span id="zeta-1" style="opacity: 0">(</span><span id="zeta-2" style="opacity: 0">s</span><span id="zeta-3" style="opacity: 0">)</span><span id="zeta-4" style="opacity: 0">&nbsp;</span><span id="zeta-5" style="opacity: 0">=</span><span id="zeta-6" style="opacity: 0">&nbsp;</span><span id="zeta-7" style="opacity: 0">1</span><span id="zeta-8" style="opacity: 0">&nbsp;</span><span id="zeta-9" style="opacity: 0">+</span><span id="zeta-10" style="opacity: 0">&nbsp;</span><span id="zeta-11" style="opacity: 0">1</span><span id="zeta-12" style="opacity: 0">/</span><span id="zeta-13" style="opacity: 0">2</span><span id="zeta-14" style="opacity: 0">ˢ</span><span id="zeta-15" style="opacity: 0">&nbsp;</span><span id="zeta-16" style="opacity: 0">+</span><span id="zeta-17" style="opacity: 0">&nbsp;</span><span id="zeta-18" style="opacity: 0">1</span><span id="zeta-19" style="opacity: 0">/</span><span id="zeta-20" style="opacity: 0">3</span><span id="zeta-21" style="opacity: 0">ˢ</span><span id="zeta-22" style="opacity: 0">&nbsp;</span><span id="zeta-23" style="opacity: 0">+</span><span id="zeta-24" style="opacity: 0">&nbsp;</span><span id="zeta-25" style="opacity: 0">1</span><span id="zeta-26" style="opacity: 0">/</span><span id="zeta-27" style="opacity: 0">4</span><span id="zeta-28" style="opacity: 0">ˢ</span><span id="zeta-29" style="opacity: 0">&nbsp;</span><span id="zeta-30" style="opacity: 0">+</span><span id="zeta-31" style="opacity: 0">&nbsp;</span><span id="zeta-32" style="opacity: 0">…</span></div></div><div class="ligne" id="l13" style="left: 150px; top: 210px; width: 900px; text-align: left; font-size: 64px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m14">Ses</span> <span class="mot" id="m15">zéros</span></div><div class="ligne" id="l16" style="left: 150px; top: 290px; width: 900px; text-align: left; font-size: 64px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m17">sur</span> <span class="mot" id="m18">une</span> <span class="mot" id="m19">seule</span></div><div class="ligne" id="l20" style="left: 150px; top: 360px; width: 900px; text-align: left; font-size: 130px; color: #1B37A5; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m21">ligne</span> <span class="cle"><span class="mot" id="m22">?</span><span class="souligne" id="s23" style="background: #1B37A5"></span></span></div><svg id="plan" viewBox="0 0 700 840" style="position: absolute; left: 1060px; top: 120px; width: 700px; height: 840px; opacity: 0"><rect x="0" y="0" width="700" height="840" rx="34" fill="#FFFFFF" /><rect x="250" y="40" width="200" height="760" fill="#E8ECFA" /><line x1="60" y1="750" x2="660" y2="750" stroke="#9AA3C2" stroke-width="3" /><line x1="250" y1="40" x2="250" y2="800" stroke="#9AA3C2" stroke-width="3" /><line id="critique" x1="350" y1="780" x2="350" y2="40" stroke="#1B37A5" stroke-width="6" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900" /><text x="370" y="810" font-size="30" font-weight="800" fill="#1B37A5" font-family="Inter Tight">Re(s) = ½</text><text x="262" y="736" font-size="24" fill="#7A84A8" font-family="Inter Tight">0</text><text x="452" y="736" font-size="24" fill="#7A84A8" font-family="Inter Tight">1</text><circle id="z0" cx="350" cy="563" r="13" fill="#2341C9" opacity="0" /><circle id="z1" cx="350" cy="473" r="13" fill="#2341C9" opacity="0" /><circle id="z2" cx="350" cy="420" r="13" fill="#2341C9" opacity="0" /><circle id="z3" cx="350" cy="348" r="13" fill="#2341C9" opacity="0" /><circle id="z4" cx="350" cy="315" r="13" fill="#2341C9" opacity="0" /><circle id="z5" cx="350" cy="254" r="13" fill="#2341C9" opacity="0" /><circle id="z6" cx="350" cy="210" r="13" fill="#2341C9" opacity="0" /><circle id="z7" cx="350" cy="178" r="13" fill="#2341C9" opacity="0" /><circle id="z8" cx="350" cy="116" r="13" fill="#2341C9" opacity="0" /><circle id="z9" cx="350" cy="93" r="13" fill="#2341C9" opacity="0" /><text id="zlab" x="380" y="573" font-size="28" font-weight="700" fill="#0F1A4F" font-family="JB Mono" opacity="0">½ + 14,13 i</text></svg></div><div class="scene" id="sc3"><div id="mur" style="position: absolute; left: 980px; top: 110px; width: 820px; height: 860px; opacity: 0"><div class="vignette" id="v0" style="left: 0px; top: 0px"><img src="assets/img/murs/m1.jpg" alt="" /></div><div class="vignette" id="v1" style="left: 205px; top: 0px"><img src="assets/img/murs/m8.jpg" alt="" /></div><div class="vignette" id="v2" style="left: 410px; top: 0px"><img src="assets/img/riemann.jpg" alt="" /></div><div class="vignette" id="v3" style="left: 615px; top: 0px"><img src="assets/img/murs/m6.jpg" alt="" /></div><div class="vignette" id="v4" style="left: 0px; top: 172px"><img src="assets/img/murs/m13.jpg" alt="" /></div><div class="vignette" id="v5" style="left: 205px; top: 172px"><img src="assets/img/murs/m4.jpg" alt="" /></div><div class="vignette" id="v6" style="left: 410px; top: 172px"><img src="assets/img/murs/m11.jpg" alt="" /></div><div class="vignette" id="v7" style="left: 615px; top: 172px"><img src="assets/img/murs/m2.jpg" alt="" /></div><div class="vignette" id="v8" style="left: 0px; top: 344px"><img src="assets/img/murs/m9.jpg" alt="" /></div><div class="vignette" id="v9" style="left: 205px; top: 344px"><img src="assets/img/hilbert.jpg" alt="" /></div><div class="vignette" id="v10" style="left: 410px; top: 344px"><img src="assets/img/murs/m7.jpg" alt="" /></div><div class="vignette" id="v11" style="left: 615px; top: 344px"><img src="assets/img/murs/m14.jpg" alt="" /></div><div class="vignette" id="v12" style="left: 0px; top: 516px"><img src="assets/img/murs/m5.jpg" alt="" /></div><div class="vignette" id="v13" style="left: 205px; top: 516px"><img src="assets/img/murs/m12.jpg" alt="" /></div><div class="vignette" id="v14" style="left: 410px; top: 516px"><img src="assets/img/murs/m3.jpg" alt="" /></div><div class="vignette" id="v15" style="left: 615px; top: 516px"><img src="assets/img/murs/m10.jpg" alt="" /></div><div class="vignette" id="v16" style="left: 0px; top: 688px"><img src="assets/img/murs/m1.jpg" alt="" /></div><div class="vignette" id="v17" style="left: 205px; top: 688px"><img src="assets/img/murs/m8.jpg" alt="" /></div><div class="vignette" id="v18" style="left: 410px; top: 688px"><img src="assets/img/riemann.jpg" alt="" /></div><div class="vignette" id="v19" style="left: 615px; top: 688px"><img src="assets/img/murs/m6.jpg" alt="" /></div><div id="lueur" class="vignette allumee" style="left: 205px; top: 172px"><img src="assets/img/hilbert.jpg" alt="" /></div></div><div class="ligne" style="left: 150px; top: 300px; width: 800px; font-size: 230px; color: #fff; font-weight: 800; letter-spacing: -0.04em"><span id="ans">0</span></div><div class="ligne" id="l24" style="left: 150px; top: 540px; width: 900px; text-align: left; font-size: 76px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m25">ans</span> <span class="mot" id="m26">sans</span> <span class="mot" id="m27">réponse</span><span class="pt" id="p28">.</span></div><div class="puce" id="c29" style="left: 150px; top: 690px">Hilbert la met sur sa liste, 1900<span class="barre"></span></div><div class="puce" id="c30" style="left: 150px; top: 780px">Prix du millénaire : 1 million $<span class="barre"></span></div></div><div class="raccord" id="r31" style="opacity: 0; background: #2645B6; border-radius: 40px 40px 0 0"></div><div class="scene" id="sc4"><div class="carte-media" id="tab" style="left: 150px; top: 200px; width: 860px; height: 520px; opacity: 0"><video id="tab-v" class="clip media" src="assets/video/4616.mp4" data-start="14.146" data-duration="5.116" data-media-start="0.5" data-track-index="8" muted playsinline></video><div class="teinte" style="background: rgba(38,69,182,0.55)"></div></div><div class="ligne" id="l32" style="left: 1090px; top: 300px; width: 900px; text-align: left; font-size: 70px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m33">Des</span> <span class="mot" id="m34">avancées</span><span class="pt" id="p35">,</span></div><div class="ligne" id="l36" style="left: 1090px; top: 380px; width: 900px; text-align: left; font-size: 120px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m37">pas</span> <span class="mot" id="m38">de</span> <span class="cle"><span class="mot" id="m39">preuve</span><span class="souligne" id="s40" style="background: #fff"></span></span><span class="pt" id="p41">.</span></div><div class="puce" id="c42" style="left: 1090px; top: 590px">1914 · une infinité de zéros sur la ligne<span class="barre"></span></div><div class="puce" id="c43" style="left: 1090px; top: 678px">1989 · plus de 40 % des zéros<span class="barre"></span></div><div class="puce" id="c44" style="left: 1090px; top: 766px">2018 · une preuve annoncée, non acceptée<span class="barre"></span></div></div><div class="raccord" id="r45" style="opacity: 0; background: #F1F3F8; clip-path: inset(200px 910px 360px 150px round 32px)"></div><div class="scene" id="sc5"><div class="ligne" id="l46" style="left: 150px; top: 330px; width: 900px; text-align: left; font-size: 66px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m47">Puis</span> <span class="mot" id="m48">un</span> <span class="mot" id="m49">mathématicien</span></div><div class="ligne" id="l50" style="left: 150px; top: 410px; width: 900px; text-align: left; font-size: 66px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m51">s'allie</span> <span class="mot" id="m52">à</span> <span class="mot" id="m53">une</span></div><div class="ligne" id="l54" style="left: 150px; top: 480px; width: 900px; text-align: left; font-size: 170px; color: #1B37A5; font-weight: 800; letter-spacing: -0.035em"><span class="cle"><span class="mot" id="m55">IA</span><span class="souligne" id="s56" style="background: #1B37A5"></span></span><span class="pt" id="p57">.</span></div><div class="carte claire" id="duo" style="left: 1080px; top: 300px; width: 660px; height: 420px; opacity: 0"><div class="pers"><div class="avatar">LA</div><div><b>Levent Alpöge</b><span>Mathématicien, Anthropic</span></div></div><div class="lien" id="lien"></div><div class="pers ia"><div class="avatar ia"><img src="assets/img/logo-claude.svg" alt="" /></div><div><b>Claude</b><span>Assistant IA, Anthropic</span></div></div></div></div><div class="raccord" id="r58" style="opacity: 0; background: #0B0F24; border-radius: 40px 40px 0 0"></div><div class="scene" id="sc6"><div class="carte sombre" id="lean" style="left: 150px; top: 230px; width: 980px; height: 520px; opacity: 0"><div class="haut"><span><span class="point-rec"></span>Lean 4</span><b>illustration</b></div><div class="code"><div class="code-l"><i>1</i><span id="lc0-0" style="opacity: 0">t</span><span id="lc0-1" style="opacity: 0">h</span><span id="lc0-2" style="opacity: 0">e</span><span id="lc0-3" style="opacity: 0">o</span><span id="lc0-4" style="opacity: 0">r</span><span id="lc0-5" style="opacity: 0">e</span><span id="lc0-6" style="opacity: 0">m</span><span id="lc0-7" style="opacity: 0">&nbsp;</span><span id="lc0-8" style="opacity: 0">r</span><span id="lc0-9" style="opacity: 0">i</span><span id="lc0-10" style="opacity: 0">e</span><span id="lc0-11" style="opacity: 0">m</span><span id="lc0-12" style="opacity: 0">a</span><span id="lc0-13" style="opacity: 0">n</span><span id="lc0-14" style="opacity: 0">n</span><span id="lc0-15" style="opacity: 0">_</span><span id="lc0-16" style="opacity: 0">h</span><span id="lc0-17" style="opacity: 0">y</span><span id="lc0-18" style="opacity: 0">p</span><span id="lc0-19" style="opacity: 0">o</span><span id="lc0-20" style="opacity: 0">t</span><span id="lc0-21" style="opacity: 0">h</span><span id="lc0-22" style="opacity: 0">e</span><span id="lc0-23" style="opacity: 0">s</span><span id="lc0-24" style="opacity: 0">i</span><span id="lc0-25" style="opacity: 0">s</span><span id="lc0-26" style="opacity: 0">&nbsp;</span><span id="lc0-27" style="opacity: 0">:</span></div><div class="code-l"><i>2</i><span id="lc1-0" style="opacity: 0">&nbsp;</span><span id="lc1-1" style="opacity: 0">&nbsp;</span><span id="lc1-2" style="opacity: 0">∀</span><span id="lc1-3" style="opacity: 0">&nbsp;</span><span id="lc1-4" style="opacity: 0">s</span><span id="lc1-5" style="opacity: 0">&nbsp;</span><span id="lc1-6" style="opacity: 0">:</span><span id="lc1-7" style="opacity: 0">&nbsp;</span><span id="lc1-8" style="opacity: 0">ℂ</span><span id="lc1-9" style="opacity: 0">,</span><span id="lc1-10" style="opacity: 0">&nbsp;</span><span id="lc1-11" style="opacity: 0">r</span><span id="lc1-12" style="opacity: 0">i</span><span id="lc1-13" style="opacity: 0">e</span><span id="lc1-14" style="opacity: 0">m</span><span id="lc1-15" style="opacity: 0">a</span><span id="lc1-16" style="opacity: 0">n</span><span id="lc1-17" style="opacity: 0">n</span><span id="lc1-18" style="opacity: 0">Z</span><span id="lc1-19" style="opacity: 0">e</span><span id="lc1-20" style="opacity: 0">t</span><span id="lc1-21" style="opacity: 0">a</span><span id="lc1-22" style="opacity: 0">&nbsp;</span><span id="lc1-23" style="opacity: 0">s</span><span id="lc1-24" style="opacity: 0">&nbsp;</span><span id="lc1-25" style="opacity: 0">=</span><span id="lc1-26" style="opacity: 0">&nbsp;</span><span id="lc1-27" style="opacity: 0">0</span><span id="lc1-28" style="opacity: 0">&nbsp;</span><span id="lc1-29" style="opacity: 0">→</span></div><div class="code-l"><i>3</i><span id="lc2-0" style="opacity: 0">&nbsp;</span><span id="lc2-1" style="opacity: 0">&nbsp;</span><span id="lc2-2" style="opacity: 0">¬</span><span id="lc2-3" style="opacity: 0">&nbsp;</span><span id="lc2-4" style="opacity: 0">t</span><span id="lc2-5" style="opacity: 0">r</span><span id="lc2-6" style="opacity: 0">i</span><span id="lc2-7" style="opacity: 0">v</span><span id="lc2-8" style="opacity: 0">i</span><span id="lc2-9" style="opacity: 0">a</span><span id="lc2-10" style="opacity: 0">l</span><span id="lc2-11" style="opacity: 0">Z</span><span id="lc2-12" style="opacity: 0">e</span><span id="lc2-13" style="opacity: 0">r</span><span id="lc2-14" style="opacity: 0">o</span><span id="lc2-15" style="opacity: 0">&nbsp;</span><span id="lc2-16" style="opacity: 0">s</span><span id="lc2-17" style="opacity: 0">&nbsp;</span><span id="lc2-18" style="opacity: 0">→</span><span id="lc2-19" style="opacity: 0">&nbsp;</span><span id="lc2-20" style="opacity: 0">s</span><span id="lc2-21" style="opacity: 0">.</span><span id="lc2-22" style="opacity: 0">r</span><span id="lc2-23" style="opacity: 0">e</span><span id="lc2-24" style="opacity: 0">&nbsp;</span><span id="lc2-25" style="opacity: 0">=</span><span id="lc2-26" style="opacity: 0">&nbsp;</span><span id="lc2-27" style="opacity: 0">1</span><span id="lc2-28" style="opacity: 0">&nbsp;</span><span id="lc2-29" style="opacity: 0">/</span><span id="lc2-30" style="opacity: 0">&nbsp;</span><span id="lc2-31" style="opacity: 0">2</span><span id="lc2-32" style="opacity: 0">&nbsp;</span><span id="lc2-33" style="opacity: 0">:</span><span id="lc2-34" style="opacity: 0">=</span><span id="lc2-35" style="opacity: 0">&nbsp;</span><span id="lc2-36" style="opacity: 0">b</span><span id="lc2-37" style="opacity: 0">y</span></div><div class="code-l"><i>4</i><span id="lc3-0" style="opacity: 0">&nbsp;</span><span id="lc3-1" style="opacity: 0">&nbsp;</span><span id="lc3-2" style="opacity: 0">i</span><span id="lc3-3" style="opacity: 0">n</span><span id="lc3-4" style="opacity: 0">t</span><span id="lc3-5" style="opacity: 0">r</span><span id="lc3-6" style="opacity: 0">o</span><span id="lc3-7" style="opacity: 0">&nbsp;</span><span id="lc3-8" style="opacity: 0">s</span><span id="lc3-9" style="opacity: 0">&nbsp;</span><span id="lc3-10" style="opacity: 0">h</span><span id="lc3-11" style="opacity: 0">s</span><span id="lc3-12" style="opacity: 0">&nbsp;</span><span id="lc3-13" style="opacity: 0">h</span><span id="lc3-14" style="opacity: 0">t</span><span id="lc3-15" style="opacity: 0">r</span><span id="lc3-16" style="opacity: 0">i</span><span id="lc3-17" style="opacity: 0">v</span></div><div class="code-l"><i>5</i><span id="lc4-0" style="opacity: 0">&nbsp;</span><span id="lc4-1" style="opacity: 0">&nbsp;</span><span id="lc4-2" style="opacity: 0">…</span></div></div></div><div class="ligne" id="l59" style="left: 1230px; top: 340px; width: 900px; text-align: left; font-size: 66px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m60">La</span> <span class="mot" id="m61">preuve</span></div><div class="ligne" id="l62" style="left: 1230px; top: 420px; width: 900px; text-align: left; font-size: 66px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m63">s'écrit</span> <span class="mot" id="m64">en</span></div><div class="ligne" id="l65" style="left: 1230px; top: 500px; width: 900px; text-align: left; font-size: 150px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="cle"><span class="mot" id="m66">code</span><span class="souligne" id="s67" style="background: #fff"></span></span><span class="pt" id="p68">.</span></div><div class="coins" id="co6" style="left: 130px; top: 210px; width: 1020px; height: 560px; opacity: 0"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div><div class="raccord" id="r69" style="opacity: 0; background: #2645B6; clip-path: inset(230px 790px 330px 150px round 32px)"></div><div class="flash" id="flash7"></div><div class="scene" id="sc7"><div class="ligne" id="l70" style="left: 0px; top: 150px; width: 1920px; text-align: center; font-size: 150px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m71">20</span> <span class="mot" id="m72">novembre</span></div><div class="ligne" id="l73" style="left: 0px; top: 300px; width: 1920px; text-align: center; font-size: 150px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="cle"><span class="mot" id="m74">2026</span><span class="souligne" id="s75" style="background: #fff"></span></span><span class="pt" id="p76">.</span></div><div class="carte claire" id="note" style="left: 360px; top: 560px; width: 1200px; height: 330px; opacity: 0"><div class="label">remark.pdf · 4 pages · Levent Alpöge</div><div class="citation" id="cit">« Je crois avoir, avec Claude, découvert une preuve de l'hypothèse de Riemann. »</div></div></div><div class="scene" id="sc8"><div id="murcode"><div class="ligne-code" style="top: 0px; width: 420px"></div><div class="ligne-code" style="top: 70px; width: 557px"></div><div class="ligne-code" style="top: 140px; width: 694px"></div><div class="ligne-code" style="top: 210px; width: 831px"></div><div class="ligne-code" style="top: 280px; width: 968px"></div><div class="ligne-code" style="top: 350px; width: 1105px"></div><div class="ligne-code" style="top: 420px; width: 542px"></div><div class="ligne-code" style="top: 490px; width: 679px"></div><div class="ligne-code" style="top: 560px; width: 816px"></div><div class="ligne-code" style="top: 630px; width: 953px"></div><div class="ligne-code" style="top: 700px; width: 1090px"></div><div class="ligne-code" style="top: 770px; width: 527px"></div><div class="ligne-code" style="top: 840px; width: 664px"></div><div class="ligne-code" style="top: 910px; width: 801px"></div><div class="ligne-code" style="top: 980px; width: 938px"></div><div class="ligne-code" style="top: 1050px; width: 1075px"></div></div><div class="chiffre" style="top: 200px"><span id="n1">0</span><small>fichiers</small></div><div class="chiffre gros-chiffre" style="top: 430px"><span id="n2">0</span><small>lignes de code</small></div><div class="ligne" id="l77" style="left: 0px; top: 830px; width: 1920px; text-align: center; font-size: 56px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m78">Bien</span> <span class="mot" id="m79">trop</span> <span class="mot" id="m80">long</span> <span class="mot" id="m81">pour</span> <span class="mot" id="m82">être</span> <span class="mot" id="m83">relu</span> <span class="mot" id="m84">à</span> <span class="mot" id="m85">la</span> <span class="mot" id="m86">main</span><span class="pt" id="p87">.</span></div></div><div class="raccord" id="r88" style="opacity: 0; background: #F1F3F8; border-radius: 40px 40px 0 0"></div><div class="scene" id="sc9"><div class="ligne" id="l89" style="left: 150px; top: 320px; width: 900px; text-align: left; font-size: 66px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m90">Alors</span> <span class="mot" id="m91">c'est</span> <span class="mot" id="m92">la</span></div><div class="ligne" id="l93" style="left: 150px; top: 400px; width: 900px; text-align: left; font-size: 150px; color: #1B37A5; font-weight: 800; letter-spacing: -0.04em"><span class="mot" id="m94">machine</span></div><div class="ligne" id="l95" style="left: 150px; top: 560px; width: 900px; text-align: left; font-size: 66px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m96">qui</span> <span class="cle"><span class="mot" id="m97">vérifie</span><span class="souligne" id="s98" style="background: #1B37A5"></span></span><span class="pt" id="p99">.</span></div><div class="carte claire" id="check" style="left: 1000px; top: 260px; width: 780px; height: 540px; opacity: 0"><div class="label">Vérification · 21–26 nov. 2026</div><div class="verif" style="top: 110px"><span class="ok" id="ok0">✓</span>Compile sans aucune erreur<span class="inter" id="iv0"><i></i></span></div><div class="verif" style="top: 210px"><span class="ok" id="ok1">✓</span>3 axiomes standard seulement<span class="inter" id="iv1"><i></i></span></div><div class="verif" style="top: 310px"><span class="ok" id="ok2">✓</span>1 484 729 déclarations vérifiées<span class="inter" id="iv2"><i></i></span></div><div class="verif" style="top: 410px"><span class="ok" id="ok3">✓</span>Validée par 6 vérificateurs différents<span class="inter" id="iv3"><i></i></span></div></div></div><div class="raccord" id="r100" style="opacity: 0; background: #2645B6; clip-path: inset(260px 140px 280px 1000px round 32px)"></div><div class="scene" id="sc10"><div class="ligne" id="l101" style="left: 150px; top: 230px; width: 900px; text-align: left; font-size: 66px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m102">5</span> <span class="mot" id="m103">jours</span> <span class="mot" id="m104">plus</span> <span class="mot" id="m105">tard,</span> <span class="mot" id="m106">plus</span> <span class="mot" id="m107">de</span></div><div class="ligne" id="l108" style="left: 150px; top: 310px; width: 900px; text-align: left; font-size: 120px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m109">200</span> <span class="mot" id="m110">fois</span> <span class="mot" id="m111">plus</span> <span class="cle"><span class="mot" id="m112">courte</span><span class="souligne" id="s113" style="background: #fff"></span></span><span class="pt" id="p114">.</span></div><div class="barres" style="top: 560px"><div class="barre-l"><span>Preuve d'origine · 20 nov.</span><div class="jauge"><i id="j1"></i></div><b>17 000 000 lignes</b></div><div class="barre-l"><span>Version compacte · 25 nov.</span><div class="jauge"><i id="j2"></i></div><b>76 000 lignes</b></div></div></div><div class="raccord" id="r115" style="opacity: 0; background: #F1F3F8; border-radius: 40px 40px 0 0"></div><div class="scene" id="sc11"><div class="ligne" id="l116" style="left: 0px; top: 130px; width: 1920px; text-align: center; font-size: 66px; color: #0F1A4F; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m117">Les</span> <span class="mot" id="m118">mathématiciens</span></div><div class="ligne" id="l119" style="left: 0px; top: 210px; width: 1920px; text-align: center; font-size: 120px; color: #1B37A5; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m120">sont</span> <span class="cle"><span class="mot" id="m121">stupéfaits</span><span class="souligne" id="s122" style="background: #1B37A5"></span></span><span class="pt" id="p123">.</span></div><div class="carte claire citation-carte" id="q0" style="left: 200px; top: 470px; width: 730px; height: 380px; opacity: 0"><div class="guillemet">“</div><div class="qtxt">« Sans doute la plus grande chose jamais arrivée en mathématiques. »</div><div class="qaut">Brian Conrey, spécialiste de la fonction zêta</div></div><div class="carte claire citation-carte" id="q1" style="left: 990px; top: 470px; width: 730px; height: 380px; opacity: 0"><div class="guillemet">“</div><div class="qtxt">« Si tout se confirme, c'est clairement une étape historique. »</div><div class="qaut">James Maynard, médaille Fields 2022</div></div></div><div class="scene" id="sc12"><div class="ligne" id="l124" style="left: 150px; top: 300px; width: 900px; text-align: left; font-size: 190px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="cle"><span class="mot" id="m125">Mais</span><span class="souligne" id="s126" style="background: #fff"></span></span></div><div class="ligne" id="l127" style="left: 150px; top: 520px; width: 900px; text-align: left; font-size: 66px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m128">rien</span> <span class="mot" id="m129">n'est</span> <span class="mot" id="m130">encore</span> <span class="mot" id="m131">acquis</span><span class="pt" id="p132">.</span></div><div id="statuts" style="position: absolute; left: 1060px; top: 330px; width: 720px"><div class="statut" id="st0" style="top: 0px; opacity: 0"><span class="pastille">1</span>Relecture par des mathématiciens<b>en cours</b></div><div class="statut" id="st1" style="top: 120px; opacity: 0"><span class="pastille">2</span>Publication dans une revue<b>pas encore</b></div><div class="statut" id="st2" style="top: 240px; opacity: 0"><span class="pastille">3</span>Prix du millénaire<b>2 ans d'examen</b></div></div><div class="coins" id="co12" style="left: 1030px; top: 300px; width: 780px; height: 400px; opacity: 0"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div><div class="raccord" id="r133" style="opacity: 0; background: #2645B6; border-radius: 40px 40px 0 0"></div><div class="scene" id="sc13"><div class="ligne" id="l134" style="left: 0px; top: 330px; width: 1920px; text-align: center; font-size: 76px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m135">La</span> <span class="mot" id="m136">machine</span> <span class="mot" id="m137">a</span> <span class="mot" id="m138">vérifié</span><span class="pt" id="p139">.</span></div><div class="ligne" id="l140" style="left: 0px; top: 450px; width: 1920px; text-align: center; font-size: 76px; color: #fff; font-weight: 800; letter-spacing: -0.02em"><span class="mot" id="m141">Aux</span> <span class="mot" id="m142">humains</span></div><div class="ligne" id="l143" style="left: 0px; top: 540px; width: 1920px; text-align: center; font-size: 170px; color: #fff; font-weight: 800; letter-spacing: -0.035em"><span class="mot" id="m144">de</span> <span class="cle"><span class="mot" id="m145">comprendre</span><span class="souligne" id="s146" style="background: #fff"></span></span><span class="pt" id="p147">.</span></div><div class="pilule" id="pil">Sources : AFP, IBM, Université de Waterloo · nov. 2026</div></div>
+        </div>
+      </div>
+            <audio id="musique" src="assets/music/melodie-riemann.wav" data-start="0" data-duration="63.6" data-volume="0.32" data-track-index="20"></audio>
+      <audio id="sfx-001" src="assets/sfx/swoosh-court.mp3" data-start="0.25" data-duration="1.23" data-volume="0.28" data-track-index="30"></audio>
+      <audio id="sfx-002" src="assets/sfx/zoom-in.mp3" data-start="2.053" data-duration="0.66" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-003" src="assets/sfx/impact-basse.mp3" data-start="2.073" data-duration="1.1" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-004" src="assets/sfx/touche.mp3" data-start="2.573" data-duration="0.26" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-005" src="assets/sfx/pop-click.mp3" data-start="2.984" data-duration="1.15" data-volume="0.2" data-track-index="30"></audio>
+      <audio id="sfx-006" src="assets/sfx/whoosh-cine.mp3" data-start="4.615" data-duration="1.33" data-volume="0.32" data-track-index="30"></audio>
+      <audio id="sfx-007" src="assets/sfx/swoosh-court.mp3" data-start="4.994" data-duration="1.23" data-volume="0.28" data-track-index="31"></audio>
+      <audio id="sfx-008" src="assets/sfx/clavier-doux.mp3" data-start="5.344" data-duration="1.42" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-009" src="assets/sfx/swoosh-court.mp3" data-start="5.774" data-duration="1.23" data-volume="0.28" data-track-index="33"></audio>
+      <audio id="sfx-010" src="assets/sfx/swell-court.mp3" data-start="6.239" data-duration="2.9" data-volume="0.25" data-track-index="30"></audio>
+      <audio id="sfx-011" src="assets/sfx/tic.mp3" data-start="6.937" data-duration="0.84" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-012" src="assets/sfx/tic.mp3" data-start="7.337" data-duration="0.84" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-013" src="assets/sfx/impact-basse.mp3" data-start="7.35" data-duration="1.1" data-volume="0.3" data-track-index="33"></audio>
+      <audio id="sfx-014" src="assets/sfx/tic.mp3" data-start="7.737" data-duration="0.84" data-volume="0.22" data-track-index="34"></audio>
+      <audio id="sfx-015" src="assets/sfx/tic.mp3" data-start="8.137" data-duration="0.84" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-016" src="assets/sfx/tic.mp3" data-start="8.537" data-duration="0.84" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-017" src="assets/sfx/souffle-cine.mp3" data-start="9.262" data-duration="1.33" data-volume="0.32" data-track-index="30"></audio>
+      <audio id="sfx-018" src="assets/sfx/swell-court.mp3" data-start="9.595" data-duration="2.9" data-volume="0.25" data-track-index="31"></audio>
+      <audio id="sfx-019" src="assets/sfx/compteur.mp3" data-start="9.695" data-duration="1.6" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-020" src="assets/sfx/balaie-petit.mp3" data-start="10.425" data-duration="0.76" data-volume="0.18" data-track-index="33"></audio>
+      <audio id="sfx-021" src="assets/sfx/balaie-petit.mp3" data-start="11.355" data-duration="0.76" data-volume="0.18" data-track-index="30"></audio>
+      <audio id="sfx-022" src="assets/sfx/pop-click.mp3" data-start="11.82" data-duration="1.15" data-volume="0.2" data-track-index="32"></audio>
+      <audio id="sfx-023" src="assets/sfx/touche.mp3" data-start="11.855" data-duration="0.26" data-volume="0.22" data-track-index="33"></audio>
+      <audio id="sfx-024" src="assets/sfx/pop-click.mp3" data-start="12.27" data-duration="1.15" data-volume="0.2" data-track-index="30"></audio>
+      <audio id="sfx-025" src="assets/sfx/balaie-petit.mp3" data-start="12.285" data-duration="0.76" data-volume="0.18" data-track-index="33"></audio>
+      <audio id="sfx-026" src="assets/sfx/balaie-petit.mp3" data-start="13.215" data-duration="0.76" data-volume="0.18" data-track-index="31"></audio>
+      <audio id="sfx-027" src="assets/sfx/souffle-air.mp3" data-start="13.867" data-duration="2.3" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-028" src="assets/sfx/balaie-petit.mp3" data-start="14.145" data-duration="0.76" data-volume="0.18" data-track-index="31"></audio>
+      <audio id="sfx-029" src="assets/sfx/swoosh-court.mp3" data-start="14.246" data-duration="1.23" data-volume="0.28" data-track-index="32"></audio>
+      <audio id="sfx-030" src="assets/sfx/touche.mp3" data-start="14.951" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-031" src="assets/sfx/impact-basse.mp3" data-start="15.881" data-duration="1.1" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-032" src="assets/sfx/pop-click.mp3" data-start="16.006" data-duration="1.15" data-volume="0.2" data-track-index="32"></audio>
+      <audio id="sfx-033" src="assets/sfx/touche.mp3" data-start="16.381" data-duration="0.26" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-034" src="assets/sfx/pop-click.mp3" data-start="16.406" data-duration="1.15" data-volume="0.2" data-track-index="33"></audio>
+      <audio id="sfx-035" src="assets/sfx/pop-click.mp3" data-start="16.806" data-duration="1.15" data-volume="0.2" data-track-index="30"></audio>
+      <audio id="sfx-036" src="assets/sfx/clic.mp3" data-start="17.867" data-duration="0.45" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-037" src="assets/sfx/whoosh-cine.mp3" data-start="18.568" data-duration="1.33" data-volume="0.32" data-track-index="30"></audio>
+      <audio id="sfx-038" src="assets/sfx/swoosh-court.mp3" data-start="19.727" data-duration="1.23" data-volume="0.28" data-track-index="31"></audio>
+      <audio id="sfx-039" src="assets/sfx/impact-basse.mp3" data-start="20.677" data-duration="1.1" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-040" src="assets/sfx/scintille.mp3" data-start="21.123" data-duration="1.28" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-041" src="assets/sfx/touche.mp3" data-start="21.177" data-duration="0.26" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-042" src="assets/sfx/souffle-air.mp3" data-start="23.169" data-duration="2.3" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-043" src="assets/sfx/swoosh-court.mp3" data-start="23.648" data-duration="1.23" data-volume="0.28" data-track-index="31"></audio>
+      <audio id="sfx-044" src="assets/sfx/clavier-doux.mp3" data-start="24.148" data-duration="0.94" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-045" src="assets/sfx/clavier-doux.mp3" data-start="25.108" data-duration="1.0" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-046" src="assets/sfx/impact-basse.mp3" data-start="25.794" data-duration="1.1" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-047" src="assets/sfx/clavier-doux.mp3" data-start="26.128" data-duration="1.24" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-048" src="assets/sfx/riser-synth.mp3" data-start="26.239" data-duration="1.86" data-volume="0.34" data-track-index="32"></audio>
+      <audio id="sfx-049" src="assets/sfx/touche.mp3" data-start="26.294" data-duration="0.26" data-volume="0.22" data-track-index="33"></audio>
+      <audio id="sfx-050" src="assets/sfx/zoom-in.mp3" data-start="26.704" data-duration="0.66" data-volume="0.22" data-track-index="33"></audio>
+      <audio id="sfx-051" src="assets/sfx/clavier-doux.mp3" data-start="27.388" data-duration="0.64" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-052" src="assets/sfx/whoosh-cine.mp3" data-start="27.87" data-duration="1.33" data-volume="0.32" data-track-index="31"></audio>
+      <audio id="sfx-053" src="assets/sfx/clavier-doux.mp3" data-start="28.048" data-duration="0.19" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-054" src="assets/sfx/trailer-impact.mp3" data-start="28.099" data-duration="4.86" data-volume="0.32" data-track-index="33"></audio>
+      <audio id="sfx-055" src="assets/sfx/swoosh-court.mp3" data-start="29.494" data-duration="1.23" data-volume="0.28" data-track-index="30"></audio>
+      <audio id="sfx-056" src="assets/sfx/touche.mp3" data-start="29.549" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-057" src="assets/sfx/revelation.mp3" data-start="29.773" data-duration="2.98" data-volume="0.3" data-track-index="32"></audio>
+      <audio id="sfx-058" src="assets/sfx/souffle-cine.mp3" data-start="32.517" data-duration="1.33" data-volume="0.32" data-track-index="30"></audio>
+      <audio id="sfx-059" src="assets/sfx/compteur.mp3" data-start="32.9" data-duration="1.4" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-060" src="assets/sfx/compteur.mp3" data-start="34.61" data-duration="1.8" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-061" src="assets/sfx/touche.mp3" data-start="36.288" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-062" src="assets/sfx/souffle-air.mp3" data-start="37.122" data-duration="2.3" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-063" src="assets/sfx/swoosh-court.mp3" data-start="38.099" data-duration="1.23" data-volume="0.28" data-track-index="31"></audio>
+      <audio id="sfx-064" src="assets/sfx/interrupteur.mp3" data-start="39.261" data-duration="1.02" data-volume="0.3" data-track-index="32"></audio>
+      <audio id="sfx-065" src="assets/sfx/coche.mp3" data-start="39.341" data-duration="0.24" data-volume="0.25" data-track-index="31"></audio>
+      <audio id="sfx-066" src="assets/sfx/touche.mp3" data-start="39.476" data-duration="0.26" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-067" src="assets/sfx/interrupteur.mp3" data-start="39.881" data-duration="1.02" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-068" src="assets/sfx/coche.mp3" data-start="39.961" data-duration="0.24" data-volume="0.25" data-track-index="31"></audio>
+      <audio id="sfx-069" src="assets/sfx/interrupteur.mp3" data-start="40.501" data-duration="1.02" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-070" src="assets/sfx/coche.mp3" data-start="40.581" data-duration="0.24" data-volume="0.25" data-track-index="32"></audio>
+      <audio id="sfx-071" src="assets/sfx/interrupteur.mp3" data-start="41.121" data-duration="1.02" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-072" src="assets/sfx/coche.mp3" data-start="41.201" data-duration="0.24" data-volume="0.25" data-track-index="32"></audio>
+      <audio id="sfx-073" src="assets/sfx/whoosh-cine.mp3" data-start="41.823" data-duration="1.33" data-volume="0.32" data-track-index="31"></audio>
+      <audio id="sfx-074" src="assets/sfx/swoosh-court.mp3" data-start="43.447" data-duration="1.23" data-volume="0.25" data-track-index="30"></audio>
+      <audio id="sfx-075" src="assets/sfx/impact-basse.mp3" data-start="43.482" data-duration="1.1" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-076" src="assets/sfx/swell-court.mp3" data-start="43.912" data-duration="2.9" data-volume="0.2" data-track-index="32"></audio>
+      <audio id="sfx-077" src="assets/sfx/touche.mp3" data-start="43.982" data-duration="0.26" data-volume="0.22" data-track-index="33"></audio>
+      <audio id="sfx-078" src="assets/sfx/clic.mp3" data-start="44.843" data-duration="0.45" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-079" src="assets/sfx/souffle-air.mp3" data-start="46.424" data-duration="2.3" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-080" src="assets/sfx/swoosh-court.mp3" data-start="47.912" data-duration="1.23" data-volume="0.28" data-track-index="31"></audio>
+      <audio id="sfx-081" src="assets/sfx/touche.mp3" data-start="48.313" data-duration="0.26" data-volume="0.22" data-track-index="32"></audio>
+      <audio id="sfx-082" src="assets/sfx/swoosh-court.mp3" data-start="48.912" data-duration="1.23" data-volume="0.28" data-track-index="30"></audio>
+      <audio id="sfx-083" src="assets/sfx/souffle-cine.mp3" data-start="51.121" data-duration="1.33" data-volume="0.32" data-track-index="30"></audio>
+      <audio id="sfx-084" src="assets/sfx/impact-basse.mp3" data-start="51.474" data-duration="1.1" data-volume="0.3" data-track-index="31"></audio>
+      <audio id="sfx-085" src="assets/sfx/bouton-tech.mp3" data-start="52.517" data-duration="0.86" data-volume="0.25" data-track-index="30"></audio>
+      <audio id="sfx-086" src="assets/sfx/touche.mp3" data-start="52.944" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-087" src="assets/sfx/bouton-tech.mp3" data-start="53.117" data-duration="0.86" data-volume="0.25" data-track-index="32"></audio>
+      <audio id="sfx-088" src="assets/sfx/bouton-tech.mp3" data-start="53.717" data-duration="0.86" data-volume="0.25" data-track-index="30"></audio>
+      <audio id="sfx-089" src="assets/sfx/zoom-in.mp3" data-start="54.61" data-duration="0.66" data-volume="0.22" data-track-index="30"></audio>
+      <audio id="sfx-090" src="assets/sfx/souffle-air.mp3" data-start="55.726" data-duration="2.3" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-091" src="assets/sfx/touche.mp3" data-start="56.815" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-092" src="assets/sfx/impact-basse.mp3" data-start="58.511" data-duration="1.1" data-volume="0.3" data-track-index="30"></audio>
+      <audio id="sfx-093" src="assets/sfx/touche.mp3" data-start="59.011" data-duration="0.26" data-volume="0.22" data-track-index="31"></audio>
+      <audio id="sfx-094" src="assets/sfx/pop-click.mp3" data-start="59.726" data-duration="1.15" data-volume="0.22" data-track-index="30"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      gsap.set(".barre, .souligne", { scaleX: 0 });
+      tl.set("#fond-sombre", { opacity: 1 }, 0);
+      const nombre = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+      tl.set("#sc1", { opacity: 1 }, 0);
+      tl.set("#sc1", { opacity: 0 }, 4.844);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.844, ease: "none", immediateRender: false }, 0);
+      tl.fromTo("#riem-v", { scale: 1.18 }, { scale: 1.02, duration: 5.309, ease: "none", immediateRender: false }, 0);
+      tl.fromTo("#co1", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 2.053);
+      tl.fromTo("#riem", { opacity: 0, x: 160, y: 30, rotationY: 14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out", immediateRender: false }, 0.25);
+      tl.fromTo("#m2", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 1.123);
+      tl.fromTo("#m3", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 1.283);
+      tl.fromTo("#m5", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 1.588);
+      tl.fromTo("#m6", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 1.748);
+      tl.fromTo("#m8", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 2.053);
+      tl.to("#s9", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 2.273);
+      tl.fromTo("#p10", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 2.573);
+      tl.fromTo("#c11", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 2.984);
+      tl.fromTo("#r12", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 4.565);
+      tl.to("#r12", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.inOut" }, 4.665);
+      tl.to("#r12", { keyframes: [{ filter: "blur(16px)", duration: 0.275, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.275, ease: "power2.out" }] }, 4.665);
+      tl.to("#camera", { keyframes: [{ scale: 1.035, duration: 0.275, ease: "power2.in" }, { scale: 1, duration: 0.275, ease: "power2.out" }] }, 4.665);
+      tl.set("#fond-sombre", { opacity: 0 }, 5.215);
+      tl.set("#fond-bleu", { opacity: 0 }, 5.215);
+      tl.set("#fond-clair", { opacity: 1 }, 5.215);
+      tl.set("#r12", { opacity: 0 }, 5.235);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 4.865);
+      tl.set("#sc2", { opacity: 1 }, 4.844);
+      tl.set("#sc2", { opacity: 0 }, 9.495);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 4.844);
+      tl.set("#zeta-0", { opacity: 1 }, 5.344);
+      tl.set("#zeta-1", { opacity: 1 }, 5.384);
+      tl.set("#zeta-2", { opacity: 1 }, 5.424);
+      tl.set("#zeta-3", { opacity: 1 }, 5.464);
+      tl.set("#zeta-4", { opacity: 1 }, 5.504);
+      tl.set("#zeta-5", { opacity: 1 }, 5.544);
+      tl.set("#zeta-6", { opacity: 1 }, 5.584);
+      tl.set("#zeta-7", { opacity: 1 }, 5.624);
+      tl.set("#zeta-8", { opacity: 1 }, 5.664);
+      tl.set("#zeta-9", { opacity: 1 }, 5.704);
+      tl.set("#zeta-10", { opacity: 1 }, 5.744);
+      tl.set("#zeta-11", { opacity: 1 }, 5.784);
+      tl.set("#zeta-12", { opacity: 1 }, 5.824);
+      tl.set("#zeta-13", { opacity: 1 }, 5.864);
+      tl.set("#zeta-14", { opacity: 1 }, 5.904);
+      tl.set("#zeta-15", { opacity: 1 }, 5.944);
+      tl.set("#zeta-16", { opacity: 1 }, 5.984);
+      tl.set("#zeta-17", { opacity: 1 }, 6.024);
+      tl.set("#zeta-18", { opacity: 1 }, 6.064);
+      tl.set("#zeta-19", { opacity: 1 }, 6.104);
+      tl.set("#zeta-20", { opacity: 1 }, 6.144);
+      tl.set("#zeta-21", { opacity: 1 }, 6.184);
+      tl.set("#zeta-22", { opacity: 1 }, 6.224);
+      tl.set("#zeta-23", { opacity: 1 }, 6.264);
+      tl.set("#zeta-24", { opacity: 1 }, 6.304);
+      tl.set("#zeta-25", { opacity: 1 }, 6.344);
+      tl.set("#zeta-26", { opacity: 1 }, 6.384);
+      tl.set("#zeta-27", { opacity: 1 }, 6.424);
+      tl.set("#zeta-28", { opacity: 1 }, 6.464);
+      tl.set("#zeta-29", { opacity: 1 }, 6.504);
+      tl.set("#zeta-30", { opacity: 1 }, 6.544);
+      tl.set("#zeta-31", { opacity: 1 }, 6.584);
+      tl.set("#zeta-32", { opacity: 1 }, 6.624);
+      tl.fromTo("#form", { opacity: 0, x: -160, y: 30, rotationY: -14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 4.994);
+      tl.fromTo("#m14", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 6.239);
+      tl.fromTo("#m15", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 6.399);
+      tl.fromTo("#m17", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 6.704);
+      tl.fromTo("#m18", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 6.864);
+      tl.fromTo("#m19", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 7.024);
+      tl.fromTo("#m21", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 7.17);
+      tl.fromTo("#m22", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 7.33);
+      tl.to("#s23", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 7.55);
+      tl.fromTo("#plan", { opacity: 0, x: 140, rotationY: 14, transformPerspective: 1400, filter: "blur(14px)" }, { opacity: 1, x: 0, rotationY: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 5.774);
+      tl.to("#critique", { strokeDashoffset: 0, duration: 0.9, ease: "power3.inOut" }, 6.239);
+      tl.fromTo("#z0", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 6.937);
+      tl.fromTo("#z1", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 7.137);
+      tl.fromTo("#z2", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 7.337);
+      tl.fromTo("#z3", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 7.537);
+      tl.fromTo("#z4", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 7.737);
+      tl.fromTo("#z5", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 7.937);
+      tl.fromTo("#z6", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 8.137);
+      tl.fromTo("#z7", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 8.337);
+      tl.fromTo("#z8", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 8.537);
+      tl.fromTo("#z9", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, 8.737);
+      tl.to("#zlab", { opacity: 1, duration: 0.3 }, 7.27);
+      tl.to("#camera", { keyframes: [{ scale: 1.12, filter: "blur(18px)", duration: 0.25, ease: "power2.in" }, { scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }] }, 9.262);
+      tl.set("#fond-sombre", { opacity: 1 }, 9.512);
+      tl.set("#fond-bleu", { opacity: 0 }, 9.512);
+      tl.set("#fond-clair", { opacity: 0 }, 9.512);
+      tl.set("#sc3", { opacity: 1 }, 9.495);
+      tl.set("#sc3", { opacity: 0 }, 14.146);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 9.495);
+      tl.fromTo("#mur", { opacity: 0, scale: 1.08, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out", immediateRender: false }, 9.595);
+      tl.to("#lueur", { x: 205, y: 172, duration: 0.5, ease: "power3.inOut" }, 10.425);
+      tl.to("#lueur", { x: 410, y: 344, duration: 0.5, ease: "power3.inOut" }, 11.355);
+      tl.to("#lueur", { x: -205, y: 344, duration: 0.5, ease: "power3.inOut" }, 12.285);
+      tl.to("#lueur", { x: 205, y: 516, duration: 0.5, ease: "power3.inOut" }, 13.215);
+      tl.to("#lueur", { x: 410, y: -172, duration: 0.5, ease: "power3.inOut" }, 14.145);
+      tl.fromTo("#ans", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, 9.695);
+      (() => { const o = { v: 0 }; tl.to(o, { v: 167, duration: 1.6, ease: "power2.out", onUpdate: () => { document.getElementById("ans").textContent = nombre(o.v) + ""; } }, 9.695); })();
+      tl.fromTo("#m25", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 11.355);
+      tl.fromTo("#m26", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 11.515);
+      tl.fromTo("#m27", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 11.675);
+      tl.fromTo("#p28", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 11.855);
+      tl.fromTo("#c29", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 11.82);
+      tl.fromTo("#c30", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 12.27);
+      tl.set("#r31", { opacity: 1 }, 13.867);
+      tl.fromTo("#r31", { y: 1100 }, { y: 0, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 13.867);
+      tl.to("#r31", { keyframes: [{ filter: "blur(22px)", duration: 0.25, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }] }, 13.867);
+      tl.set("#fond-sombre", { opacity: 0 }, 14.367);
+      tl.set("#fond-bleu", { opacity: 1 }, 14.367);
+      tl.set("#fond-clair", { opacity: 0 }, 14.367);
+      tl.set("#r31", { opacity: 0 }, 14.387);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 14.067);
+      tl.set("#sc4", { opacity: 1 }, 14.146);
+      tl.set("#sc4", { opacity: 0 }, 18.797);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 14.146);
+      tl.fromTo("#tab-v", { scale: 1.18 }, { scale: 1.02, duration: 5.116, ease: "none", immediateRender: false }, 14.146);
+      tl.fromTo("#tab", { opacity: 0, x: -160, y: 30, rotationY: -14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 14.246);
+      tl.fromTo("#m33", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 14.611);
+      tl.fromTo("#m34", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 14.771);
+      tl.fromTo("#p35", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 14.951);
+      tl.fromTo("#m37", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 15.541);
+      tl.fromTo("#m38", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 15.701);
+      tl.fromTo("#m39", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 15.861);
+      tl.to("#s40", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 16.081);
+      tl.fromTo("#p41", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 16.381);
+      tl.fromTo("#c42", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 16.006);
+      tl.fromTo("#c43", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 16.406);
+      tl.fromTo("#c44", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 16.806);
+      tl.to("#c44 .barre", { scaleX: 1, duration: 0.22, ease: "power2.inOut" }, 17.867);
+      tl.to("#c44", { opacity: 0.45, duration: 0.2 }, 17.967);
+      tl.fromTo("#r45", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 18.518);
+      tl.to("#r45", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.inOut" }, 18.618);
+      tl.to("#r45", { keyframes: [{ filter: "blur(16px)", duration: 0.275, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.275, ease: "power2.out" }] }, 18.618);
+      tl.to("#camera", { keyframes: [{ scale: 1.035, duration: 0.275, ease: "power2.in" }, { scale: 1, duration: 0.275, ease: "power2.out" }] }, 18.618);
+      tl.set("#fond-sombre", { opacity: 0 }, 19.168);
+      tl.set("#fond-bleu", { opacity: 0 }, 19.168);
+      tl.set("#fond-clair", { opacity: 1 }, 19.168);
+      tl.set("#r45", { opacity: 0 }, 19.188);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 18.818);
+      tl.set("#sc5", { opacity: 1 }, 18.797);
+      tl.set("#sc5", { opacity: 0 }, 23.448);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 18.797);
+      tl.fromTo("#m47", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 19.262);
+      tl.fromTo("#m48", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 19.422);
+      tl.fromTo("#m49", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 19.582);
+      tl.fromTo("#m51", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 20.192);
+      tl.fromTo("#m52", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 20.352);
+      tl.fromTo("#m53", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 20.512);
+      tl.fromTo("#m55", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 20.657);
+      tl.to("#s56", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 20.877);
+      tl.fromTo("#p57", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 21.177);
+      tl.fromTo("#duo", { opacity: 0, x: 160, y: 30, rotationY: 14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 19.727);
+      tl.fromTo("#lien", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 21.123);
+      tl.set("#r58", { opacity: 1 }, 23.169);
+      tl.fromTo("#r58", { y: 1100 }, { y: 0, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 23.169);
+      tl.to("#r58", { keyframes: [{ filter: "blur(22px)", duration: 0.25, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }] }, 23.169);
+      tl.set("#fond-sombre", { opacity: 1 }, 23.669);
+      tl.set("#fond-bleu", { opacity: 0 }, 23.669);
+      tl.set("#fond-clair", { opacity: 0 }, 23.669);
+      tl.set("#r58", { opacity: 0 }, 23.689);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 23.369);
+      tl.set("#sc6", { opacity: 1 }, 23.448);
+      tl.set("#sc6", { opacity: 0 }, 28.099);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 23.448);
+      tl.set("#lc0-0", { opacity: 1 }, 24.148);
+      tl.set("#lc0-1", { opacity: 1 }, 24.178);
+      tl.set("#lc0-2", { opacity: 1 }, 24.208);
+      tl.set("#lc0-3", { opacity: 1 }, 24.238);
+      tl.set("#lc0-4", { opacity: 1 }, 24.268);
+      tl.set("#lc0-5", { opacity: 1 }, 24.298);
+      tl.set("#lc0-6", { opacity: 1 }, 24.328);
+      tl.set("#lc0-7", { opacity: 1 }, 24.358);
+      tl.set("#lc0-8", { opacity: 1 }, 24.388);
+      tl.set("#lc0-9", { opacity: 1 }, 24.418);
+      tl.set("#lc0-10", { opacity: 1 }, 24.448);
+      tl.set("#lc0-11", { opacity: 1 }, 24.478);
+      tl.set("#lc0-12", { opacity: 1 }, 24.508);
+      tl.set("#lc0-13", { opacity: 1 }, 24.538);
+      tl.set("#lc0-14", { opacity: 1 }, 24.568);
+      tl.set("#lc0-15", { opacity: 1 }, 24.598);
+      tl.set("#lc0-16", { opacity: 1 }, 24.628);
+      tl.set("#lc0-17", { opacity: 1 }, 24.658);
+      tl.set("#lc0-18", { opacity: 1 }, 24.688);
+      tl.set("#lc0-19", { opacity: 1 }, 24.718);
+      tl.set("#lc0-20", { opacity: 1 }, 24.748);
+      tl.set("#lc0-21", { opacity: 1 }, 24.778);
+      tl.set("#lc0-22", { opacity: 1 }, 24.808);
+      tl.set("#lc0-23", { opacity: 1 }, 24.838);
+      tl.set("#lc0-24", { opacity: 1 }, 24.868);
+      tl.set("#lc0-25", { opacity: 1 }, 24.898);
+      tl.set("#lc0-26", { opacity: 1 }, 24.928);
+      tl.set("#lc0-27", { opacity: 1 }, 24.958);
+      tl.set("#lc1-0", { opacity: 1 }, 25.108);
+      tl.set("#lc1-1", { opacity: 1 }, 25.138);
+      tl.set("#lc1-2", { opacity: 1 }, 25.168);
+      tl.set("#lc1-3", { opacity: 1 }, 25.198);
+      tl.set("#lc1-4", { opacity: 1 }, 25.228);
+      tl.set("#lc1-5", { opacity: 1 }, 25.258);
+      tl.set("#lc1-6", { opacity: 1 }, 25.288);
+      tl.set("#lc1-7", { opacity: 1 }, 25.318);
+      tl.set("#lc1-8", { opacity: 1 }, 25.348);
+      tl.set("#lc1-9", { opacity: 1 }, 25.378);
+      tl.set("#lc1-10", { opacity: 1 }, 25.408);
+      tl.set("#lc1-11", { opacity: 1 }, 25.438);
+      tl.set("#lc1-12", { opacity: 1 }, 25.468);
+      tl.set("#lc1-13", { opacity: 1 }, 25.498);
+      tl.set("#lc1-14", { opacity: 1 }, 25.528);
+      tl.set("#lc1-15", { opacity: 1 }, 25.558);
+      tl.set("#lc1-16", { opacity: 1 }, 25.588);
+      tl.set("#lc1-17", { opacity: 1 }, 25.618);
+      tl.set("#lc1-18", { opacity: 1 }, 25.648);
+      tl.set("#lc1-19", { opacity: 1 }, 25.678);
+      tl.set("#lc1-20", { opacity: 1 }, 25.708);
+      tl.set("#lc1-21", { opacity: 1 }, 25.738);
+      tl.set("#lc1-22", { opacity: 1 }, 25.768);
+      tl.set("#lc1-23", { opacity: 1 }, 25.798);
+      tl.set("#lc1-24", { opacity: 1 }, 25.828);
+      tl.set("#lc1-25", { opacity: 1 }, 25.858);
+      tl.set("#lc1-26", { opacity: 1 }, 25.888);
+      tl.set("#lc1-27", { opacity: 1 }, 25.918);
+      tl.set("#lc1-28", { opacity: 1 }, 25.948);
+      tl.set("#lc1-29", { opacity: 1 }, 25.978);
+      tl.set("#lc2-0", { opacity: 1 }, 26.128);
+      tl.set("#lc2-1", { opacity: 1 }, 26.158);
+      tl.set("#lc2-2", { opacity: 1 }, 26.188);
+      tl.set("#lc2-3", { opacity: 1 }, 26.218);
+      tl.set("#lc2-4", { opacity: 1 }, 26.248);
+      tl.set("#lc2-5", { opacity: 1 }, 26.278);
+      tl.set("#lc2-6", { opacity: 1 }, 26.308);
+      tl.set("#lc2-7", { opacity: 1 }, 26.338);
+      tl.set("#lc2-8", { opacity: 1 }, 26.368);
+      tl.set("#lc2-9", { opacity: 1 }, 26.398);
+      tl.set("#lc2-10", { opacity: 1 }, 26.428);
+      tl.set("#lc2-11", { opacity: 1 }, 26.458);
+      tl.set("#lc2-12", { opacity: 1 }, 26.488);
+      tl.set("#lc2-13", { opacity: 1 }, 26.518);
+      tl.set("#lc2-14", { opacity: 1 }, 26.548);
+      tl.set("#lc2-15", { opacity: 1 }, 26.578);
+      tl.set("#lc2-16", { opacity: 1 }, 26.608);
+      tl.set("#lc2-17", { opacity: 1 }, 26.638);
+      tl.set("#lc2-18", { opacity: 1 }, 26.668);
+      tl.set("#lc2-19", { opacity: 1 }, 26.698);
+      tl.set("#lc2-20", { opacity: 1 }, 26.728);
+      tl.set("#lc2-21", { opacity: 1 }, 26.758);
+      tl.set("#lc2-22", { opacity: 1 }, 26.788);
+      tl.set("#lc2-23", { opacity: 1 }, 26.818);
+      tl.set("#lc2-24", { opacity: 1 }, 26.848);
+      tl.set("#lc2-25", { opacity: 1 }, 26.878);
+      tl.set("#lc2-26", { opacity: 1 }, 26.908);
+      tl.set("#lc2-27", { opacity: 1 }, 26.938);
+      tl.set("#lc2-28", { opacity: 1 }, 26.968);
+      tl.set("#lc2-29", { opacity: 1 }, 26.998);
+      tl.set("#lc2-30", { opacity: 1 }, 27.028);
+      tl.set("#lc2-31", { opacity: 1 }, 27.058);
+      tl.set("#lc2-32", { opacity: 1 }, 27.088);
+      tl.set("#lc2-33", { opacity: 1 }, 27.118);
+      tl.set("#lc2-34", { opacity: 1 }, 27.148);
+      tl.set("#lc2-35", { opacity: 1 }, 27.178);
+      tl.set("#lc2-36", { opacity: 1 }, 27.208);
+      tl.set("#lc2-37", { opacity: 1 }, 27.238);
+      tl.set("#lc3-0", { opacity: 1 }, 27.388);
+      tl.set("#lc3-1", { opacity: 1 }, 27.418);
+      tl.set("#lc3-2", { opacity: 1 }, 27.448);
+      tl.set("#lc3-3", { opacity: 1 }, 27.478);
+      tl.set("#lc3-4", { opacity: 1 }, 27.508);
+      tl.set("#lc3-5", { opacity: 1 }, 27.538);
+      tl.set("#lc3-6", { opacity: 1 }, 27.568);
+      tl.set("#lc3-7", { opacity: 1 }, 27.598);
+      tl.set("#lc3-8", { opacity: 1 }, 27.628);
+      tl.set("#lc3-9", { opacity: 1 }, 27.658);
+      tl.set("#lc3-10", { opacity: 1 }, 27.688);
+      tl.set("#lc3-11", { opacity: 1 }, 27.718);
+      tl.set("#lc3-12", { opacity: 1 }, 27.748);
+      tl.set("#lc3-13", { opacity: 1 }, 27.778);
+      tl.set("#lc3-14", { opacity: 1 }, 27.808);
+      tl.set("#lc3-15", { opacity: 1 }, 27.838);
+      tl.set("#lc3-16", { opacity: 1 }, 27.868);
+      tl.set("#lc3-17", { opacity: 1 }, 27.898);
+      tl.set("#lc4-0", { opacity: 1 }, 28.048);
+      tl.set("#lc4-1", { opacity: 1 }, 28.078);
+      tl.set("#lc4-2", { opacity: 1 }, 28.108);
+      tl.fromTo("#lean", { opacity: 0, x: -160, y: 30, rotationY: -14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 23.648);
+      tl.fromTo("#m60", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 24.843);
+      tl.fromTo("#m61", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 25.003);
+      tl.fromTo("#m63", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 25.308);
+      tl.fromTo("#m64", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 25.468);
+      tl.fromTo("#m66", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 25.774);
+      tl.to("#s67", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 25.994);
+      tl.fromTo("#p68", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 26.294);
+      tl.fromTo("#co6", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 26.704);
+      tl.fromTo("#r69", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 27.82);
+      tl.to("#r69", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.inOut" }, 27.92);
+      tl.to("#r69", { keyframes: [{ filter: "blur(16px)", duration: 0.275, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.275, ease: "power2.out" }] }, 27.92);
+      tl.to("#camera", { keyframes: [{ scale: 1.035, duration: 0.275, ease: "power2.in" }, { scale: 1, duration: 0.275, ease: "power2.out" }] }, 27.92);
+      tl.set("#fond-sombre", { opacity: 0 }, 28.47);
+      tl.set("#fond-bleu", { opacity: 1 }, 28.47);
+      tl.set("#fond-clair", { opacity: 0 }, 28.47);
+      tl.set("#r69", { opacity: 0 }, 28.49);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 28.12);
+      tl.set("#sc7", { opacity: 1 }, 28.099);
+      tl.set("#sc7", { opacity: 0 }, 32.75);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 28.099);
+      tl.fromTo("#flash7", { opacity: 0.7 }, { opacity: 0, duration: 0.35, immediateRender: false }, 28.099);
+      tl.fromTo("#m71", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 28.149);
+      tl.fromTo("#m72", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 28.349);
+      tl.fromTo("#m74", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 29.029);
+      tl.to("#s75", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 29.249);
+      tl.fromTo("#p76", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 29.549);
+      tl.fromTo("#note", { opacity: 0, x: 0, y: 120, rotationY: 0, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 29.494);
+      tl.fromTo("#cit", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", immediateRender: false }, 29.773);
+      tl.to("#camera", { keyframes: [{ scale: 1.12, filter: "blur(18px)", duration: 0.25, ease: "power2.in" }, { scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }] }, 32.517);
+      tl.set("#fond-sombre", { opacity: 1 }, 32.767);
+      tl.set("#fond-bleu", { opacity: 0 }, 32.767);
+      tl.set("#fond-clair", { opacity: 0 }, 32.767);
+      tl.set("#sc8", { opacity: 1 }, 32.75);
+      tl.set("#sc8", { opacity: 0 }, 37.401);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 32.75);
+      tl.fromTo("#murcode", { y: 0, opacity: 0 }, { y: -500, opacity: 1, duration: 4.651, ease: "none", immediateRender: false }, 32.75);
+      tl.fromTo("#n1", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, 32.9);
+      (() => { const o = { v: 0 }; tl.to(o, { v: 175187, duration: 1.4, ease: "power2.out", onUpdate: () => { document.getElementById("n1").textContent = nombre(o.v) + ""; } }, 32.9); })();
+      tl.fromTo("#n2", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, 34.61);
+      (() => { const o = { v: 0 }; tl.to(o, { v: 17000000, duration: 1.8, ease: "power2.out", onUpdate: () => { document.getElementById("n2").textContent = nombre(o.v) + ""; } }, 34.61); })();
+      tl.fromTo("#m78", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.308);
+      tl.fromTo("#m79", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.408);
+      tl.fromTo("#m80", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.508);
+      tl.fromTo("#m81", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.608);
+      tl.fromTo("#m82", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.708);
+      tl.fromTo("#m83", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.808);
+      tl.fromTo("#m84", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 35.908);
+      tl.fromTo("#m85", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 36.008);
+      tl.fromTo("#m86", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 36.108);
+      tl.fromTo("#p87", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 36.288);
+      tl.set("#r88", { opacity: 1 }, 37.122);
+      tl.fromTo("#r88", { y: 1100 }, { y: 0, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 37.122);
+      tl.to("#r88", { keyframes: [{ filter: "blur(22px)", duration: 0.25, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }] }, 37.122);
+      tl.set("#fond-sombre", { opacity: 0 }, 37.622);
+      tl.set("#fond-bleu", { opacity: 0 }, 37.622);
+      tl.set("#fond-clair", { opacity: 1 }, 37.622);
+      tl.set("#r88", { opacity: 0 }, 37.642);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 37.322);
+      tl.set("#sc9", { opacity: 1 }, 37.401);
+      tl.set("#sc9", { opacity: 0 }, 42.052);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 37.401);
+      tl.fromTo("#m90", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 37.866);
+      tl.fromTo("#m91", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 38.026);
+      tl.fromTo("#m92", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 38.186);
+      tl.fromTo("#m94", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 38.331);
+      tl.fromTo("#m96", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 38.796);
+      tl.fromTo("#m97", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 38.956);
+      tl.to("#s98", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 39.176);
+      tl.fromTo("#p99", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 39.476);
+      tl.fromTo("#check", { opacity: 0, x: 160, y: 30, rotationY: 14, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 38.099);
+      tl.to("#iv0", { backgroundColor: "#2341C9", duration: 0.2, ease: "power2.inOut" }, 39.261);
+      tl.to("#iv0 i", { x: 42, duration: 0.22, ease: "power3.inOut" }, 39.261);
+      tl.fromTo("#ok0", { opacity: 0.2, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 39.261);
+      tl.to("#iv1", { backgroundColor: "#2341C9", duration: 0.2, ease: "power2.inOut" }, 39.881);
+      tl.to("#iv1 i", { x: 42, duration: 0.22, ease: "power3.inOut" }, 39.881);
+      tl.fromTo("#ok1", { opacity: 0.2, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 39.881);
+      tl.to("#iv2", { backgroundColor: "#2341C9", duration: 0.2, ease: "power2.inOut" }, 40.501);
+      tl.to("#iv2 i", { x: 42, duration: 0.22, ease: "power3.inOut" }, 40.501);
+      tl.fromTo("#ok2", { opacity: 0.2, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 40.501);
+      tl.to("#iv3", { backgroundColor: "#2341C9", duration: 0.2, ease: "power2.inOut" }, 41.121);
+      tl.to("#iv3 i", { x: 42, duration: 0.22, ease: "power3.inOut" }, 41.121);
+      tl.fromTo("#ok3", { opacity: 0.2, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 41.121);
+      tl.fromTo("#r100", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 41.773);
+      tl.to("#r100", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.inOut" }, 41.873);
+      tl.to("#r100", { keyframes: [{ filter: "blur(16px)", duration: 0.275, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.275, ease: "power2.out" }] }, 41.873);
+      tl.to("#camera", { keyframes: [{ scale: 1.035, duration: 0.275, ease: "power2.in" }, { scale: 1, duration: 0.275, ease: "power2.out" }] }, 41.873);
+      tl.set("#fond-sombre", { opacity: 0 }, 42.423);
+      tl.set("#fond-bleu", { opacity: 1 }, 42.423);
+      tl.set("#fond-clair", { opacity: 0 }, 42.423);
+      tl.set("#r100", { opacity: 0 }, 42.443);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 42.073);
+      tl.set("#sc10", { opacity: 1 }, 42.052);
+      tl.set("#sc10", { opacity: 0 }, 46.703);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 42.052);
+      tl.fromTo("#m102", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.152);
+      tl.fromTo("#m103", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.312);
+      tl.fromTo("#m104", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.472);
+      tl.fromTo("#m105", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.632);
+      tl.fromTo("#m106", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.792);
+      tl.fromTo("#m107", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.952);
+      tl.fromTo("#m109", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 42.982);
+      tl.fromTo("#m110", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 43.142);
+      tl.fromTo("#m111", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 43.302);
+      tl.fromTo("#m112", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 43.462);
+      tl.to("#s113", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 43.682);
+      tl.fromTo("#p114", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 43.982);
+      tl.fromTo(".barres", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 43.447);
+      tl.fromTo("#j1", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut", immediateRender: false }, 43.912);
+      tl.fromTo("#j2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 44.843);
+      tl.set("#r115", { opacity: 1 }, 46.424);
+      tl.fromTo("#r115", { y: 1100 }, { y: 0, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 46.424);
+      tl.to("#r115", { keyframes: [{ filter: "blur(22px)", duration: 0.25, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }] }, 46.424);
+      tl.set("#fond-sombre", { opacity: 0 }, 46.924);
+      tl.set("#fond-bleu", { opacity: 0 }, 46.924);
+      tl.set("#fond-clair", { opacity: 1 }, 46.924);
+      tl.set("#r115", { opacity: 0 }, 46.944);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 46.624);
+      tl.set("#sc11", { opacity: 1 }, 46.703);
+      tl.set("#sc11", { opacity: 0 }, 51.354);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 46.703);
+      tl.fromTo("#m117", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 46.803);
+      tl.fromTo("#m118", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 46.963);
+      tl.fromTo("#m120", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 47.633);
+      tl.fromTo("#m121", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 47.793);
+      tl.to("#s122", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 48.013);
+      tl.fromTo("#p123", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 48.313);
+      tl.fromTo("#q0", { opacity: 0, x: 0, y: 120, rotationY: 0, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 47.912);
+      tl.fromTo("#q1", { opacity: 0, x: 0, y: 120, rotationY: 0, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, 48.912);
+      tl.to("#camera", { keyframes: [{ scale: 1.12, filter: "blur(18px)", duration: 0.25, ease: "power2.in" }, { scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }] }, 51.121);
+      tl.set("#fond-sombre", { opacity: 1 }, 51.371);
+      tl.set("#fond-bleu", { opacity: 0 }, 51.371);
+      tl.set("#fond-clair", { opacity: 0 }, 51.371);
+      tl.set("#sc12", { opacity: 1 }, 51.354);
+      tl.set("#sc12", { opacity: 0 }, 56.005);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 4.651, ease: "none", immediateRender: false }, 51.354);
+      tl.fromTo("#m125", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 51.454);
+      tl.to("#s126", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 51.674);
+      tl.fromTo("#m128", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 52.284);
+      tl.fromTo("#m129", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 52.444);
+      tl.fromTo("#m130", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 52.604);
+      tl.fromTo("#m131", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 52.764);
+      tl.fromTo("#p132", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 52.944);
+      tl.fromTo("#st0", { opacity: 0, x: 80, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 52.517);
+      tl.fromTo("#st1", { opacity: 0, x: 80, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 53.117);
+      tl.fromTo("#st2", { opacity: 0, x: 80, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 53.717);
+      tl.fromTo("#co12", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 54.61);
+      tl.set("#r133", { opacity: 1 }, 55.726);
+      tl.fromTo("#r133", { y: 1100 }, { y: 0, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 55.726);
+      tl.to("#r133", { keyframes: [{ filter: "blur(22px)", duration: 0.25, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }] }, 55.726);
+      tl.set("#fond-sombre", { opacity: 0 }, 56.226);
+      tl.set("#fond-bleu", { opacity: 1 }, 56.226);
+      tl.set("#fond-clair", { opacity: 0 }, 56.226);
+      tl.set("#r133", { opacity: 0 }, 56.246);
+      tl.fromTo(".trait", { x: -400, opacity: 0.8 }, { x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }, 55.926);
+      tl.set("#sc13", { opacity: 1 }, 56.005);
+      tl.set("#sc13", { opacity: 0 }, 63.6);
+      tl.fromTo("#pousse", { scale: 1 }, { scale: 1.035, duration: 7.595, ease: "none", immediateRender: false }, 56.005);
+      tl.fromTo("#m135", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 56.155);
+      tl.fromTo("#m136", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 56.315);
+      tl.fromTo("#m137", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 56.475);
+      tl.fromTo("#m138", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 56.635);
+      tl.fromTo("#p139", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 56.815);
+      tl.fromTo("#m141", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 57.865);
+      tl.fromTo("#m142", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 58.025);
+      tl.fromTo("#m144", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 58.331);
+      tl.fromTo("#m145", { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 58.491);
+      tl.to("#s146", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 58.711);
+      tl.fromTo("#p147", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, 59.011);
+      tl.fromTo("#pil", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 59.726);
+      tl.to("#soie", { x: -160, y: -40, rotation: 3, duration: 63.6, ease: "none" }, 0);
+    </script>
+  </body>
+</html>

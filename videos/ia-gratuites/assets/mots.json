@@ -1,0 +1,1082 @@
+[
+{
+"text": "Et",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "si",
+"start": 0.2,
+"end": 0.38
+},
+{
+"text": "je",
+"start": 0.38,
+"end": 0.5
+},
+{
+"text": "te",
+"start": 0.5,
+"end": 0.58
+},
+{
+"text": "disais",
+"start": 0.58,
+"end": 0.92
+},
+{
+"text": "que",
+"start": 0.92,
+"end": 1.08
+},
+{
+"text": "tu",
+"start": 1.08,
+"end": 1.22
+},
+{
+"text": "dépenses",
+"start": 1.22,
+"end": 1.58
+},
+{
+"text": "peut",
+"start": 1.58,
+"end": 1.82
+},
+{
+"text": "-être",
+"start": 1.82,
+"end": 2.04
+},
+{
+"text": "de",
+"start": 2.04,
+"end": 2.22
+},
+{
+"text": "l",
+"start": 2.22,
+"end": 2.28
+},
+{
+"text": "'argent",
+"start": 2.28,
+"end": 2.52
+},
+{
+"text": "inutilement",
+"start": 2.52,
+"end": 3.36
+},
+{
+"text": "dans",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "tes",
+"start": 3.52,
+"end": 3.66
+},
+{
+"text": "abonnements",
+"start": 3.66,
+"end": 4.16
+},
+{
+"text": "à",
+"start": 4.16,
+"end": 4.3
+},
+{
+"text": "l",
+"start": 4.3,
+"end": 4.36
+},
+{
+"text": "'intelligence",
+"start": 4.36,
+"end": 4.7
+},
+{
+"text": "artificielle",
+"start": 4.7,
+"end": 5.44
+},
+{
+"text": "?",
+"start": 5.44,
+"end": 6.0
+},
+{
+"text": "ChatGPT,",
+"start": 6.0,
+"end": 6.74
+},
+{
+"text": "Claude,",
+"start": 7.1,
+"end": 7.54
+},
+{
+"text": "ElevenLabs,",
+"start": 7.84,
+"end": 8.5
+},
+{
+"text": "Meshy,",
+"start": 8.8,
+"end": 9.16
+},
+{
+"text": "ces",
+"start": 9.78,
+"end": 10.0
+},
+{
+"text": "outils",
+"start": 10.0,
+"end": 10.26
+},
+{
+"text": "sont",
+"start": 10.26,
+"end": 10.46
+},
+{
+"text": "excellents.",
+"start": 10.46,
+"end": 11.12
+},
+{
+"text": "Mais",
+"start": 11.6,
+"end": 11.86
+},
+{
+"text": "savais",
+"start": 11.86,
+"end": 12.26
+},
+{
+"text": "-tu",
+"start": 12.26,
+"end": 12.36
+},
+{
+"text": "qu",
+"start": 12.36,
+"end": 12.5
+},
+{
+"text": "'il",
+"start": 12.5,
+"end": 12.56
+},
+{
+"text": "existe",
+"start": 12.56,
+"end": 12.9
+},
+{
+"text": "des",
+"start": 12.9,
+"end": 13.14
+},
+{
+"text": "alternatives",
+"start": 13.14,
+"end": 13.48
+},
+{
+"text": "gratuites",
+"start": 13.48,
+"end": 14.44
+},
+{
+"text": "qui",
+"start": 14.44,
+"end": 14.58
+},
+{
+"text": "peuvent",
+"start": 14.58,
+"end": 14.76
+},
+{
+"text": "faire",
+"start": 14.76,
+"end": 14.96
+},
+{
+"text": "une",
+"start": 14.96,
+"end": 15.12
+},
+{
+"text": "grande",
+"start": 15.12,
+"end": 15.38
+},
+{
+"text": "partie",
+"start": 15.38,
+"end": 15.68
+},
+{
+"text": "du",
+"start": 15.68,
+"end": 15.88
+},
+{
+"text": "même",
+"start": 15.88,
+"end": 16.0
+},
+{
+"text": "travail",
+"start": 16.0,
+"end": 16.36
+},
+{
+"text": "?",
+"start": 16.36,
+"end": 17.0
+},
+{
+"text": "Par",
+"start": 17.0,
+"end": 17.24
+},
+{
+"text": "exemple,",
+"start": 17.24,
+"end": 17.54
+},
+{
+"text": "pour",
+"start": 18.02,
+"end": 18.12
+},
+{
+"text": "remplacer",
+"start": 18.12,
+"end": 18.56
+},
+{
+"text": "ChatGPT",
+"start": 18.56,
+"end": 19.3
+},
+{
+"text": "ou",
+"start": 19.3,
+"end": 19.48
+},
+{
+"text": "Claude,",
+"start": 19.48,
+"end": 19.9
+},
+{
+"text": "tu",
+"start": 20.26,
+"end": 20.34
+},
+{
+"text": "peux",
+"start": 20.34,
+"end": 20.48
+},
+{
+"text": "essayer",
+"start": 20.48,
+"end": 20.78
+},
+{
+"text": "DeepSeek,",
+"start": 20.78,
+"end": 21.6
+},
+{
+"text": "Qwen",
+"start": 21.9,
+"end": 22.22
+},
+{
+"text": "ou",
+"start": 22.22,
+"end": 22.64
+},
+{
+"text": "Mistral",
+"start": 22.64,
+"end": 23.08
+},
+{
+"text": "Le",
+"start": 23.08,
+"end": 23.24
+},
+{
+"text": "Chat.",
+"start": 23.24,
+"end": 23.44
+},
+{
+"text": "Pour",
+"start": 23.44,
+"end": 24.2
+},
+{
+"text": "la",
+"start": 24.2,
+"end": 24.32
+},
+{
+"text": "génération",
+"start": 24.32,
+"end": 24.72
+},
+{
+"text": "de",
+"start": 24.72,
+"end": 24.94
+},
+{
+"text": "voix,",
+"start": 24.94,
+"end": 25.16
+},
+{
+"text": "si",
+"start": 25.48,
+"end": 25.62
+},
+{
+"text": "tu",
+"start": 25.62,
+"end": 25.72
+},
+{
+"text": "utilises",
+"start": 25.72,
+"end": 26.14
+},
+{
+"text": "ElevenLabs,",
+"start": 26.14,
+"end": 26.84
+},
+{
+"text": "tu",
+"start": 27.26,
+"end": 27.32
+},
+{
+"text": "peux",
+"start": 27.32,
+"end": 27.46
+},
+{
+"text": "essayer",
+"start": 27.46,
+"end": 27.76
+},
+{
+"text": "TTSMaker",
+"start": 27.76,
+"end": 28.84
+},
+{
+"text": "ou",
+"start": 28.84,
+"end": 29.18
+},
+{
+"text": "Kokoro.",
+"start": 29.18,
+"end": 29.62
+},
+{
+"text": "Tu",
+"start": 30.24,
+"end": 30.46
+},
+{
+"text": "veux",
+"start": 30.46,
+"end": 30.58
+},
+{
+"text": "générer",
+"start": 30.58,
+"end": 30.88
+},
+{
+"text": "des",
+"start": 30.88,
+"end": 31.06
+},
+{
+"text": "modèles",
+"start": 31.06,
+"end": 31.34
+},
+{
+"text": "3D",
+"start": 31.34,
+"end": 31.7
+},
+{
+"text": "avec",
+"start": 31.7,
+"end": 31.92
+},
+{
+"text": "Meshy",
+"start": 31.92,
+"end": 32.36
+},
+{
+"text": "AI",
+"start": 32.36,
+"end": 32.56
+},
+{
+"text": "?",
+"start": 32.56,
+"end": 33.3
+},
+{
+"text": "Et",
+"start": 33.3,
+"end": 33.42
+},
+{
+"text": "c",
+"start": 33.42,
+"end": 33.54
+},
+{
+"text": "'est",
+"start": 33.54,
+"end": 33.6
+},
+{
+"text": "Tripo",
+"start": 33.6,
+"end": 34.06
+},
+{
+"text": "AI",
+"start": 34.06,
+"end": 34.32
+},
+{
+"text": "ou",
+"start": 34.32,
+"end": 34.76
+},
+{
+"text": "Hunyuan3D.",
+"start": 34.76,
+"end": 35.7
+},
+{
+"text": "Pour",
+"start": 36.28,
+"end": 36.46
+},
+{
+"text": "générer",
+"start": 36.46,
+"end": 36.76
+},
+{
+"text": "des",
+"start": 36.76,
+"end": 36.94
+},
+{
+"text": "images,",
+"start": 36.94,
+"end": 37.26
+},
+{
+"text": "tu",
+"start": 37.58,
+"end": 37.66
+},
+{
+"text": "peux",
+"start": 37.66,
+"end": 37.78
+},
+{
+"text": "utiliser",
+"start": 37.78,
+"end": 38.22
+},
+{
+"text": "Flux",
+"start": 38.22,
+"end": 38.66
+},
+{
+"text": "ou",
+"start": 38.66,
+"end": 39.02
+},
+{
+"text": "Leonardo",
+"start": 39.02,
+"end": 39.4
+},
+{
+"text": "AI.",
+"start": 39.4,
+"end": 39.88
+},
+{
+"text": "Et",
+"start": 40.6,
+"end": 40.74
+},
+{
+"text": "pour",
+"start": 40.74,
+"end": 40.88
+},
+{
+"text": "créer",
+"start": 40.88,
+"end": 41.1
+},
+{
+"text": "de",
+"start": 41.1,
+"end": 41.24
+},
+{
+"text": "la",
+"start": 41.24,
+"end": 41.34
+},
+{
+"text": "musique",
+"start": 41.34,
+"end": 41.62
+},
+{
+"text": "avec",
+"start": 41.62,
+"end": 41.9
+},
+{
+"text": "l",
+"start": 41.9,
+"end": 42.06
+},
+{
+"text": "'intelligence",
+"start": 42.06,
+"end": 42.38
+},
+{
+"text": "artificielle,",
+"start": 42.38,
+"end": 43.08
+},
+{
+"text": "tu",
+"start": 43.46,
+"end": 43.56
+},
+{
+"text": "peux",
+"start": 43.56,
+"end": 43.68
+},
+{
+"text": "découvrir",
+"start": 43.68,
+"end": 44.16
+},
+{
+"text": "MusicGen",
+"start": 44.16,
+"end": 44.98
+},
+{
+"text": "ou",
+"start": 44.98,
+"end": 45.32
+},
+{
+"text": "Stable",
+"start": 45.32,
+"end": 45.72
+},
+{
+"text": "Audio.",
+"start": 45.72,
+"end": 45.98
+},
+{
+"text": "Mais",
+"start": 46.68,
+"end": 46.88
+},
+{
+"text": "attends,",
+"start": 46.88,
+"end": 47.12
+},
+{
+"text": "ce",
+"start": 47.44,
+"end": 47.6
+},
+{
+"text": "n",
+"start": 47.6,
+"end": 47.62
+},
+{
+"text": "'est",
+"start": 47.62,
+"end": 47.68
+},
+{
+"text": "pas",
+"start": 47.68,
+"end": 47.82
+},
+{
+"text": "tout",
+"start": 47.82,
+"end": 47.98
+},
+{
+"text": "!",
+"start": 47.98,
+"end": 48.46
+},
+{
+"text": "Certains",
+"start": 48.46,
+"end": 48.98
+},
+{
+"text": "de",
+"start": 48.98,
+"end": 49.04
+},
+{
+"text": "ces",
+"start": 49.04,
+"end": 49.2
+},
+{
+"text": "modèles",
+"start": 49.2,
+"end": 49.56
+},
+{
+"text": "peuvent",
+"start": 49.56,
+"end": 49.74
+},
+{
+"text": "même",
+"start": 49.74,
+"end": 50.02
+},
+{
+"text": "fonctionner",
+"start": 50.02,
+"end": 50.56
+},
+{
+"text": "directement",
+"start": 50.56,
+"end": 51.06
+},
+{
+"text": "sur",
+"start": 51.06,
+"end": 51.46
+},
+{
+"text": "ton",
+"start": 51.46,
+"end": 51.58
+},
+{
+"text": "ordinateur,",
+"start": 51.58,
+"end": 52.22
+},
+{
+"text": "sans",
+"start": 52.4,
+"end": 52.68
+},
+{
+"text": "abonnement",
+"start": 52.68,
+"end": 53.08
+},
+{
+"text": "mensuel.",
+"start": 53.08,
+"end": 53.5
+},
+{
+"text": "C",
+"start": 54.06,
+"end": 54.2
+},
+{
+"text": "'est",
+"start": 54.2,
+"end": 54.24
+},
+{
+"text": "ce",
+"start": 54.24,
+"end": 54.3
+},
+{
+"text": "qu",
+"start": 54.3,
+"end": 54.36
+},
+{
+"text": "'on",
+"start": 54.36,
+"end": 54.4
+},
+{
+"text": "appelle",
+"start": 54.4,
+"end": 54.7
+},
+{
+"text": "des",
+"start": 54.7,
+"end": 55.0
+},
+{
+"text": "modèles",
+"start": 55.0,
+"end": 55.42
+},
+{
+"text": "locaux.",
+"start": 55.42,
+"end": 56.0
+},
+{
+"text": "Tu",
+"start": 56.36,
+"end": 56.5
+},
+{
+"text": "télécharges",
+"start": 56.5,
+"end": 57.04
+},
+{
+"text": "l",
+"start": 57.04,
+"end": 57.14
+},
+{
+"text": "'intelligence",
+"start": 57.14,
+"end": 57.48
+},
+{
+"text": "artificielle",
+"start": 57.48,
+"end": 58.2
+},
+{
+"text": "et",
+"start": 58.2,
+"end": 58.58
+},
+{
+"text": "tu",
+"start": 58.58,
+"end": 58.7
+},
+{
+"text": "l",
+"start": 58.7,
+"end": 58.84
+},
+{
+"text": "'exécutes",
+"start": 58.84,
+"end": 59.28
+},
+{
+"text": "sur",
+"start": 59.28,
+"end": 59.44
+},
+{
+"text": "ta",
+"start": 59.44,
+"end": 59.58
+},
+{
+"text": "propre",
+"start": 59.58,
+"end": 59.88
+},
+{
+"text": "machine.",
+"start": 59.88,
+"end": 60.3
+},
+{
+"text": "Bien",
+"start": 61.04,
+"end": 61.24
+},
+{
+"text": "sûr,",
+"start": 61.24,
+"end": 61.48
+},
+{
+"text": "les",
+"start": 61.88,
+"end": 61.98
+},
+{
+"text": "versions",
+"start": 61.98,
+"end": 62.24
+},
+{
+"text": "gratuites",
+"start": 62.24,
+"end": 62.7
+},
+{
+"text": "ont",
+"start": 62.7,
+"end": 62.78
+},
+{
+"text": "parfois",
+"start": 62.78,
+"end": 63.06
+},
+{
+"text": "des",
+"start": 63.06,
+"end": 63.2
+},
+{
+"text": "limites",
+"start": 63.2,
+"end": 63.58
+},
+{
+"text": "et",
+"start": 63.58,
+"end": 63.9
+},
+{
+"text": "les",
+"start": 63.9,
+"end": 64.02
+},
+{
+"text": "résultats",
+"start": 64.02,
+"end": 64.48
+},
+{
+"text": "ne",
+"start": 64.48,
+"end": 64.6
+},
+{
+"text": "sont",
+"start": 64.6,
+"end": 64.76
+},
+{
+"text": "pas",
+"start": 64.76,
+"end": 64.94
+},
+{
+"text": "toujours",
+"start": 64.94,
+"end": 65.2
+},
+{
+"text": "identiques",
+"start": 65.2,
+"end": 65.76
+},
+{
+"text": "aux",
+"start": 65.76,
+"end": 65.84
+},
+{
+"text": "versions",
+"start": 65.84,
+"end": 66.1
+},
+{
+"text": "payantes.",
+"start": 66.1,
+"end": 66.54
+},
+{
+"text": "Mais",
+"start": 67.1,
+"end": 67.28
+},
+{
+"text": "pourquoi",
+"start": 67.28,
+"end": 67.72
+},
+{
+"text": "payer",
+"start": 67.72,
+"end": 68.04
+},
+{
+"text": "systématiquement",
+"start": 68.04,
+"end": 68.98
+},
+{
+"text": "quand",
+"start": 68.98,
+"end": 69.4
+},
+{
+"text": "une",
+"start": 69.4,
+"end": 69.58
+},
+{
+"text": "alternative",
+"start": 69.58,
+"end": 69.88
+},
+{
+"text": "gratuite",
+"start": 69.88,
+"end": 70.64
+},
+{
+"text": "peut",
+"start": 70.64,
+"end": 70.88
+},
+{
+"text": "déjà",
+"start": 70.88,
+"end": 71.26
+},
+{
+"text": "faire",
+"start": 71.26,
+"end": 71.44
+},
+{
+"text": "le",
+"start": 71.44,
+"end": 71.56
+},
+{
+"text": "travail",
+"start": 71.56,
+"end": 71.88
+},
+{
+"text": "?",
+"start": 71.88,
+"end": 72.58
+},
+{
+"text": "Abonne",
+"start": 72.58,
+"end": 72.86
+},
+{
+"text": "-toi",
+"start": 72.86,
+"end": 73.1
+},
+{
+"text": "pour",
+"start": 73.1,
+"end": 73.32
+},
+{
+"text": "découvrir",
+"start": 73.32,
+"end": 73.74
+},
+{
+"text": "d",
+"start": 73.74,
+"end": 74.04
+},
+{
+"text": "'autres",
+"start": 74.04,
+"end": 74.16
+},
+{
+"text": "technologies",
+"start": 74.16,
+"end": 74.72
+},
+{
+"text": "que",
+"start": 74.72,
+"end": 74.94
+},
+{
+"text": "tu",
+"start": 74.94,
+"end": 75.04
+},
+{
+"text": "ne",
+"start": 75.04,
+"end": 75.16
+},
+{
+"text": "connaissais",
+"start": 75.16,
+"end": 75.52
+},
+{
+"text": "probablement",
+"start": 75.52,
+"end": 76.12
+},
+{
+"text": "pas.",
+"start": 76.12,
+"end": 76.3
+}
+]
