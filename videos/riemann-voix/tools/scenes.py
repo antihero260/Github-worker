@@ -20,6 +20,19 @@ def dits(L, idx, avance=0.06, son_cle=None, souligne_apres=0.22):
     return fin
 
 
+def punch(t, px, py, s=1.1, d=0.8):
+    """Zoom avant de la caméra vers un point (px, py) qui reste fixe à l'écran ; zoom limité et point ramené vers le centre
+    pour ne jamais sortir le texte du cadre (marge gauche à 150 px)."""
+    px, py = min(max(px, 780), 1140), min(max(py, 420), 660)
+    s = min(s, 1.055)
+    j(f'tl.to("#recadre", {{ x: {(px - 960) * (1 - s):.0f}, y: {(py - 540) * (1 - s):.0f}, scale: {s}, duration: {d}, ease: "power2.inOut" }}, {r(t)});')
+    son(t, "zoom-in", 0.16)
+
+
+def retour(t, d=0.9):
+    j(f'tl.to("#recadre", {{ x: 0, y: 0, scale: 1, duration: {d}, ease: "power2.inOut" }}, {r(t)});')
+
+
 def tuile(texte, x, y, taille=120, parent=None, cls="tuile"):
     tid = nid("t")
     parent.append(f'<div class="{cls}" id="{tid}" style="left: {x}px; top: {y}px; width: {taille}px; height: {taille}px; font-size: {round(taille * 0.42)}px">{texte}</div>')
@@ -36,32 +49,96 @@ def apparait(sel, t, dy=50, d=0.45):
     j(f'tl.fromTo("{sel}", {{ opacity: 0, y: {dy}, filter: "blur(12px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: {d}, ease: "power3.out", immediateRender: false }}, {r(t)});')
 
 
-# ================================================================ S1 (0 → 9,7) : sombre — une IA aurait résolu un problème de 167 ans
+# ================================================================ S1 (0 → 9,7) : sombre — HOOK : un monde en profondeur que la caméra traverse
 S = []
 scene("sc1", 0, 9.7)
-L1 = ligne("Et si une", 150, 250, 72, parent=S)
-L2 = ligne("IA", 150, 330, 220, cle=True, parent=S)
-L3 = ligne("venait de résoudre", 150, 590, 72, parent=S)
-L4 = ligne("un problème ?", 150, 680, 72, parent=S)
-dits(L1, [0, 1, 6]); dits(L2, [7], son_cle="impact-basse"); dits(L3, [9, 12, 13]); dits(L4, [14, 15])
-mur = ['<div id="mur" style="position: absolute; left: 1000px; top: 110px; width: 820px; height: 860px; opacity: 0">']
-imgs = [f"assets/img/murs/m{k}.jpg" for k in range(1, 15)] + ["assets/img/riemann.jpg", "assets/img/hilbert.jpg"]
-for k in range(20):
-    col, row = k % 4, k // 4
-    mur.append(f'<div class="vignette" style="left: {col * 205}px; top: {row * 172}px"><img src="{imgs[(k * 7) % len(imgs)]}" alt="" /></div>')
-mur.append('<div id="lueur" class="vignette allumee" style="left: 0px; top: 0px"><img src="assets/img/riemann.jpg" alt="" /></div></div>')
-S.append("".join(mur))
-apparait("#mur", W(19) - 0.2, dy=0)
-son(W(19) - 0.2, "swell-court", 0.22)
-for k, (cx, cy) in enumerate([(410, 172), (615, 516), (205, 688), (410, 344), (0, 516)]):
-    j(f'tl.to("#lueur", {{ x: {cx}, y: {cy}, duration: 0.45, ease: "power3.inOut" }}, {r(W(20) + 0.55 * k)});')
-    son(W(20) + 0.55 * k, "balaie-petit", 0.16)
-sort([L1[0], L2[0], L3[0], L4[0]], W(29) - 0.35)
-S.append('<div class="ligne" id="big167" style="opacity: 0; left: 150px; top: 330px; width: 820px; font-size: 260px; color: #fff; font-weight: 800; letter-spacing: -0.045em"><span id="ans">0</span></div>')
+
+
+def decoupe(src, x, y, h, parent, cls="decoupe", op=1, extra=""):
+    did = nid("dc")
+    parent.append(f'<img class="{cls}" id="{did}" src="assets/decoupes/{src}.png" alt="" style="left: {x}px; top: {y}px; height: {h}px; opacity: {op}{extra}" />')
+    return did
+
+
+LOIN, MILIEU, PRES = [], [], []
+# plan lointain (parallaxe 0,5) : tuiles et formules floues un peu partout
+LOIN_ELTS = [("2", -900, 180), ("ζ(s)", -500, 820), ("7", -150, 120), ("Σ 1/nˢ", 250, 900), ("13", 640, 90), ("π(x)", 1050, 940), ("½", 1500, 140),
+             ("11", 1760, 560), ("ζ(s) = 0", 2300, 160), ("3", 2700, 720), ("29", 3050, 260), ("5", -1300, 560), ("Re(s)", 3300, 900), ("17", 800, 560)]
+for k, (txt, x, y) in enumerate(LOIN_ELTS):
+    LOIN.append(f'<div class="flotte" data-layout-ignore style="left: {x}px; top: {y}px; font-size: {44 + (k % 3) * 16}px">{txt}</div>')
+# plan du milieu : halo derrière « IA », zone droite (équations + mathématicien au tableau), zone gauche (les génies)
+MILIEU.append('<div class="anneau" id="anneau" style="left: 560px; top: 140px"></div>')
+EQS = [("ζ(s) = Σ 1/nˢ", 1980, 240), ("Re(s) = ½", 2520, 640), ("π(x) ≈ x / ln x", 2080, 860)]
+eq_ids = []
+for txt, x, y in EQS:
+    eid = nid("eq")
+    eq_ids.append(eid)
+    MILIEU.append(f'<div class="eq-carte" id="{eid}" style="left: {x}px; top: {y}px; opacity: 0">{txt}</div>')
+prof = decoupe("prof-dos", 2280, 170, 640, MILIEU, op=0)
+GENIES = [("euler", "Euler", -560), ("gauss", "Gauss", -280), ("riemann", "Riemann", 0), ("hilbert", "Hilbert", 290)]
+gen_ids = []
+for src, nom, x in GENIES:
+    from PIL import Image as _Im
+    _w, _h = _Im.open(ICI / f"assets/decoupes/{src}.png").size
+    larg = round(_w * 360 / _h)
+    gid = decoupe(src, x, 300, 360, MILIEU, op=0)
+    lid = nid("gl")
+    MILIEU.append(f'<div class="nom-genie" id="{lid}" style="left: {x + larg // 2 - 150}px; top: 680px; opacity: 0">{nom}</div>')
+    gen_ids.append((gid, lid))
+# plan proche (parallaxe 1,25) : tuiles nettes qui passent devant
+PRES_ELTS = [("3", 1650, 300), ("5", 2350, 120), ("7", 2900, 480), ("2", -260, 820), ("11", 1250, 60)]
+for k, (txt, x, y) in enumerate(PRES_ELTS):
+    PRES.append(f'<div class="tuile proche" data-layout-ignore style="left: {x}px; top: {y}px">{txt}</div>')
+S.append('<div class="couche" id="c1loin">' + "".join(LOIN) + '</div><div class="couche" id="c1milieu">' + "".join(MILIEU) + '</div>'
+         '<div class="couche" id="c1pres">' + "".join(PRES) + "</div>")
+# la caméra du monde : (instant, X, Y, échelle, durée) ; chaque couche suit avec son facteur de parallaxe
+CAM1 = [(0.0, 0, 0, 1.0, 0.75), (W(6) - 0.1, 0, 0, 1.16, 0.7), (W(9) - 0.15, 720, 30, 1.0, 1.3), (W(15) + 0.2, 820, 30, 1.06, 1.6),
+        (W(19) - 0.35, -700, -40, 1.0, 1.2), (W(25) - 0.1, -740, -40, 1.08, 1.0), (W(29) - 0.25, 0, 0, 0.84, 1.0)]
+j('tl.set(["#c1loin", "#c1milieu", "#c1pres"], { scale: 1.3, transformOrigin: "50% 50%" }, 0);')
+for (t, X, Y, Sc, d) in CAM1:
+    for lid, f in (("c1loin", 0.5), ("c1milieu", 1.0), ("c1pres", 1.25)):
+        j(f'tl.to("#{lid}", {{ x: {-X * f:.0f}, y: {-Y * f:.0f}, scale: {1 + (Sc - 1) * f:.3f}, duration: {d}, ease: "power2.inOut" }}, {r(t)});')
+    if t > 0.5 and abs(X) > 0:
+        flou_geste("#c1pres", t + 0.1, d * 0.8, 6)
+son(0.0, "trailer-impact", 0.26)
+son(0.02, "souffle-cine", 0.3)
+for (t, X, Y, Sc, d) in CAM1[2:]:
+    son(t, "whoosh-cine", 0.24)
+# l'anneau lumineux respire derrière « IA »
+j(f'tl.fromTo("#anneau", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(6))});')
+j(f'tl.to("#anneau", {{ rotation: 90, duration: 3, ease: "none" }}, {r(W(6))});')
+# textes (fixes à l'écran, au-dessus du monde)
+L1 = ligne("Et si une", 0, 300, 76, align="center", w=1920, parent=S)
+L2 = ligne("IA", 0, 390, 260, align="center", w=1920, cle=True, parent=S)
+dits(L1, [0, 1, 6]); dits(L2, [7], son_cle="impact-basse")
+H.append('<div class="flash" id="flash1"></div>')
+j(f'tl.fromTo("#flash1", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {r(W(7) - 0.06)});')
+sort([L1[0], L2[0]], W(9) - 0.25, dy=-40)
+L3 = ligne("venait de résoudre", 150, 640, 76, parent=S)
+L4 = ligne("un problème mathématique", 150, 740, 96, cle=True, parent=S)
+dits(L3, [9, 12, 13]); dits(L4, [14, 15, 16])
+for k, eid in enumerate(eq_ids):
+    pop("#" + eid, W(12) + 0.25 * k, "pop-sec", 0.2)
+j(f'tl.fromTo("#{prof}", {{ opacity: 0, y: 80, filter: "blur(10px) grayscale(1)" }}, {{ opacity: 1, y: 0, filter: "blur(0px) grayscale(1)", duration: 0.6, ease: "power3.out", immediateRender: false }}, {r(W(14))});')
+sort([L3[0], L4[0]], W(19) - 0.45, dy=40)
+L5 = ligne("Les plus grands", 1300, 380, 76, parent=S)
+L6 = ligne("génies", 1300, 470, 170, cle=True, parent=S)
+L7 = ligne("du monde", 1300, 660, 76, parent=S)
+dits(L5, [19, 20, 21]); dits(L6, [22]); dits(L7, [23, 24])
+for k, (gid, lid) in enumerate(gen_ids):
+    t = W(19) + 0.28 * k
+    j(f'tl.fromTo("#{gid}", {{ opacity: 0, y: 120, scale: 0.8 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false }}, {r(t)});')
+    j(f'tl.fromTo("#{lid}", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }}, {r(t + 0.2)});')
+    son(t, "swoosh-court", 0.2)
+L8 = ligne("se cassent la tête", 1300, 800, 56, parent=S)
+dits(L8, [25, 26, 27, 28])
+sort([L5[0], L6[0], L7[0], L8[0]], W(29) - 0.4, dy=40)
+j(f'tl.to(["#c1loin", "#c1milieu", "#c1pres"], {{ opacity: 0.35, filter: "blur(3px)", duration: 0.8 }}, {r(W(29) - 0.2)});')
+S.append('<div class="ligne" id="big167" style="opacity: 0; left: 0; top: 300px; width: 1920px; text-align: center; font-size: 300px; color: #fff; font-weight: 800; letter-spacing: -0.045em"><span id="ans">0</span></div>')
 apparait("#big167", W(30) - 0.1, dy=30, d=0.3)
 compteur("ans", W(30) - 0.1, 0, 167, 0.9)
-L5 = ligne("ans ?", 150, 620, 90, parent=S)
-dits(L5, [31])
+L9 = ligne("ans ?", 0, 640, 100, align="center", w=1920, parent=S)
+dits(L9, [31])
 H.append('<div class="scene" id="sc1">' + "".join(S) + "</div>")
 raccord_rideau("#2645B6", 9.35, "bleu")
 
@@ -82,6 +159,7 @@ dits(L7, [44, 45, 46])
 entre_carte("claude", W(46) + 0.1, "bas")
 L8 = ligne("Claude.", 0, 800, 150, align="center", w=1920, cle=True, parent=S)
 dits(L8, [49], son_cle="impact-basse")
+punch(W(49) - 0.2, 960, 560, 1.1)
 j(f'tl.fromTo("#claude .logo-grand", {{ rotation: -90, scale: 0.6 }}, {{ rotation: 0, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(46) + 0.1)});')
 j(f'tl.to("#claude .logo-grand", {{ rotation: 45, duration: 1.4, ease: "power2.inOut" }}, {r(W(49))});')
 son(W(49) - 0.05, "scintille", 0.22)
@@ -93,17 +171,27 @@ S = []
 scene("sc3", 14.9, 24.1)
 L9 = ligne("1859.", 150, 230, 230, cle=True, parent=S)
 dits(L9, [53], son_cle="impact-basse")
-carte_media("riem", "assets/img/riemann.jpg", 1150, 120, 600, 680, 14.9, 24.4, video=False, teinte="sombre", parent=S)
-entre_carte("riem", W(54) - 0.3, "droite", 0.7)
-coins("co3", 1130, 100, 640, 720, W(58) - 0.3, parent=S)
-c3 = puce("Bernhard Riemann, mathématicien allemand", 1150, 860, parent=S)
+S.append('<div class="anneau" id="anneau3" style="left: 1100px; top: 60px; width: 760px; height: 760px"></div>')
+S.append('<img class="decoupe" id="riem3" src="assets/decoupes/riemann.png" alt="" style="left: 1130px; top: 200px; height: 860px; opacity: 0" />')
+j(f'tl.fromTo("#anneau3", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.9, ease: "power3.out", immediateRender: false }}, {r(W(54) - 0.3)});')
+j(f'tl.to("#anneau3", {{ rotation: -120, duration: 8, ease: "none" }}, {r(W(54))});')
+j(f'tl.fromTo("#riem3", {{ opacity: 0, y: 260, scale: 0.9, filter: "blur(12px) grayscale(1)" }}, {{ opacity: 1, y: 0, scale: 1, filter: "blur(0px) grayscale(1)", duration: 0.9, ease: "power3.out", immediateRender: false }}, {r(W(54) - 0.3)});')
+j(f'tl.to("#riem3", {{ y: -30, duration: 6, ease: "sine.inOut" }}, {r(W(55))});')
+son(W(54) - 0.3, "swell-court", 0.24)
+punch(W(58) - 0.2, 1550, 420, 1.12)
+retour(W(62) - 0.3)
+for k, (n, dx, dy) in enumerate([("2", -230, -180), ("3", -380, -40), ("5", -250, 100), ("7", -420, -250)]):
+    tid = tuile(n, 1480, 360, 110, parent=S, cls="tuile bleue")
+    j(f'tl.fromTo("#{tid}", {{ opacity: 0, x: 0, y: 0, scale: 0.3 }}, {{ opacity: 1, x: {dx - 300}, y: {dy}, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(65) + 0.12 * k)});')
+    son(W(65) + 0.12 * k, "pop-bulle", 0.18)
+c3 = puce("Bernhard Riemann, mathématicien allemand", 1180, 900, parent=S)
 montre_puce(c3, W(58) - 0.1)
 L10 = ligne("Son obsession :", 150, 520, 70, parent=S)
 L11 = ligne("les nombres", 150, 610, 110, parent=S)
 L12 = ligne("premiers.", 150, 730, 110, cle=True, parent=S)
 dits(L10, [60, 61]); dits(L11, [64, 65]); dits(L12, [66], son_cle="impact-basse")
 H.append('<div class="scene" id="sc3">' + "".join(S) + "</div>")
-raccord_carte((1150, 120, 600, 680), "#F1F3F8", 23.75, "clair")
+raccord_rideau("#F1F3F8", 23.75, "clair")
 
 # ================================================================ S4 (24,1 → 36,5) : clair — 2, 3, 5, 7, 11, 13… puis le désordre
 S = []
@@ -145,9 +233,15 @@ L16 = ligne("Mais Riemann soupçonnait", 150, 260, 66, parent=S)
 L17 = ligne("une structure", 150, 350, 120, parent=S)
 L18 = ligne("cachée.", 150, 490, 120, cle=True, parent=S)
 dits(L16, [99, 100, 101]); dits(L17, [103, 104]); dits(L18, [107], son_cle="impact-basse")
-carte_media("tab5", "assets/video/4619.mp4", 1060, 200, 720, 520, 36.5, 41.2, teinte="bleu", depart=1.0, parent=S)
-entre_carte("tab5", 36.6, "droite")
-coins("co5", 1040, 180, 760, 560, W(104), parent=S)
+S.append('<img class="decoupe" id="sci5" src="assets/decoupes/scientifique.png" alt="" style="left: 1260px; top: 140px; height: 680px; opacity: 0" />')
+j(f'tl.fromTo("#sci5", {{ opacity: 0, x: 200, filter: "blur(12px) grayscale(1)" }}, {{ opacity: 1, x: 0, filter: "blur(0px) grayscale(1)", duration: 0.8, ease: "power3.out", immediateRender: false }}, 36.6);')
+son(36.6, "swoosh-court", 0.24)
+for k, (txt, x, y) in enumerate([("ζ(s)", 1080, 220), ("Σ 1/nˢ", 1640, 330), ("½", 1150, 520), ("π(x)", 1700, 600)]):
+    eid = nid("eq")
+    S.append(f'<div class="eq-carte" id="{eid}" style="left: {x}px; top: {y}px; opacity: 0; font-size: 34px; padding: 16px 26px">{txt}</div>')
+    pop("#" + eid, W(104) + 0.2 * k, "pop-sec", 0.18)
+    j(f'tl.to("#{eid}", {{ y: {-30 if k % 2 else 30}, duration: 3, ease: "sine.inOut" }}, {r(W(104) + 0.2 * k + 0.3)});')
+punch(W(104) - 0.2, 1450, 420, 1.08)
 rang = ["2", "3", "5", "7", "11", "13", "17", "19", "23", "29"]
 for k, p in enumerate(rang):
     tid = tuile(p, 150 + k * 165, 820, 130, parent=S, cls="tuile bleue")
@@ -200,6 +294,7 @@ j(f'tl.to("#route", {{ opacity: 0.25, filter: "blur(4px)", duration: 0.4 }}, {r(
 L23 = ligne("Peut-on la", 0, 200, 80, align="center", w=1920, parent=S)
 L24 = ligne("prédire ?", 0, 300, 200, align="center", w=1920, cle=True, parent=S)
 dits(L23, [143, 147]); dits(L24, [145], son_cle="impact-basse")
+punch(W(145) - 0.2, 960, 380, 1.12)
 coins("co6", 560, 170, 800, 380, W(146), parent=S)
 H.append('<div class="scene" id="sc6">' + "".join(S) + "</div>")
 raccord_rideau("#F1F3F8", 53.6, "clair")
@@ -216,6 +311,7 @@ f_html, _ = tape("zeta", "ζ(s) = 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + 1/5ˢ + …", W(16
 S.append(f'<div class="carte claire" id="formz" style="left: 360px; top: 470px; width: 1200px; height: 240px; opacity: 0">'
          f'<div class="label">La fonction zêta</div><div class="formule" style="font-size: 50px; top: 104px">{f_html}</div></div>')
 entre_carte("formz", W(161) - 0.2, "bas")
+punch(W(163), 960, 590, 1.08, d=1.2)
 L27 = ligne("la fonction zêta", 360, 760, 56, couleur="#0F1A4F", cle=True, accent="#1B37A5", parent=S)
 dits(L27, [165, 166, 167])
 L28 = ligne("Ses points particuliers : les zéros.", 360, 860, 56, couleur="#0F1A4F", cle=True, accent="#1B37A5", parent=S)
@@ -236,6 +332,8 @@ L30 = ligne("non triviaux", 150, 340, 76, couleur="#0F1A4F", parent=S)
 L31 = ligne("sur une même", 150, 470, 76, couleur="#0F1A4F", parent=S)
 L32 = ligne("ligne.", 150, 560, 150, couleur="#1B37A5", cle=True, accent="#1B37A5", parent=S)
 dits(L29, [181, 182, 183]); dits(L30, [184, 185]); dits(L31, [189, 190, 191]); dits(L32, [192], son_cle="impact-basse")
+punch(W(192) - 0.2, 1420, 520, 1.1)
+retour(W(197) - 0.2)
 L33 = ligne("Re(s) = ½", 150, 790, 90, couleur="#1B37A5", parent=S, poids=800)
 dits(L33, [197, 199, 201])
 ZEROS = [14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77]
@@ -320,6 +418,7 @@ son(W(223), "papier-glisse", 0.2)
 L36 = ligne("mieux comprendre", 150, 560, 66, parent=S)
 L37 = ligne("contrôler les écarts.", 150, 650, 66, cle=True, parent=S)
 dits(L36, [213, 214]); dits(L37, [216, 217, 218])
+punch(W(219), 1370, 460, 1.1, d=1.2)
 H.append('<div class="scene" id="sc9">' + "".join(S) + "</div>")
 raccord_flou(83.0, "sombre")
 
@@ -329,6 +428,8 @@ scene("sc10", 83.3, 92.6)
 L38 = ligne("Retour en", 150, 230, 76, parent=S)
 L39 = ligne("2026.", 150, 320, 230, cle=True, parent=S)
 dits(L38, [231, 232]); dits(L39, [233], son_cle="trailer-impact")
+punch(W(233) - 0.15, 480, 430, 1.1)
+retour(W(235) - 0.3)
 H.append('<div class="flash" id="flash10"></div>')
 j(f'tl.fromTo("#flash10", {{ opacity: 0.55 }}, {{ opacity: 0, duration: 0.35, immediateRender: false }}, {r(W(233) - 0.06)});')
 S.append('<div class="carte claire" id="duo" style="left: 1090px; top: 260px; width: 680px; height: 430px; opacity: 0">'
@@ -363,6 +464,9 @@ for k, c in enumerate(CODE):
 S.append('<div class="carte sombre" id="lean" style="left: 150px; top: 420px; width: 880px; height: 400px; opacity: 0">'
          '<div class="haut"><span><span class="point-rec"></span>Lean</span><b>illustration</b></div><div class="code">' + "".join(lc) + "</div></div>")
 entre_carte("lean", W(254) - 0.4, "gauche")
+S.append('<img class="decoupe" id="mains11" src="assets/decoupes/mains.png" alt="" style="left: 760px; top: 700px; height: 380px; opacity: 0" />')
+j(f'tl.fromTo("#mains11", {{ opacity: 0, y: 160, filter: "blur(10px) grayscale(1)" }}, {{ opacity: 1, y: 0, filter: "blur(0px) grayscale(1)", duration: 0.7, ease: "power3.out", immediateRender: false }}, {r(W(254) - 0.1)});')
+j(f'tl.to("#mains11", {{ y: 12, duration: 0.25, yoyo: true, repeat: 9, ease: "sine.inOut" }}, {r(W(255))});')
 L44 = ligne("Lean.", 150, 860, 90, couleur="#0F1A4F", cle=True, accent="#1B37A5", parent=S)
 dits(L44, [260])
 VERIF = ["Vérifie chaque étape", "175 187 fichiers", "≈ 17 millions de lignes"]
@@ -395,6 +499,7 @@ j(f'tl.set(["#{L45[0]}", "#{L46[0]}", "#{L47[0]}"], {{ transformOrigin: "50% 50%
 L48 = ligne("Potentiellement", 0, 520, 90, align="center", w=1920, parent=S)
 L49 = ligne("historique.", 0, 640, 210, align="center", w=1920, cle=True, parent=S)
 dits(L48, [291]); dits(L49, [292], son_cle="impact-basse")
+punch(W(292) - 0.2, 960, 740, 1.12)
 son(W(292), "revelation", 0.22)
 H.append('<div class="scene" id="sc12">' + "".join(S) + "</div>")
 raccord_flou(109.3, "sombre")
@@ -406,8 +511,11 @@ L50 = ligne("Mais", 150, 170, 200, cle=True, parent=S)
 dits(L50, [293], son_cle="impact-basse")
 L51 = ligne("les mathématiciens doivent encore…", 150, 410, 52, parent=S)
 dits(L51, [294, 295, 296, 297])
-carte_media("tab13", "assets/video/4613.mp4", 150, 540, 760, 420, 109.6, 115.0, teinte="sombre", depart=3.0, parent=S)
-entre_carte("tab13", W(295) - 0.3, "gauche")
+S.append('<img class="decoupe" id="pf13" src="assets/decoupes/prof-profil.png" alt="" style="left: 160px; top: 520px; height: 560px; opacity: 0" />')
+S.append('<img class="decoupe" id="pf13b" src="assets/decoupes/prof-face.png" alt="" style="left: 480px; top: 500px; height: 580px; opacity: 0" />')
+for k, sel in enumerate(["#pf13", "#pf13b"]):
+    j(f'tl.fromTo("{sel}", {{ opacity: 0, y: 200, filter: "blur(10px) grayscale(1)" }}, {{ opacity: 0.95, y: 0, filter: "blur(0px) grayscale(1)", duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(295) - 0.3 + 0.2 * k)});')
+son(W(295) - 0.3, "swoosh-court", 0.22)
 STAT = [("Examiner la démonstration", 298), ("La comprendre", 300), ("En profondeur", 304)]
 st = []
 for k, (a, i) in enumerate(STAT):
@@ -428,6 +536,7 @@ L53 = ligne("l'IA est peut-être en train", 0, 320, 80, align="center", w=1920, 
 L54 = ligne("de changer notre façon", 0, 420, 80, align="center", w=1920, parent=S)
 L55 = ligne("de faire des maths.", 0, 540, 170, align="center", w=1920, cle=True, parent=S)
 dits(L53, [310, 312, 313, 315, 316]); dits(L54, [317, 318, 319, 320]); dits(L55, [321, 322, 323, 324], son_cle="impact-basse")
+punch(W(324) - 0.2, 960, 640, 1.08, d=1.4)
 S.append('<div class="pilule" id="pil" style="top: 900px">Sources : AFP, IBM, Université de Waterloo · nov. 2026</div>')
 apparait("#pil", WE(324) + 0.5, dy=30, d=0.4)
 H.append('<div class="scene" id="sc14">' + "".join(S) + "</div>")

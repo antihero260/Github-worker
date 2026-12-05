@@ -99,7 +99,7 @@ def entre_carte(cid, t, depuis="droite", d=0.6):
     j(f'tl.fromTo("#{cid}", {{ opacity: 0, x: {dx}, y: {dy}, rotationY: {rot}, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }}, '
       f'{{ opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: {d}, ease: "power3.out", immediateRender: false }}, {r(t)});')
     son(t, "swoosh-court", 0.28)
-    recadre(t + 0.1, {"droite": -28, "gauche": 28, "bas": 0}[depuis], -20 if depuis == "bas" else 0)
+    recadre(t + 0.1, {"droite": -20, "gauche": 20, "bas": 0}[depuis], -15 if depuis == "bas" else 0)
 
 
 def flou_geste(sel, t, d, pic):
@@ -170,8 +170,8 @@ def traits(t):
 CAM_N = [0]
 # règle de l'utilisateur (5 déc. 2026) : un plan statique fait partir le spectateur ; la caméra bouge toujours,
 # ni trop vite ni trop lentement (zoom de 6 à 8 % et panoramique de 60 à 80 px sur la durée du plan, en douceur).
-CAM_MOTIFS = [(1.00, 1.075, -40, 40, -0.35, 0.35), (1.07, 1.00, 40, -40, 0.3, -0.3), (1.00, 1.07, 30, -45, 0.0, 0.4),
-              (1.02, 1.08, -35, 35, 0.35, -0.2)]
+CAM_MOTIFS = [(1.00, 1.05, -30, 30, -0.25, 0.25), (1.05, 1.00, 30, -30, 0.2, -0.2), (1.00, 1.05, 25, -30, 0.0, 0.3),
+              (1.01, 1.055, -28, 28, 0.25, -0.15)]
 
 
 def poussee(t, d):

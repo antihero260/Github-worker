@@ -117,3 +117,14 @@
       .borne { position: absolute; top: 20px; width: 52px; height: 180px; }
       .borne::after { content: ""; position: absolute; left: 16px; top: 120px; width: 20px; height: 20px; border-radius: 50%; background: #7C92FF; box-shadow: 0 0 18px 6px rgba(124,146,255,0.6); }
       .borne b { position: absolute; left: -24px; top: 30px; width: 100px; text-align: center; font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+      .couche { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .decoupe { position: absolute; filter: grayscale(1) contrast(1.1); drop-shadow: none; }
+      .flotte { position: absolute; color: rgba(190,205,255,0.35); font-weight: 800; letter-spacing: -0.02em; filter: blur(2px); white-space: nowrap; }
+      .anneau { position: absolute; width: 800px; height: 800px; border-radius: 50%; border: 2px solid rgba(124,146,255,0.35);
+                box-shadow: 0 0 120px 30px rgba(60,90,230,0.35), inset 0 0 120px 20px rgba(60,90,230,0.25); opacity: 0; }
+      .anneau::after { content: ""; position: absolute; left: 50%; top: -8px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #9DB0FF; box-shadow: 0 0 20px 6px rgba(157,176,255,0.7); }
+      .eq-carte { position: absolute; padding: 22px 34px; border-radius: 24px; background: rgba(255,255,255,0.95); color: #0F1A4F; font-family: "JB Mono", monospace;
+                  font-size: 40px; white-space: nowrap; box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+      .nom-genie { position: absolute; width: 300px; text-align: center; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+      .tuile.proche { opacity: 1; width: 150px; height: 150px; font-size: 64px; background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.25);
+                      box-shadow: 0 30px 60px rgba(0,0,0,0.35); filter: blur(1px); }
