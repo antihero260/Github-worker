@@ -5,6 +5,6 @@
 - `assets/img/riemann.jpg` : Bernhard Riemann, photographie de 1863, domaine public (Wikimedia Commons).
 - `assets/img/hilbert.jpg` : David Hilbert, domaine public (Wikimedia Commons).
 - `assets/img/murs/` : images extraites des vidéos Mixkit ci-dessus.
-- Musique : « Digital Clouds » (Mixkit, Free License), copiée de `videos/jefpa-pub`.
+- Musique : `melodie-riemann.wav`, composée par code (`tools/musique.py`), libre de droits : xylophone doux en pentatonique de ré, nappe, basse, pulsation légère, 129 BPM.
 - Bruitages : bibliothèque Mixkit du dépôt (`videos/coulisses-ia/assets/sfx`).
 - Faits : AFP / Phys.org (20 nov. 2026), IBM Think, page de M. Rubinstein (Université de Waterloo) ; premiers zéros de ζ (valeurs connues).

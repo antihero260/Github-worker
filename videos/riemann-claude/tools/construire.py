@@ -522,7 +522,7 @@ def DUREES_SFX(f):
     return round(float(out) - 0.05, 2)
 
 
-audio = [f'<audio id="musique" src="assets/music/digital-clouds.mp3" data-start="0" data-duration="{DUREE}" data-volume="0.8" data-track-index="20"></audio>']
+audio = [f'<audio id="musique" src="assets/music/melodie-riemann.wav" data-start="0" data-duration="{DUREE}" data-volume="0.32" data-track-index="20"></audio>']
 pistes = {}
 for n, (t, f, v, d) in enumerate(sorted(SONS), start=1):
     duree = DUREES_SFX(f)
