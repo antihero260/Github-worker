@@ -3,7 +3,9 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: #080B1A; }
       #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter Tight", sans-serif; }
-      #camera, #pousse { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #camera, #pousse, #recadre { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #fond-sombre, #fond-bleu, #fond-clair, .raccord { inset: -160px !important; }
+      .blob { position: absolute; width: 900px; height: 900px; border-radius: 50%; }
       .plein, .raccord, .scene { position: absolute; inset: 0; }
       .scene { opacity: 0; }
       #fond-sombre { background: radial-gradient(ellipse 60% 55% at 50% 50%, #1B2A6B 0%, #0D1230 45%, #080B1A 100%); opacity: 0; }
@@ -91,7 +93,7 @@
       .citation-carte .qtxt { position: absolute; left: 44px; right: 44px; top: 120px; font-size: 40px; font-weight: 800; color: #0F1A4F; letter-spacing: -0.02em; line-height: 1.2; white-space: normal; }
       .citation-carte .qaut { position: absolute; left: 44px; right: 44px; bottom: 36px; font-size: 26px; font-weight: 600; color: #7A84A8; }
 
-      .statut { position: absolute; left: 0; width: 720px; height: 96px; border-radius: 26px; background: rgba(17,22,46,0.92); border: 1.5px solid rgba(255,255,255,0.14);
+      .statut { position: absolute; left: 0; width: 690px; height: 96px; border-radius: 26px; background: rgba(17,22,46,0.92); border: 1.5px solid rgba(255,255,255,0.14);
                 display: flex; align-items: center; padding: 0 28px; font-size: 30px; font-weight: 700; color: #fff; }
       .statut b { margin-left: auto; font-size: 28px; color: #9DB0FF; }
       .pastille { width: 44px; height: 44px; border-radius: 50%; background: #2D4BE0; color: #fff; display: inline-flex; align-items: center; justify-content: center;

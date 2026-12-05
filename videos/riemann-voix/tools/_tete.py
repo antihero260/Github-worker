@@ -99,6 +99,7 @@ def entre_carte(cid, t, depuis="droite", d=0.6):
     j(f'tl.fromTo("#{cid}", {{ opacity: 0, x: {dx}, y: {dy}, rotationY: {rot}, transformPerspective: 1400, scale: 0.92, filter: "blur(14px)" }}, '
       f'{{ opacity: 1, x: 0, y: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: {d}, ease: "power3.out", immediateRender: false }}, {r(t)});')
     son(t, "swoosh-court", 0.28)
+    recadre(t + 0.1, {"droite": -28, "gauche": 28, "bas": 0}[depuis], -20 if depuis == "bas" else 0)
 
 
 def flou_geste(sel, t, d, pic):
@@ -117,7 +118,7 @@ def raccord_carte(rect, couleur, t, nom_fond, rayon=32, d=0.55):
     """La carte (rect = x, y, w, h) prend la couleur du fond suivant et remplit l'écran."""
     x, y, w, h = rect
     rid = nid("r")
-    H.append(f'<div class="raccord" id="{rid}" style="opacity: 0; background: {couleur}; clip-path: inset({y}px {1920 - x - w}px {1080 - y - h}px {x}px round {rayon}px)"></div>')
+    H.append(f'<div class="raccord" id="{rid}" style="opacity: 0; background: {couleur}; clip-path: inset({y + 160}px {1920 - x - w + 160}px {1080 - y - h + 160}px {x + 160}px round {rayon}px)"></div>')
     j(f'tl.fromTo("#{rid}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12, immediateRender: false }}, {r(t)});')
     j(f'tl.to("#{rid}", {{ clipPath: "inset(0px 0px 0px 0px round 0px)", duration: {d}, ease: "power3.inOut" }}, {r(t + 0.1)});')
     flou_geste("#" + rid, t + 0.1, d, 16)
@@ -143,9 +144,9 @@ def raccord_rideau(couleur, t, nom_fond, d=0.5):
 
 def raccord_rond(cx, cy, couleur, t, nom_fond, d=0.55):
     rid = nid("r")
-    H.append(f'<div class="raccord" id="{rid}" style="opacity: 0; background: {couleur}; clip-path: circle(40px at {cx}px {cy}px)"></div>')
+    H.append(f'<div class="raccord" id="{rid}" style="opacity: 0; background: {couleur}; clip-path: circle(40px at {cx + 160}px {cy + 160}px)"></div>')
     j(f'tl.set("#{rid}", {{ opacity: 1 }}, {r(t)});')
-    j(f'tl.to("#{rid}", {{ clipPath: "circle(2300px at {cx}px {cy}px)", duration: {d}, ease: "power3.in" }}, {r(t)});')
+    j(f'tl.to("#{rid}", {{ clipPath: "circle(2500px at {cx + 160}px {cy + 160}px)", duration: {d}, ease: "power3.in" }}, {r(t)});')
     fond(nom_fond, t + d)
     j(f'tl.set("#{rid}", {{ opacity: 0 }}, {r(t + d + 0.02)});')
     son(t, "zoom-in", 0.35)
@@ -166,8 +167,23 @@ def traits(t):
     j(f'tl.fromTo(".trait", {{ x: -400, opacity: 0.8 }}, {{ x: 2400, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05, immediateRender: false }}, {r(t)});')
 
 
+CAM_N = [0]
+# règle de l'utilisateur (5 déc. 2026) : un plan statique fait partir le spectateur ; la caméra bouge toujours,
+# ni trop vite ni trop lentement (zoom de 6 à 8 % et panoramique de 60 à 80 px sur la durée du plan, en douceur).
+CAM_MOTIFS = [(1.00, 1.075, -40, 40, -0.35, 0.35), (1.07, 1.00, 40, -40, 0.3, -0.3), (1.00, 1.07, 30, -45, 0.0, 0.4),
+              (1.02, 1.08, -35, 35, 0.35, -0.2)]
+
+
 def poussee(t, d):
-    j(f'tl.fromTo("#pousse", {{ scale: 1 }}, {{ scale: 1.035, duration: {r(d)}, ease: "none", immediateRender: false }}, {r(t)});')
+    s0, s1, x0, x1, r0, r1 = CAM_MOTIFS[CAM_N[0] % len(CAM_MOTIFS)]
+    CAM_N[0] += 1
+    j(f'tl.fromTo("#pousse", {{ scale: {s0}, x: {x0}, rotation: {r0} }}, {{ scale: {s1}, x: {x1}, rotation: {r1}, duration: {r(d)}, ease: "sine.inOut", immediateRender: false }}, {r(t)});')
+    j(f'tl.to("#recadre", {{ x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }}, {r(t)});')
+
+
+def recadre(t, x, y=0, d=1.4):
+    """La caméra glisse vers l'élément qui vient d'arriver (suivi), en douceur."""
+    j(f'tl.to("#recadre", {{ x: {x}, y: {y}, duration: {d}, ease: "power2.inOut" }}, {r(t)});')
 
 
 def scene(sid, t0, t1):

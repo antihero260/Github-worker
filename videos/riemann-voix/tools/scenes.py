@@ -412,7 +412,7 @@ STAT = [("Examiner la démonstration", 298), ("La comprendre", 300), ("En profon
 st = []
 for k, (a, i) in enumerate(STAT):
     st.append(f'<div class="statut" id="st{k}" style="top: {k * 120}px; opacity: 0"><span class="pastille">{k + 1}</span>{a}<b>en cours</b></div>')
-S.append('<div id="statuts" style="position: absolute; left: 1100px; top: 520px; width: 720px">' + "".join(st) + "</div>")
+S.append('<div id="statuts" style="position: absolute; left: 1040px; top: 520px; width: 720px">' + "".join(st) + "</div>")
 for k, (a, i) in enumerate(STAT):
     j(f'tl.fromTo("#st{k}", {{ opacity: 0, x: 80, filter: "blur(10px)" }}, {{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }}, {r(W(i) - 0.1)});')
     son(W(i) - 0.1, "bouton-tech", 0.24)

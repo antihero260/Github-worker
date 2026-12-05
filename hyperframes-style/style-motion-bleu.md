@@ -96,6 +96,12 @@ Il y a **trois ambiances qui alternent** : sombre → bleu → clair. On change 
   Dans la référence, **aucune coupe franche n'est détectée** par l'analyse de changement de plan.
 - **Rotation 3D** : les cartes tournent légèrement en Y (±12°) en entrant et en sortant, avec une perspective de 1200 px.
 - **Caméra** : poussée lente permanente (échelle 1 → 1,04 sur 3 à 4 s), et zoom avant rapide flouté au moment d'un raccord.
+- **Rien n'est jamais immobile** (règle de l'utilisateur, 5 déc. 2026) :
+  - les vagues du fond sombre ondulent (période de 13 à 16 s) ;
+  - des taches de lumière dérivent sur les fonds bleu et clair ;
+  - la caméra fait un zoom de 6 à 8 % et un panoramique de 60 à 80 px par plan, avec une légère rotation ;
+  - la caméra glisse vers chaque carte qui arrive.
+  Tout cela à vitesse moyenne : ni trop rapide ni trop lent.
 - **Rythme** : un nouvel élément environ chaque seconde, calé sur le mot de la voix (« il se passe quelque chose à chaque seconde »). Un plan dure 2 à 5 s.
 
 ## Le son
