@@ -33,6 +33,34 @@ def retour(t, d=0.9):
     j(f'tl.to("#recadre", {{ x: 0, y: 0, scale: 1, duration: {d}, ease: "power2.inOut" }}, {r(t)});')
 
 
+def premier(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+
+
+def orbe(x, y, d, parent, teinte="bleu", op=1):
+    oid = nid("ob")
+    grad = {"bleu": "radial-gradient(circle at 32% 30%, #FFFFFF 0%, #9DB0FF 18%, #3B5BEA 55%, #12207A 100%)",
+            "clair": "radial-gradient(circle at 32% 30%, #FFFFFF 0%, #DDE4FF 25%, #8EA2F5 65%, #4A63D8 100%)"}[teinte]
+    parent.append(f'<div class="orbe" id="{oid}" data-layout-ignore style="left: {x}px; top: {y}px; width: {d}px; height: {d}px; background: {grad}; opacity: {op}"></div>')
+    return oid
+
+
+def verre(x, y, d, parent, op=1):
+    vid = nid("vr")
+    parent.append(f'<div class="verre" id="{vid}" data-layout-ignore style="left: {x}px; top: {y}px; width: {d}px; height: {d}px; opacity: {op}"></div>')
+    return vid
+
+
+def derive(sel, t0, t1, amp=30, rot=0, per=4.0):
+    """Flottement doux (aller-retour) entre t0 et t1."""
+    t, k = t0, 0
+    while t < t1 - 0.1:
+        d = min(per / 2, t1 - t)
+        j(f'tl.to("{sel}", {{ y: {amp if k % 2 == 0 else -amp}, rotation: {rot if k % 2 == 0 else -rot}, duration: {r(d)}, ease: "sine.inOut" }}, {r(t)});')
+        t += d
+        k += 1
+
+
 def tuile(texte, x, y, taille=120, parent=None, cls="tuile"):
     tid = nid("t")
     parent.append(f'<div class="{cls}" id="{tid}" style="left: {x}px; top: {y}px; width: {taille}px; height: {taille}px; font-size: {round(taille * 0.42)}px">{texte}</div>')
@@ -89,6 +117,10 @@ for src, nom, x in GENIES:
 PRES_ELTS = [("3", 1650, 300), ("5", 2350, 120), ("7", 2900, 480), ("2", -260, 820), ("11", 1250, 60)]
 for k, (txt, x, y) in enumerate(PRES_ELTS):
     PRES.append(f'<div class="tuile proche" data-layout-ignore style="left: {x}px; top: {y}px">{txt}</div>')
+DECOR1 = [orbe(330, 760, 150, MILIEU), orbe(1640, 90, 90, MILIEU), orbe(2650, 900, 120, MILIEU), orbe(-900, 820, 110, MILIEU),
+          verre(1430, 760, 130, MILIEU), verre(-380, 110, 120, MILIEU), verre(2950, 150, 140, MILIEU), orbe(900, 880, 60, LOIN, op=0.6), orbe(2200, 520, 70, LOIN, op=0.6)]
+for k, oid in enumerate(DECOR1):
+    derive("#" + oid, 0.2 * k, 9.7, amp=25 + 8 * (k % 3), rot=10 if "vr" in oid else 0, per=3.6 + 0.4 * (k % 3))
 S.append('<div class="couche" id="c1loin">' + "".join(LOIN) + '</div><div class="couche" id="c1milieu">' + "".join(MILIEU) + '</div>'
          '<div class="couche" id="c1pres">' + "".join(PRES) + "</div>")
 # la caméra du monde : (instant, X, Y, échelle, durée) ; chaque couche suit avec son facteur de parallaxe
@@ -152,6 +184,21 @@ S[-1] = S[-1].replace('class="puce"', 'class="puce grosse-puce"')
 montre_puce(c, W(41) - 0.05)
 barre_puce(c, WE(42) - 0.05)
 sort([L6[0], c], W(43) - 0.2)
+orb = ['<div id="orbite2" style="position: absolute; left: 960px; top: 540px; width: 0; height: 0; opacity: 0">']
+for k in range(14):
+    ang = 2 * math.pi * k / 14
+    rr = 330 + (k % 3) * 40
+    orb.append(f'<i class="particule" style="left: {rr * math.cos(ang):.0f}px; top: {rr * 0.62 * math.sin(ang):.0f}px; width: {10 + (k % 4) * 5}px; height: {10 + (k % 4) * 5}px"></i>')
+orb.append("</div>")
+S.append("".join(orb))
+j(f'tl.fromTo("#orbite2", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(46) + 0.1)});')
+j(f'tl.to("#orbite2", {{ rotation: 120, duration: 4.5, ease: "none" }}, {r(W(46) + 0.1)});')
+ecl = ['<div id="eclat2" style="position: absolute; left: 960px; top: 540px; width: 0; height: 0; opacity: 0">']
+for k in range(16):
+    ecl.append(f'<i class="rayon" style="transform: rotate({k * 22.5}deg) translateX(250px)"></i>')
+ecl.append("</div>")
+S.append("".join(ecl))
+j(f'tl.fromTo("#eclat2", {{ opacity: 1, scale: 0.5 }}, {{ opacity: 0, scale: 1.6, duration: 0.7, ease: "power2.out", immediateRender: false }}, {r(W(49) - 0.05)});')
 S.append('<div class="carte claire" id="claude" style="left: 690px; top: 330px; width: 540px; height: 420px; opacity: 0">'
          '<div class="halo"></div><img class="logo-grand" src="assets/img/logo-claude.svg" alt="" /></div>')
 L7 = ligne("L'IA en question :", 0, 150, 72, align="center", w=1920, parent=S)
@@ -205,11 +252,27 @@ for k, p in enumerate(PRE):
 for k, i in enumerate([74, 75, 76, 77, 78, 79]):
     pop("#" + tids[k], W(i) - 0.05, "pop-bulle", 0.3)
 d_html, d_fin = tape("def", "Divisible seulement par 1 et par lui-même", W(80) - 0.1, 0.06)
-S.append(f'<div class="carte claire" id="defi" style="left: 360px; top: 560px; width: 1200px; height: 200px; opacity: 0">'
-         f'<div class="label">Un nombre premier, c\'est…</div><div class="formule" style="font-family: \'Inter Tight\'; font-weight: 800; font-size: 50px; letter-spacing: -0.02em">{d_html}</div></div>')
+S.append(f'<div class="carte claire" id="defi" style="left: 150px; top: 560px; width: 820px; height: 230px; opacity: 0">'
+         f'<div class="label">Un nombre premier, c\'est…</div><div class="formule" style="font-family: \'Inter Tight\'; font-weight: 800; font-size: 42px; letter-spacing: -0.02em; white-space: normal; width: 740px; line-height: 1.15">{d_html}</div></div>')
+crible = ['<div id="crible" style="position: absolute; left: 1060px; top: 490px; width: 720px; height: 432px; opacity: 0">']
+for n in range(1, 61):
+    cx, cy = ((n - 1) % 10) * 72, ((n - 1) // 10) * 72
+    cls = "case premier-c" if premier(n) else "case"
+    crible.append(f'<div class="{cls}" id="cr{n}" style="left: {cx}px; top: {cy}px">{n}</div>')
+crible.append("</div>")
+S.append("".join(crible))
+apparait("#crible", W(83), dy=40)
+son(W(83), "swoosh-court", 0.22)
+for k, (pdiv, i) in enumerate([(2, 84), (3, 86), (5, 87), (7, 89)]):
+    mult = [f"#cr{m}" for m in range(2 * pdiv, 61, pdiv)]
+    j(f'tl.to({mult!r}, {{ opacity: 0.12, scale: 0.85, duration: 0.35, stagger: 0.012, ease: "power2.out" }}, {r(W(i))});')
+    son(W(i), "balaie-petit", 0.18)
+j(f'tl.set("#cr1", {{ opacity: 0.12 }}, {r(W(84))});')
+j(f'tl.to(".premier-c", {{ backgroundColor: "#2341C9", color: "#FFFFFF", duration: 0.3, stagger: 0.02 }}, {r(W(90))});')
+son(W(90), "scintille", 0.2)
 entre_carte("defi", W(80) - 0.5, "bas")
 # à première vue : désordre — les tuiles se dispersent, d'autres premiers surgissent un peu partout
-sort(["defi", L13[0]], W(91) - 0.3)
+sort(["defi", L13[0], "crible"], W(91) - 0.3)
 L14 = ligne("À première vue :", 150, 820, 64, couleur="#0F1A4F", parent=S)
 L15 = ligne("désordonnée.", 700, 790, 110, couleur="#1B37A5", cle=True, accent="#1B37A5", parent=S)
 dits(L14, [91, 92, 93]); dits(L15, [98], son_cle="glitch-mini")
@@ -232,6 +295,17 @@ scene("sc5", 36.5, 40.8)
 L16 = ligne("Mais Riemann soupçonnait", 150, 260, 66, parent=S)
 L17 = ligne("une structure", 150, 350, 120, parent=S)
 L18 = ligne("cachée.", 150, 490, 120, cle=True, parent=S)
+pts5 = ['<div id="points5" data-layout-ignore style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px">']
+for k in range(34):
+    x0, y0 = 760 + (k * 137) % 520, 120 + (k * 211) % 820
+    pts5.append(f'<i class="point5" id="p5_{k}" style="left: {x0}px; top: {y0}px"></i>')
+pts5.append("</div>")
+S.append("".join(pts5))
+for k in range(34):
+    x0, y0 = 760 + (k * 137) % 520, 120 + (k * 211) % 820
+    j(f'tl.fromTo("#p5_{k}", {{ opacity: 0 }}, {{ opacity: 0.8, duration: 0.3, immediateRender: false }}, {r(36.6 + 0.02 * k)});')
+    j(f'tl.to("#p5_{k}", {{ x: {1010 - x0}, y: {130 + k * 24 - y0}, duration: 1.0, ease: "power3.inOut" }}, {r(W(104) + 0.015 * k)});')
+son(W(104), "swell-court", 0.2)
 dits(L16, [99, 100, 101]); dits(L17, [103, 104]); dits(L18, [107], son_cle="impact-basse")
 S.append('<img class="decoupe" id="sci5" src="assets/decoupes/scientifique.png" alt="" style="left: 1260px; top: 140px; height: 680px; opacity: 0" />')
 j(f'tl.fromTo("#sci5", {{ opacity: 0, x: 200, filter: "blur(12px) grayscale(1)" }}, {{ opacity: 1, x: 0, filter: "blur(0px) grayscale(1)", duration: 0.8, ease: "power3.out", immediateRender: false }}, 36.6);')
@@ -276,6 +350,7 @@ for n in range(1, NMAX + 1):
         route.append(f'<div class="graduation" style="left: {x}px"><i>{n}</i></div>')
     else:
         route.append(f'<div class="point-route" style="left: {x - 3}px"></div>')
+route.append(f'<div class="comete" id="comete" style="left: {150 + 6 * PAS}px"></div>')
 route.append("</div>")
 S.append("".join(route))
 apparait("#route", W(114) - 0.3, dy=80, d=0.6)
@@ -283,6 +358,7 @@ son(W(114) - 0.3, "swoosh-court", 0.25)
 # la caméra suit la route : lent → rapide → lent
 j(f'tl.fromTo("#route", {{ x: 0 }}, {{ x: {-(150 * PAS - 1700)}, duration: {r(W(141) - W(115))}, ease: "power2.inOut", immediateRender: false }}, {r(W(115))});')
 flou_geste("#route", W(115) + 3, 6, 3)
+j(f'tl.fromTo("#comete", {{ x: 0, opacity: 0 }}, {{ x: {150 * PAS - 1700 + 900}, opacity: 1, duration: {r(W(141) - W(115))}, ease: "power2.inOut", immediateRender: false }}, {r(W(115))});')
 son(W(118), "vent-roulement" if False else "souffle-air", 0.18)
 L21 = ligne("des endroits presque aléatoires…", 150, 930, 56, parent=S)
 dits(L21, [122, 123, 126, 127])
@@ -309,9 +385,19 @@ j(f'tl.to("#{L25[0]}", {{ scale: 0.42, y: -250, duration: 0.6, ease: "power3.inO
 j(f'tl.to("#{L26[0]}", {{ scale: 0.42, y: -352, duration: 0.6, ease: "power3.inOut", transformOrigin: "50% 0%" }}, {r(W(159) - 0.3)});')
 f_html, _ = tape("zeta", "ζ(s) = 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + 1/5ˢ + …", W(163), 0.045)
 S.append(f'<div class="carte claire" id="formz" style="left: 360px; top: 470px; width: 1200px; height: 240px; opacity: 0">'
-         f'<div class="label">La fonction zêta</div><div class="formule" style="font-size: 50px; top: 104px">{f_html}</div></div>')
+         f'<div class="label">La fonction zêta</div><div class="formule" style="font-size: 43px; top: 108px">{f_html}</div></div>')
 entre_carte("formz", W(161) - 0.2, "bas")
 punch(W(163), 960, 590, 1.08, d=1.2)
+import json as _json
+ZL = _json.loads((ICI / "assets/zeta-ligne.json").read_text())
+ZC = " ".join(f"{1560 + 125 * a:.1f},{860 - 125 * b:.1f}" for a, b in ZL)
+S.insert(next(k for k, x in enumerate(S) if 'id="formz"' in x), f'<svg id="spirale" data-layout-ignore viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0">'
+         f'<polyline id="zcourbe" points="{ZC}" fill="none" stroke="#3B5BEA" stroke-width="4" stroke-opacity="0.55" stroke-dasharray="12000" stroke-dashoffset="12000" />'
+         f'<circle id="zorig" cx="1560" cy="860" r="16" fill="none" stroke="#1B37A5" stroke-width="5" opacity="0" /></svg>')
+j(f'tl.set("#spirale", {{ opacity: 1 }}, {r(W(166) - 0.3)});')
+j(f'tl.to("#zcourbe", {{ strokeDashoffset: 0, duration: {r(W(176) + 1.2 - W(166))}, ease: "power1.inOut" }}, {r(W(166) - 0.3)});')
+son(W(166) - 0.3, "papier-glisse", 0.16)
+j(f'tl.fromTo("#zorig", {{ opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1.4, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }}, {r(W(176) - 0.1)});')
 L27 = ligne("la fonction zêta", 360, 760, 56, couleur="#0F1A4F", cle=True, accent="#1B37A5", parent=S)
 dits(L27, [165, 166, 167])
 L28 = ligne("Ses points particuliers : les zéros.", 360, 860, 56, couleur="#0F1A4F", cle=True, accent="#1B37A5", parent=S)
@@ -361,6 +447,10 @@ for k in range(len(ZEROS)):
     if k % 2 == 0:
         son(t, "tic", 0.2)
 j(f'tl.to("#critique", {{ strokeDashoffset: 0, duration: 1.0, ease: "power3.inOut" }}, {r(W(192) - 0.2)});')
+S.append('<div class="impulsion" id="imp8" data-layout-ignore style="left: 1408px; top: 900px"></div>')
+for k in range(3):
+    j(f'tl.fromTo("#imp8", {{ y: 0, opacity: 0 }}, {{ y: -820, opacity: 1, duration: 1.1, ease: "power2.inOut", immediateRender: false }}, {r(W(193) + 0.2 + 1.2 * k)});')
+    j(f'tl.to("#imp8", {{ opacity: 0, duration: 0.15 }}, {r(W(193) + 1.15 + 1.2 * k)});')
 son(W(192) - 0.2, "swell-court", 0.22)
 j(f'tl.fromTo("#relab", {{ scale: 1 }}, {{ scale: 1.25, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "0% 50%", immediateRender: false }}, {r(W(201) - 0.1)});')
 j(f'tl.to("#zlab", {{ opacity: 1, duration: 0.3 }}, {r(W(201))});')
@@ -413,6 +503,10 @@ j(f'tl.to("#estim", {{ strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" 
 j(f'tl.to("#lab1", {{ opacity: 1, duration: 0.3 }}, {r(W(221))});')
 j(f'tl.to("#vraie", {{ strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }}, {r(W(223))});')
 j(f'tl.to("#lab2", {{ opacity: 1, duration: 0.3 }}, {r(W(225))});')
+S.append('<div class="loupe" id="loupe9" data-layout-ignore style="left: 1180px; top: 520px"></div>')
+j(f'tl.fromTo("#loupe9", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }}, {r(W(225) + 0.2)});')
+j(f'tl.to("#loupe9", {{ x: 360, y: -230, duration: 1.4, ease: "power2.inOut" }}, {r(W(225) + 0.6)});')
+son(W(225) + 0.2, "zoom-in", 0.18)
 son(W(219), "stylo" if False else "papier-glisse", 0.2)
 son(W(223), "papier-glisse", 0.2)
 L36 = ligne("mieux comprendre", 150, 560, 66, parent=S)
@@ -432,6 +526,24 @@ punch(W(233) - 0.15, 480, 430, 1.1)
 retour(W(235) - 0.3)
 H.append('<div class="flash" id="flash10"></div>')
 j(f'tl.fromTo("#flash10", {{ opacity: 0.55 }}, {{ opacity: 0, duration: 0.35, immediateRender: false }}, {r(W(233) - 0.06)});')
+NOE = [(1040, 200), (1250, 130), (1500, 170), (1760, 120), (1850, 330), (1840, 620), (1700, 800), (1430, 860), (1150, 820), (1010, 560), (1300, 470), (1600, 480)]
+res = ['<svg id="reseau" data-layout-ignore viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px">']
+LIENS = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 0), (10, 1), (10, 8), (11, 2), (11, 5), (10, 11), (9, 10), (6, 11)]
+for k, (a, b) in enumerate(LIENS):
+    (x1, y1), (x2, y2) = NOE[a], NOE[b]
+    ln = math.hypot(x2 - x1, y2 - y1)
+    res.append(f'<line id="rl{k}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#7C92FF" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="{ln:.0f}" stroke-dashoffset="{ln:.0f}" />')
+for k, (x, y) in enumerate(NOE):
+    res.append(f'<circle id="rn{k}" cx="{x}" cy="{y}" r="9" fill="#9DB0FF" opacity="0" />')
+res.append("</svg>")
+S.append("".join(res))
+for k in range(len(NOE)):
+    j(f'tl.fromTo("#rn{k}", {{ opacity: 0, scale: 0, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }}, {r(W(234) + 0.08 * k)});')
+for k in range(len(LIENS)):
+    j(f'tl.to("#rl{k}", {{ strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }}, {r(W(236) + 0.07 * k)});')
+for k in range(4):
+    j(f'tl.to("#rn{(k * 5) % len(NOE)}", {{ attr: {{ r: 16 }}, duration: 0.3, yoyo: true, repeat: 1 }}, {r(W(240) + 0.6 * k)});')
+son(W(234), "scintille", 0.18)
 S.append('<div class="carte claire" id="duo" style="left: 1090px; top: 260px; width: 680px; height: 430px; opacity: 0">'
          '<div class="pers"><div class="avatar">LA</div><div><b>Levent Alpöge</b><span>Mathématicien, Anthropic</span></div></div>'
          '<div class="lien" id="lien"></div>'
@@ -473,6 +585,8 @@ VERIF = ["Vérifie chaque étape", "175 187 fichiers", "≈ 17 millions de ligne
 rows = []
 for k, v in enumerate(VERIF):
     rows.append(f'<div class="verif" style="top: {110 + k * 100}px"><span class="ok" id="ok{k}">✓</span>{v}<span class="inter" id="iv{k}"><i></i></span></div>')
+for k in range(3):
+    S.append(f'<div class="cube" id="cube{k}" data-layout-ignore style="left: {1560 - (k % 2) * 60}px; top: {200 - k * 95}px; opacity: 0"></div>')
 S.append('<div class="carte claire" id="check" style="left: 1100px; top: 330px; width: 680px; height: 440px; opacity: 0">'
          '<div class="label">Un système informatique</div>' + "".join(rows) + "</div>")
 entre_carte("check", W(262) - 0.3, "droite")
@@ -482,6 +596,7 @@ for k, i in enumerate([266, 267, 269]):
     j(f'tl.to("#iv{k} i", {{ x: 42, duration: 0.22, ease: "power3.inOut" }}, {r(t)});')
     j(f'tl.fromTo("#ok{k}", {{ opacity: 0.2, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }}, {r(t)});')
     son(t, "interrupteur", 0.28)
+    j(f'tl.fromTo("#cube{k}", {{ opacity: 0, y: -300, rotation: -25 }}, {{ opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: "bounce.out", immediateRender: false }}, {r(t + 0.05)});')
     son(t + 0.08, "coche", 0.22)
 H.append('<div class="scene" id="sc11">' + "".join(S) + "</div>")
 raccord_carte((1100, 330, 680, 440), "#2645B6", 101.2, "bleu", rayon=34)
@@ -496,6 +611,9 @@ dits(L45, [276, 278, 279, 280]); dits(L46, [281, 282, 283, 284, 285]); dits(L47,
 for x in (L45[0], L46[0], L47[0]):
     reduit(x, W(290), s=0.8, dy=-90, op=0.6)
 j(f'tl.set(["#{L45[0]}", "#{L46[0]}", "#{L47[0]}"], {{ transformOrigin: "50% 50%" }}, 101.5);')
+S.append('<div class="rayons" id="rayons12" data-layout-ignore></div>')
+j(f'tl.fromTo("#rayons12", {{ opacity: 0, scale: 0.6, rotation: 0 }}, {{ opacity: 0.9, scale: 1, rotation: 25, duration: 1.6, ease: "power2.out", immediateRender: false }}, {r(W(292) - 0.1)});')
+j(f'tl.to("#rayons12", {{ rotation: 45, duration: 2, ease: "none" }}, {r(W(292) + 1.5)});')
 L48 = ligne("Potentiellement", 0, 520, 90, align="center", w=1920, parent=S)
 L49 = ligne("historique.", 0, 640, 210, align="center", w=1920, cle=True, parent=S)
 dits(L48, [291]); dits(L49, [292], son_cle="impact-basse")
@@ -516,6 +634,9 @@ S.append('<img class="decoupe" id="pf13b" src="assets/decoupes/prof-face.png" al
 for k, sel in enumerate(["#pf13", "#pf13b"]):
     j(f'tl.fromTo("{sel}", {{ opacity: 0, y: 200, filter: "blur(10px) grayscale(1)" }}, {{ opacity: 0.95, y: 0, filter: "blur(0px) grayscale(1)", duration: 0.8, ease: "power3.out", immediateRender: false }}, {r(W(295) - 0.3 + 0.2 * k)});')
 son(W(295) - 0.3, "swoosh-court", 0.22)
+S.append('<div class="anneau-cours" id="cours13" data-layout-ignore style="left: 1560px; top: 140px"></div>')
+apparait("#cours13", W(295), dy=20, d=0.4)
+j(f'tl.to("#cours13", {{ rotation: 720, duration: 4.5, ease: "none" }}, {r(W(295))});')
 STAT = [("Examiner la démonstration", 298), ("La comprendre", 300), ("En profondeur", 304)]
 st = []
 for k, (a, i) in enumerate(STAT):
@@ -537,6 +658,10 @@ L54 = ligne("de changer notre façon", 0, 420, 80, align="center", w=1920, paren
 L55 = ligne("de faire des maths.", 0, 540, 170, align="center", w=1920, cle=True, parent=S)
 dits(L53, [310, 312, 313, 315, 316]); dits(L54, [317, 318, 319, 320]); dits(L55, [321, 322, 323, 324], son_cle="impact-basse")
 punch(W(324) - 0.2, 960, 640, 1.08, d=1.4)
+for k, (x, y, d) in enumerate([(180, 180, 120), (1650, 260, 90), (1500, 760, 140), (300, 760, 80)]):
+    oid = orbe(x, y, d, S, teinte="clair")
+    pop("#" + oid, 114.8 + 0.2 * k, None)
+    derive("#" + oid, 115.2 + 0.2 * k, DUREE, amp=26, per=3.8)
 S.append('<div class="pilule" id="pil" style="top: 900px">Sources : AFP, IBM, Université de Waterloo · nov. 2026</div>')
 apparait("#pil", WE(324) + 0.5, dy=30, d=0.4)
 H.append('<div class="scene" id="sc14">' + "".join(S) + "</div>")
