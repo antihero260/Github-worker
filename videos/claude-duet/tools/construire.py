@@ -9,7 +9,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent.parent
 S = json.loads((ICI / "tools/script.json").read_text())
 REP = S["repliques"]
-ECART = 0.28  # silence entre deux répliques
+ECART = 0.40  # silence entre deux répliques
 DEBUT = 0.35
 
 
@@ -31,7 +31,7 @@ for i, (qui, txt) in enumerate(REP):
         d = 0.42 + 0.075 * len(txt)
     T.append((t, t + d))
     t += d + ECART
-DUREE = round(t + 0.25, 2)
+DUREE = round(t + 1.9, 2)
 
 
 def mot(i, fragment, avance=0.0):
