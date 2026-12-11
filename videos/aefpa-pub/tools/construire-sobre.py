@@ -213,7 +213,10 @@ plein("s5", "assets/captures/c04-universite.mp4", 18.9, t("cette", 20.5), zoom=(
 etiquette("ufr", "e5", "UFR Mathématiques<br>et Informatique", t("lufr"), t("cette", 20.5), 1300)
 T5 = t("cette", 20.5)
 coupe(T5, "balaie-court", 0.2)
-plein("s5b", "assets/img/journal-16.jpg", T5, 23.92, zoom=(1.06, 1.16), pan=(-30, 30), ouverture=True)
+# (pas de photo d'étudiants qui ne sont pas du bureau : demande de l'utilisateur) → texte sur fond bleu
+fond("f5b", "bleu", T5, 23.92)
+bloc("b5b", [("Cette filière,", T5), ("on la vit aussi", t("on", 21.7)), ("<span class='a'>en dehors</span>", t("en", 22.4)),
+             ("<span class='a'>des cours.</span>", t("des", 22.9))], T5, 23.92, 640, "bleu", 100)
 
 # ================================================================== 6. frise : rencontres, supports, transmission (nuit)
 coupe(23.92)
@@ -342,7 +345,7 @@ j(f'tl.fromTo("#url", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.
 son(t("ouvert"), "cloche-succes", 0.3); son(t("construit") + 0.6, "pop-click", 0.22)
 
 # ------------------------------------------------------------------ sous-titres (boîtes bleues), seulement quand l'image ne dit pas déjà la phrase
-AVEC_ST = [(0, 5.24), (18.9, 23.92), (38.64, 42.62), (S(58.5), S(71.1))]
+AVEC_ST = [(0, 5.24), (18.9, T5), (38.64, 42.62), (S(58.5), S(71.1))]
 
 
 def morceaux(txt, maxi=30):
