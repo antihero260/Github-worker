@@ -126,6 +126,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .courbe .zone { fill: rgba(92, 194, 255, 0.12); stroke: none; filter: none; }
 /* caméra : panoramique filé, suivi, coups de zoom */
 #fouet, #suivi, #punch { position: absolute; inset: 0; transform-origin: 50% 50%; }
+/* révélation par masque des titres */
+.mot .ml { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.02em 0.06em 0.08em; }
+.mot .mli { display: inline-block; }
+/* reflet de lumière qui passe sur le logo */
+.brillance { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; z-index: 2; }
+.brillance div { position: absolute; top: -100px; left: 160px; width: 160px; height: 720px; transform: rotate(20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="81.34" data-width="1080" data-height="1920">
@@ -138,24 +145,24 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="plein" id="hk4"><img src="assets/img/accueil-07.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="plein" id="hk5"><img src="assets/img/accueil-06.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="mot" id="hm0" style="top:820px;font-size:190px">COCODY.</div>
-<div class="mot" id="hm1" style="top:820px;font-size:92px">UNIVERSITÉ<br><span class='c'>FÉLIX HOUPHOUËT-BOIGNY</span></div>
+<div class="mot" id="hm1" style="top:820px;font-size:92px"><span class="ml"><span class="mli" id="hm1-l0">UNIVERSITÉ</span></span><br><span class="ml"><span class="mli" id="hm1-l1"><span class='c'>FÉLIX HOUPHOUËT-BOIGNY</span></span></span></div>
 <div class="mot" id="hm2" style="top:820px;font-size:170px">UNE <span class='c'>FILIÈRE</span></div>
-<div class="mot" id="hm3" style="top:820px;font-size:130px">OÙ L'ON APPREND</div>
+<div class="mot" id="hm3" style="top:820px;font-size:130px"><span class="ml"><span class="mli" id="hm3-l0">OÙ L'ON APPREND</span></span></div>
 <div class="mot" id="hm4" style="top:820px;font-size:130px">À DES <span class='c'>QUESTIONS</span></div>
 <div class="mot" id="hm5" style="top:820px;font-size:150px">SANS <span class='boite'>RÉPONSE.</span></div>
 <div class="rayons" id="rayons"></div>
 <svg class="courbe" id="courbe" viewBox="0 0 1080 700"><path class="zone" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40 L1080,700 L0,700 Z"/><path id="trait" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40" stroke-dasharray="1500" stroke-dashoffset="1500"/></svg>
-<div class="mot" id="b1" style="top:260px;font-size:120px">COMBIEN DE</div>
+<div class="mot" id="b1" style="top:260px;font-size:120px"><span class="ml"><span class="mli" id="b1-l0">COMBIEN DE</span></span></div>
 <div class="mot" id="b2" style="top:410px;font-size:190px"><span class='boite'>SINISTRES ?</span></div>
-<div class="mot" id="b3" style="top:240px;font-size:110px">COMMENT PRÉVOIR</div>
+<div class="mot" id="b3" style="top:240px;font-size:110px"><span class="ml"><span class="mli" id="b3-l0">COMMENT PRÉVOIR</span></span></div>
 <div class="mot" id="b4" style="top:380px;font-size:150px"><span class='c'>UNE RETRAITE</span></div>
 <div class="mot" id="b5" style="top:560px;font-size:120px"><span class='boite'>DANS 30 ANS ?</span></div>
 <div class="noir" id="noir0"></div>
-<div class="mot" id="c0" style="top:640px;font-size:110px">C'EST ÇA,</div>
+<div class="mot" id="c0" style="top:640px;font-size:110px"><span class="ml"><span class="mli" id="c0-l0">C'EST ÇA,</span></span></div>
 <div class="mot" id="c1" style="top:800px;font-size:170px"><span class='boite'>L'ACTUARIAT.</span></div>
 <div class="tel" id="t1" style="top:720px"><div class="ecran"><video id="t1-v" class="" src="assets/captures/c06-parcours.mp4" data-start="14.94" data-duration="3.96" data-media-start="4.0" data-track-index="21" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
 <div class="mot " id="c2" style="top:200px;font-size:96px"><span class="w" id="c2-0">DES CHIFFRES</span> <span class="w" id="c2-1"><span class='c'>→ DES DÉCISIONS</span></span></div>
-<div class="mot" id="c3" style="top:180px;font-size:100px">QUAND L'AVENIR<br><span class='c'>EST INCERTAIN.</span></div>
+<div class="mot" id="c3" style="top:180px;font-size:100px"><span class="ml"><span class="mli" id="c3-l0">QUAND L'AVENIR</span></span><br><span class="ml"><span class="mli" id="c3-l1"><span class='c'>EST INCERTAIN.</span></span></span></div>
 <div class="tel" id="t2" style="top:720px"><div class="ecran"><video id="t2-v" class="" src="assets/captures/c04-universite.mp4" data-start="18.9" data-duration="2.46" data-media-start="0.5" data-track-index="22" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
 <div class="mot " id="d1" style="top:220px;font-size:120px"><span class="w" id="d1-0">L'UFR</span> <span class="w" id="d1-1"><span class='c'>MATHS & INFO</span></span></div>
 <div class="plein" id="d2i"><img src="assets/img/journal-16.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
@@ -168,18 +175,19 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="plein" id="e2i"><img src="assets/img/journal-21.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="mot" id="e2" style="top:760px;font-size:130px">ON SE <span class='c'>TRANSMET</span></div>
 <div class="puces" id="e3" style="top:1420px"><span class="puce" id="e3-0">Rencontres</span><span class="puce" id="e3-1">Supports</span><span class="puce" id="e3-2">Transmission</span></div>
-<div class="mot" id="f0" style="top:280px;font-size:110px">UNE <span class='c'>NOUVELLE PROMO</span></div>
+<div class="mot" id="f0" style="top:280px;font-size:110px"><span class="ml"><span class="mli" id="f0-l0">UNE <span class='c'>NOUVELLE PROMO</span></span></span></div>
 <div class="chat" id="chat"><div class="tete">Actuariat — promo 2026<small>238 membres · 4 groupes</small></div><div class="fil"><div class="msg g" id="ms0"><b>Nouveau · L3</b>Bonjour, quelqu&#x27;un a le cours de proba ?</div><div class="msg g" id="ms1"><b>Étudiant · M1</b>C&#x27;était dans l&#x27;autre groupe je crois</div><div class="msg d" id="ms2"><b>Toi</b>Lequel ??</div><div class="msg g" id="ms3"><b>Étudiant · L3</b>Le lien a expiré…</div><div class="msg g" id="ms4"><b>Nouveau · L3</b>Qui peut renvoyer le PDF ?</div><div class="msg d" id="ms5"><b>Toi</b>Dans quel groupe ???</div></div></div>
 <div class="bulle-compte" id="cpt99">+99</div>
-<div class="mot" id="f1" style="top:220px;font-size:100px">RETROUVER<br><span class='c'>TOUT ÇA ?</span></div>
+<div class="mot" id="f1" style="top:220px;font-size:100px"><span class="ml"><span class="mli" id="f1-l0">RETROUVER</span></span><br><span class="ml"><span class="mli" id="f1-l1"><span class='c'>TOUT ÇA ?</span></span></span></div>
 <div class="mot" id="f2" style="top:200px;font-size:120px">DANS QUEL<br><span class='boite'>GROUPE ?</span></div>
-<div class="mot" id="g0" style="top:820px;font-size:110px">C'EST POUR ÇA…</div>
+<div class="mot" id="g0" style="top:820px;font-size:110px"><span class="ml"><span class="mli" id="g0-l0">C'EST POUR ÇA…</span></span></div>
 <div class="rayons" id="rayons1"></div>
 <img class="logo" id="logo1" src="assets/img/logo.png" style="top:520px">
-<div class="mot" id="g1" style="top:1150px;font-size:120px">LE NOUVEAU SITE<br>DE L'<span class='c'>AE–FPA</span></div>
+<div class="brillance" id="logo1b" style="top:520px"><div id="logo1r"></div></div>
+<div class="mot" id="g1" style="top:1150px;font-size:120px"><span class="ml"><span class="mli" id="g1-l0">LE NOUVEAU SITE</span></span><br><span class="ml"><span class="mli" id="g1-l1">DE L'<span class='c'>AE–FPA</span></span></span></div>
 <div class="tel" id="t3" style="top:720px"><div class="ecran"><video id="t3-v" class="" src="assets/captures/c01-accueil.mp4" data-start="38.84" data-duration="3.78" data-media-start="0.3" data-track-index="23" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
-<div class="mot" id="g2" style="top:180px;font-size:100px">ASSOCIATION<br><span class='c'>DES ÉTUDIANTS</span></div>
-<div class="mot" id="g3" style="top:190px;font-size:76px">FILIÈRE PROFESSIONNALISÉE<br><span class='c'>ACTUARIAT</span></div>
+<div class="mot" id="g2" style="top:250px;font-size:100px"><span class="ml"><span class="mli" id="g2-l0">ASSOCIATION</span></span><br><span class="ml"><span class="mli" id="g2-l1"><span class='c'>DES ÉTUDIANTS</span></span></span></div>
+<div class="mot" id="g3" style="top:260px;font-size:76px"><span class="ml"><span class="mli" id="g3-l0">FILIÈRE PROFESSIONNALISÉE</span></span><br><span class="ml"><span class="mli" id="g3-l1"><span class='c'>ACTUARIAT</span></span></span></div>
 <div class="plein" id="pg0"><img src="assets/img/haut-universite.jpg" style="object-position:50% 50%"></div>
 <div class="mot" id="pm0" style="top:1300px;font-size:120px"><span class='boite'>UNIVERSITÉ</span></div>
 <div class="sous" id="pn0" style="top:1470px;color:#0A2547">01 / 08</div>
@@ -209,16 +217,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="machine" id="mach" style="top:880px"><b id="ml0">E</b><b id="ml1">t</b><b id="ml2">&nbsp;</b><b id="ml3">d</b><b id="ml4">e</b><b id="ml5">r</b><b id="ml6">r</b><b id="ml7">i</b><b id="ml8">è</b><b id="ml9">r</b><b id="ml10">e</b><b id="ml11">&nbsp;</b><b id="ml12">c</b><b id="ml13">e</b><b id="ml14">&nbsp;</b><b id="ml15">s</b><b id="ml16">i</b><b id="ml17">t</b><b id="ml18">e</b><b id="ml19">…</b><span class="curseur" id="cur"></span></div>
 <div class="mot" id="eq0" style="top:860px;font-size:170px">UNE <span class='c'>ÉQUIPE.</span></div>
 <div id="bande" style="position:absolute;left:30px;top:600px;width:1020px;height:1240px;opacity:0"><div class="bp" id="bp0" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi0" src="assets/membres/m01.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc0" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Vice-président</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div><div class="bp" id="bp1" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi1" src="assets/membres/m02.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc1" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Secrétariat</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div><div class="bp" id="bp2" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi2" src="assets/membres/m00.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc2" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Président</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div><div class="bp" id="bp3" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi3" src="assets/membres/m04.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc3" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Informatique</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div><div class="bp" id="bp4" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi4" src="assets/membres/m03.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc4" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Trésorerie</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div><div class="bp" id="bp5" style="position:absolute;inset:0;clip-path:inset(0px 1020px 0px 0px round 26px)"><img id="bpi5" src="assets/membres/m06.jpg" style="position:absolute;top:0;left:0;width:540px;height:1240px;object-fit:cover;object-position:50% 25%"><div id="bpc5" style="position:absolute;left:0;width:540px;bottom:34px;text-align:center;opacity:0"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">Communication</span></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div></div>
-<div class="mot" id="eq1" style="top:220px;font-size:230px">L'ÉQUIPE.</div>
+<div class="mot" id="eq1" style="top:220px;font-size:230px"><span class="ml"><span class="mli" id="eq1-l0">L'ÉQUIPE.</span></span></div>
 <div class="sous" id="eq2" style="top:480px">Bureau 2026–2027</div>
 <div class="tel" id="t7" style="top:720px"><div class="ecran"><video id="t7-v" class="" src="assets/captures/c07-equipe.mp4" data-start="52.046" data-duration="1.265" data-media-start="3.4" data-track-index="24" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
 <div class="compteur" id="cpt" style="top:200px"><b id="cp1"><span>1</span></b><b id="cp2"><span>2</span></b><b id="cp3"><span>3</span></b><b id="cp4"><span>4</span></b><b id="cp5"><span>5</span></b><b id="cp6"><span>6</span></b><b id="cp7"><span>7</span></b><b id="cp8"><span>8</span></b><b id="cp9"><span>9</span></b><b id="cp10"><span>10</span></b><b id="cp11"><span>11</span></b><b id="cp12"><span>12</span></b><b id="cp13"><span>13</span></b></div>
 <div class="mot" id="a9" style="top:440px;font-size:150px">MEMBRES.</div>
 <div class="defile" id="dfl"><div class="incl"><div class="rang" id="rg0" style="top:120px"><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div></div><div class="rang" id="rg1" style="top:640px"><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div></div><div class="rang" id="rg2" style="top:1160px"><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div></div></div><div class="voile" id="dfv"></div></div>
 <div class="mot" id="df1" style="top:880px;font-size:120px"><span class='boite'>TOUT LE BUREAU.</span></div>
-<div class="mot" id="mo-t" style="top:880px;font-size:118px">UNE SEULE <span class='c'>ÉQUIPE.</span></div>
+<div class="mot" id="mo-t" style="top:880px;font-size:118px"><span class="ml"><span class="mli" id="mo-t-l0">UNE SEULE <span class='c'>ÉQUIPE.</span></span></span></div>
 <div class="tel" id="t8" style="top:760px"><div class="ecran"><video id="t8-v" class="" src="assets/captures/c08-journal.mp4" data-start="58.5" data-duration="3.22" data-media-start="0.8" data-track-index="25" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
-<div class="mot" id="jr1" style="top:200px;font-size:110px">UN RETOUR<br><span class='c'>EN IMAGES</span></div>
+<div class="mot" id="jr1" style="top:200px;font-size:110px"><span class="ml"><span class="mli" id="jr1-l0">UN RETOUR</span></span><br><span class="ml"><span class="mli" id="jr1-l1"><span class='c'>EN IMAGES</span></span></span></div>
 <div class="mot" id="jr2" style="top:220px;font-size:110px"><span class='boite'>LUNDI AU BUREAU</span></div>
 <img class="logo" id="aff" src="assets/img/journal-15.jpg" style="top:880px;left:auto;right:30px;width:520px;height:390px;margin:0;border-radius:24px;object-fit:cover;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));border:10px solid #fff">
 <div class="mot" id="jr3" style="top:220px;font-size:150px">LE <span class='c'>JOURNAL.</span></div>
@@ -226,18 +234,19 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="mot " id="i1" style="top:200px;font-size:104px"><span class="w" id="i1-0">UN GUIDE</span> <span class="w" id="i1-1"><span class='c'>DE L'ASSURANCE</span></span></div>
 <div class="mot" id="i2" style="top:210px;font-size:110px">LA <span class='boite'>BIBLIOTHÈQUE.</span></div>
 <div class="tel" id="t10" style="top:760px"><div class="ecran"><video id="t10-v" class="" src="assets/captures/c11-gaussia.mp4" data-start="65.94" data-duration="5.16" data-media-start="3.0" data-track-index="21" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
-<div class="mot" id="j1" style="top:190px;font-size:110px">PAR OÙ<br><span class='c'>COMMENCER ?</span></div>
+<div class="mot" id="j1" style="top:190px;font-size:110px"><span class="ml"><span class="mli" id="j1-l0">PAR OÙ</span></span><br><span class="ml"><span class="mli" id="j1-l1"><span class='c'>COMMENCER ?</span></span></span></div>
 <div class="mot " id="ga" style="top:220px;font-size:140px"><span class="w" id="ga-0"><span class='boite'>GAUSSIA</span></span> <span class="w" id="ga-1">RÉPOND.</span></div>
 <div class="sous" id="ga2" style="top:400px">l'assistant du site</div>
 <div class="plein" id="k1i"><img src="assets/img/journal-17.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="plein" id="k2i"><img src="assets/img/journal-20.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
-<div class="mot" id="k1" style="top:780px;font-size:120px">TU DÉCOUVRES<br><span class='c'>L'ACTUARIAT ?</span></div>
-<div class="mot" id="k2" style="top:780px;font-size:110px">TU ES DÉJÀ<br><span class='c'>DANS LA FILIÈRE ?</span></div>
+<div class="mot" id="k1" style="top:780px;font-size:120px"><span class="ml"><span class="mli" id="k1-l0">TU DÉCOUVRES</span></span><br><span class="ml"><span class="mli" id="k1-l1"><span class='c'>L'ACTUARIAT ?</span></span></span></div>
+<div class="mot" id="k2" style="top:780px;font-size:110px"><span class="ml"><span class="mli" id="k2-l0">TU ES DÉJÀ</span></span><br><span class="ml"><span class="mli" id="k2-l1"><span class='c'>DANS LA FILIÈRE ?</span></span></span></div>
 <div class="rayons" id="rayons2"></div>
 <img class="logo" id="logo2" src="assets/img/logo.png" style="top:300px">
-<div class="mot" id="fin1" style="top:880px;font-size:140px">LE SITE<br><span class='c'>EST OUVERT.</span></div>
+<div class="brillance" id="logo2b" style="top:300px"><div id="logo2r"></div></div>
+<div class="mot" id="fin1" style="top:880px;font-size:140px"><span class="ml"><span class="mli" id="fin1-l0">LE SITE</span></span><br><span class="ml"><span class="mli" id="fin1-l1"><span class='c'>EST OUVERT.</span></span></span></div>
 <div class="url" id="url" style="top:1200px"><span>aefpa-site.pages.dev</span></div>
-<div class="mot" id="fin3" style="top:1380px;font-size:76px">VIENS VOIR CE QU'ON<br><span class='c'>Y CONSTRUIT.</span></div>
+<div class="mot" id="fin3" style="top:1380px;font-size:76px"><span class="ml"><span class="mli" id="fin3-l0">VIENS VOIR CE QU'ON</span></span><br><span class="ml"><span class="mli" id="fin3-l1"><span class='c'>Y CONSTRUIT.</span></span></span></div>
 <div class="sous" id="fin2" style="top:1600px">AE-FPA · UFHB · Cocody, Abidjan</div>
 <div class="barre" id="barre" style="top:1700px;width:1080px"></div>
 <div class="st" id="st0_0"><span>À Cocody, à l&#x27;Université Félix</span></div>
@@ -451,16 +460,22 @@ tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.35, ease: "powe
 tl.fromTo("#hm0", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 0.0);
 tl.to("#hm0", { scale: 1.06, duration: 0.86, ease: "none" }, 0.27);
 tl.to("#hm0", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 1.14);
-tl.fromTo("#hm1", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 1.28);
-tl.to("#hm1", { scale: 1.06, duration: 1.9, ease: "none" }, 1.55);
-tl.to("#hm1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 3.46);
-tl.fromTo("#hm2", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 3.6);
+tl.set("#hm1", { opacity: 1 }, 1.28);
+tl.fromTo("#hm1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 1.28);
+tl.to("#hm1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 3.4);
+tl.fromTo("#hm1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 1.37);
+tl.to("#hm1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 3.4);
+tl.fromTo("#hm1", { scale: 1 }, { scale: 1.05, duration: 2.32, ease: "none", immediateRender: false }, 1.28);
+tl.set("#hm1", { opacity: 0 }, 3.6);
+tl.fromTo("#hm2", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 3.6);
 tl.to("#hm2", { scale: 1.06, duration: 0.38, ease: "none" }, 3.87);
 tl.to("#hm2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 4.26);
-tl.fromTo("#hm3", { opacity: 0, x: 900, skewX: -20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 4.4);
-tl.to("#hm3", { scale: 1.06, duration: 0.6, ease: "none" }, 4.67);
-tl.to("#hm3", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 5.28);
-tl.fromTo("#hm4", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 5.42);
+tl.set("#hm3", { opacity: 1 }, 4.4);
+tl.fromTo("#hm3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 4.4);
+tl.to("#hm3-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 5.22);
+tl.fromTo("#hm3", { scale: 1 }, { scale: 1.05, duration: 1.02, ease: "none", immediateRender: false }, 4.4);
+tl.set("#hm3", { opacity: 0 }, 5.42);
+tl.fromTo("#hm4", { opacity: 0, x: 900, skewX: -20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 5.42);
 tl.to("#hm4", { scale: 1.06, duration: 0.22, ease: "none" }, 5.69);
 tl.to("#hm4", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 5.92);
 tl.fromTo("#hm5", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 6.06);
@@ -473,16 +488,20 @@ tl.set("#rayons", { opacity: 0 }, 13.4);
 tl.set("#courbe", { opacity: 1 }, 7.773);
 tl.set("#courbe", { opacity: 0 }, 13.4);
 tl.fromTo("#trait", { strokeDashoffset: 1500 }, { strokeDashoffset: 0, duration: 5.527, ease: "power1.inOut", immediateRender: false }, 7.773);
-tl.fromTo("#b1", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 8.36);
-tl.to("#b1", { scale: 1.06, duration: 2.18, ease: "none" }, 8.63);
-tl.to("#b1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 10.82);
+tl.set("#b1", { opacity: 1 }, 8.36);
+tl.fromTo("#b1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 8.36);
+tl.to("#b1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 10.76);
+tl.fromTo("#b1", { scale: 1 }, { scale: 1.05, duration: 2.6, ease: "none", immediateRender: false }, 8.36);
+tl.set("#b1", { opacity: 0 }, 10.96);
 tl.fromTo("#b2", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 8.74);
 tl.to("#b2", { scale: 1.06, duration: 1.8, ease: "none" }, 9.01);
 tl.to("#b2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 10.82);
 tl.fromTo("#sec", { x: -20 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 8.74);
-tl.fromTo("#b3", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 11.06);
-tl.to("#b3", { scale: 1.06, duration: 1.92, ease: "none" }, 11.33);
-tl.to("#b3", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 13.26);
+tl.set("#b3", { opacity: 1 }, 11.06);
+tl.fromTo("#b3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 11.06);
+tl.to("#b3-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 13.2);
+tl.fromTo("#b3", { scale: 1 }, { scale: 1.05, duration: 2.34, ease: "none", immediateRender: false }, 11.06);
+tl.set("#b3", { opacity: 0 }, 13.4);
 tl.fromTo("#b4", { opacity: 0, x: 900, skewX: -20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 12.1);
 tl.to("#b4", { scale: 1.06, duration: 0.88, ease: "none" }, 12.37);
 tl.to("#b4", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 13.26);
@@ -491,9 +510,11 @@ tl.to("#b5", { scale: 1.06, duration: 0.34, ease: "none" }, 12.91);
 tl.to("#b5", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 13.26);
 tl.set("#noir0", { opacity: 1 }, 13.4);
 tl.set("#noir0", { opacity: 0 }, 14.94);
-tl.fromTo("#c0", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 13.4);
-tl.to("#c0", { scale: 1.06, duration: 1.12, ease: "none" }, 13.67);
-tl.to("#c0", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 14.8);
+tl.set("#c0", { opacity: 1 }, 13.4);
+tl.fromTo("#c0-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 13.4);
+tl.to("#c0-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 14.74);
+tl.fromTo("#c0", { scale: 1 }, { scale: 1.05, duration: 1.54, ease: "none", immediateRender: false }, 13.4);
+tl.set("#c0", { opacity: 0 }, 14.94);
 tl.fromTo("#c1", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 14.18);
 tl.to("#c1", { scale: 1.06, duration: 0.34, ease: "none" }, 14.45);
 tl.to("#c1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 14.8);
@@ -511,9 +532,13 @@ tl.set("#c2", { opacity: 1 }, 15.58);
 tl.fromTo("#c2-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 15.58);
 tl.fromTo("#c2-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 16.74);
 tl.to("#c2", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 17.46);
-tl.fromTo("#c3", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 17.62);
-tl.to("#c3", { scale: 1.06, duration: 0.86, ease: "none" }, 17.89);
-tl.to("#c3", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 18.76);
+tl.set("#c3", { opacity: 1 }, 17.62);
+tl.fromTo("#c3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 17.62);
+tl.to("#c3-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 18.7);
+tl.fromTo("#c3-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 17.71);
+tl.to("#c3-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 18.7);
+tl.fromTo("#c3", { scale: 1 }, { scale: 1.05, duration: 1.28, ease: "none", immediateRender: false }, 17.62);
+tl.set("#c3", { opacity: 0 }, 18.9);
 tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 18.77);
 tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 18.9);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 18.77);
@@ -531,6 +556,7 @@ tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", imme
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 21.23);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 21.36);
 tl.set("#d2i", { opacity: 1 }, 21.36);
+tl.fromTo("#d2i", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.6, ease: "power3.inOut", immediateRender: false }, 21.36);
 tl.fromTo("#d2i img", { scale: 1.3, x: 40 }, { scale: 1.06, x: -20, duration: 2.56, ease: "power2.out", immediateRender: false }, 21.36);
 tl.set("#d2i", { opacity: 0 }, 23.92);
 tl.fromTo("#d2", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 21.36);
@@ -545,6 +571,7 @@ tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", imm
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 23.79);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 23.92);
 tl.set("#e0i", { opacity: 1 }, 23.92);
+tl.fromTo("#e0i", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.6, ease: "power3.inOut", immediateRender: false }, 23.92);
 tl.fromTo("#e0i img", { scale: 1.3, x: 30 }, { scale: 1.08, x: 0, duration: 1.38, ease: "power2.out", immediateRender: false }, 23.92);
 tl.set("#e0i", { opacity: 0 }, 25.3);
 tl.fromTo("#e0", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 24.5);
@@ -572,9 +599,11 @@ tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", imme
 tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 27.94);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 27.81);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 27.94);
-tl.fromTo("#f0", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 28.7);
-tl.to("#f0", { scale: 1.06, duration: 1.48, ease: "none" }, 28.97);
-tl.to("#f0", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 30.46);
+tl.set("#f0", { opacity: 1 }, 28.7);
+tl.fromTo("#f0-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 28.7);
+tl.to("#f0-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 30.4);
+tl.fromTo("#f0", { scale: 1 }, { scale: 1.05, duration: 1.9, ease: "none", immediateRender: false }, 28.7);
+tl.set("#f0", { opacity: 0 }, 30.6);
 tl.fromTo("#chat", { opacity: 0, y: 900, rotation: 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, 29.8);
 tl.fromTo("#ms0", { opacity: 0, scale: 0.6, x: -80 }, { opacity: 1, scale: 1, x: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 30.5);
 tl.fromTo("#ms1", { opacity: 0, scale: 0.6, x: -80 }, { opacity: 1, scale: 1, x: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 31.1);
@@ -584,9 +613,13 @@ tl.fromTo("#ms4", { opacity: 0, scale: 0.6, x: -80 }, { opacity: 1, scale: 1, x:
 tl.fromTo("#ms5", { opacity: 0, scale: 0.6, x: 80 }, { opacity: 1, scale: 1, x: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }, 33.5);
 tl.fromTo("#cpt99", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 32.0);
 tl.fromTo("#cpt99", { scale: 1.25 }, { scale: 1, duration: 0.2, repeat: 4, ease: "power2.out", immediateRender: false }, 32.4);
-tl.fromTo("#f1", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 30.84);
-tl.to("#f1", { scale: 1.06, duration: 1.8, ease: "none" }, 31.11);
-tl.to("#f1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 32.92);
+tl.set("#f1", { opacity: 1 }, 30.84);
+tl.fromTo("#f1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 30.84);
+tl.to("#f1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 32.86);
+tl.fromTo("#f1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 30.93);
+tl.to("#f1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 32.86);
+tl.fromTo("#f1", { scale: 1 }, { scale: 1.05, duration: 2.22, ease: "none", immediateRender: false }, 30.84);
+tl.set("#f1", { opacity: 0 }, 33.06);
 tl.fromTo("#f2", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 33.06);
 tl.to("#f2", { scale: 1.06, duration: 1.66, ease: "none" }, 33.33);
 tl.to("#f2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 35.0);
@@ -598,19 +631,27 @@ tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immed
 tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 35.14);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 35.01);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 35.14);
-tl.fromTo("#g0", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 35.2);
-tl.to("#g0", { scale: 1.06, duration: 1.14, ease: "none" }, 35.47);
-tl.to("#g0", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 36.62);
+tl.set("#g0", { opacity: 1 }, 35.2);
+tl.fromTo("#g0-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 35.2);
+tl.to("#g0-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 36.56);
+tl.fromTo("#g0", { scale: 1 }, { scale: 1.05, duration: 1.56, ease: "none", immediateRender: false }, 35.2);
+tl.set("#g0", { opacity: 0 }, 36.76);
 tl.fromTo("#rayons1", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 2.08, ease: "none", immediateRender: false }, 36.76);
 tl.set("#rayons1", { opacity: 0 }, 38.84);
+tl.set("#logo1b", { opacity: 1 }, 36.76);
+tl.fromTo("#logo1r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 37.31);
 tl.fromTo("#logo1", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 36.76);
 tl.to("#logo1", { scale: 1.08, duration: 1.48, ease: "none" }, 37.17);
 tl.to("#logo1", { opacity: 0, scale: 0.2, duration: 0.18, ease: "power3.in" }, 38.66);
 tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 36.76);
 tl.fromTo("#sec", { x: -30 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 36.76);
-tl.fromTo("#g1", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 37.3);
-tl.to("#g1", { scale: 1.06, duration: 1.12, ease: "none" }, 37.57);
-tl.to("#g1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 38.7);
+tl.set("#g1", { opacity: 1 }, 37.3);
+tl.fromTo("#g1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 37.3);
+tl.to("#g1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 38.64);
+tl.fromTo("#g1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 37.39);
+tl.to("#g1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 38.64);
+tl.fromTo("#g1", { scale: 1 }, { scale: 1.05, duration: 1.54, ease: "none", immediateRender: false }, 37.3);
+tl.set("#g1", { opacity: 0 }, 38.84);
 tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 38.71);
 tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 38.84);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 38.71);
@@ -619,12 +660,20 @@ tl.fromTo("#t3", { opacity: 1, y: 1300, rotationX: 40, rotationY: 0 }, { x: 0, y
 tl.fromTo("#t3", { rotationY: -14 }, { rotationY: 10, duration: 3.78, ease: "sine.inOut", immediateRender: false }, 38.84);
 tl.to("#t3", { scale: 1.2, y: -70, duration: 3.32, ease: "power2.inOut" }, 39.3);
 tl.to("#t3", { opacity: 0, duration: 0.01 }, 42.62);
-tl.fromTo("#g2", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 38.96);
-tl.to("#g2", { scale: 1.06, duration: 1.02, ease: "none" }, 39.23);
-tl.to("#g2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 40.26);
-tl.fromTo("#g3", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 40.4);
-tl.to("#g3", { scale: 1.06, duration: 1.8, ease: "none" }, 40.67);
-tl.to("#g3", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 42.48);
+tl.set("#g2", { opacity: 1 }, 38.96);
+tl.fromTo("#g2-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 38.96);
+tl.to("#g2-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 40.2);
+tl.fromTo("#g2-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 39.05);
+tl.to("#g2-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 40.2);
+tl.fromTo("#g2", { scale: 1 }, { scale: 1.05, duration: 1.44, ease: "none", immediateRender: false }, 38.96);
+tl.set("#g2", { opacity: 0 }, 40.4);
+tl.set("#g3", { opacity: 1 }, 40.4);
+tl.fromTo("#g3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 40.4);
+tl.to("#g3-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 42.42);
+tl.fromTo("#g3-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 40.49);
+tl.to("#g3-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 42.42);
+tl.fromTo("#g3", { scale: 1 }, { scale: 1.05, duration: 2.22, ease: "none", immediateRender: false }, 40.4);
+tl.set("#g3", { opacity: 0 }, 42.62);
 tl.set("#pg0", { opacity: 1 }, 42.62);
 tl.fromTo("#pg0 img", { scale: 1.0, x: 0 }, { scale: 1.1, x: 0, duration: 0.388, ease: "power2.out", immediateRender: false }, 42.62);
 tl.set("#pg0", { opacity: 0 }, 43.008);
@@ -849,9 +898,11 @@ tl.to("#bp5", { clipPath: "inset(0px 0.0px 0px 932.0px round 26px)", duration: 0
 tl.to("#bpi5", { x: 706.0, duration: 0.3, ease: "power3.inOut" }, 51.73);
 tl.to("#bpc5", { x: 706.0, opacity: 0, duration: 0.3, ease: "power3.inOut" }, 51.73);
 tl.to("#bande", { opacity: 0, scale: 1.15, duration: 0.14 }, 51.906);
-tl.fromTo("#eq1", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 49.516);
-tl.to("#eq1", { scale: 1.06, duration: 2.11, ease: "none" }, 49.786);
-tl.to("#eq1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 51.906);
+tl.set("#eq1", { opacity: 1 }, 49.516);
+tl.fromTo("#eq1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 49.516);
+tl.to("#eq1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 51.846);
+tl.fromTo("#eq1", { scale: 1 }, { scale: 1.05, duration: 2.53, ease: "none", immediateRender: false }, 49.516);
+tl.set("#eq1", { opacity: 0 }, 52.046);
 tl.fromTo("#eq2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 50.149);
 tl.to("#eq2", { opacity: 0, duration: 0.15 }, 51.896);
 tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 51.916);
@@ -903,9 +954,11 @@ tl.to("#dfl", { opacity: 0, scale: 1.25, duration: 0.15 }, 58.221);
 tl.fromTo("#df1", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 53.943);
 tl.to("#df1", { scale: 1.06, duration: 1.794, ease: "none" }, 54.213);
 tl.to("#df1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 56.017);
-tl.fromTo("#mo-t", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 56.473);
-tl.to("#mo-t", { scale: 1.06, duration: 1.478, ease: "none" }, 56.743);
-tl.to("#mo-t", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 58.231);
+tl.set("#mo-t", { opacity: 1 }, 56.473);
+tl.fromTo("#mo-t-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 56.473);
+tl.to("#mo-t-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 58.171);
+tl.fromTo("#mo-t", { scale: 1 }, { scale: 1.05, duration: 1.898, ease: "none", immediateRender: false }, 56.473);
+tl.set("#mo-t", { opacity: 0 }, 58.371);
 tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 58.37);
 tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 58.5);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 58.37);
@@ -914,9 +967,13 @@ tl.fromTo("#t8", { opacity: 1, x: -1100, rotationY: 60 }, { x: 0, y: 0, rotation
 tl.fromTo("#t8", { rotationY: 14 }, { rotationY: -8, duration: 3.22, ease: "sine.inOut", immediateRender: false }, 58.5);
 tl.to("#t8", { scale: 1.2, y: -70, duration: 2.76, ease: "power2.inOut" }, 58.96);
 tl.to("#t8", { opacity: 0, duration: 0.01 }, 61.72);
-tl.fromTo("#jr1", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 58.6);
-tl.to("#jr1", { scale: 1.06, duration: 0.7, ease: "none" }, 58.87);
-tl.to("#jr1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 59.58);
+tl.set("#jr1", { opacity: 1 }, 58.6);
+tl.fromTo("#jr1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 58.6);
+tl.to("#jr1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 59.52);
+tl.fromTo("#jr1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 58.69);
+tl.to("#jr1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 59.52);
+tl.fromTo("#jr1", { scale: 1 }, { scale: 1.05, duration: 1.12, ease: "none", immediateRender: false }, 58.6);
+tl.set("#jr1", { opacity: 0 }, 59.72);
 tl.fromTo("#jr2", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 59.72);
 tl.to("#jr2", { scale: 1.06, duration: 0.92, ease: "none" }, 59.99);
 tl.to("#jr2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 60.92);
@@ -946,9 +1003,13 @@ tl.fromTo("#t10", { opacity: 1, scale: 0.3, rotationZ: -25 }, { x: 0, y: 0, rota
 tl.fromTo("#t10", { rotationY: 10 }, { rotationY: -10, duration: 5.16, ease: "sine.inOut", immediateRender: false }, 65.94);
 tl.to("#t10", { scale: 1.1, y: -70, duration: 4.7, ease: "power2.inOut" }, 66.4);
 tl.to("#t10", { opacity: 0, duration: 0.01 }, 71.1);
-tl.fromTo("#j1", { opacity: 0, y: -260, rotation: -6, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 66.0);
-tl.to("#j1", { scale: 1.06, duration: 2.28, ease: "none" }, 66.27);
-tl.to("#j1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 68.56);
+tl.set("#j1", { opacity: 1 }, 66.0);
+tl.fromTo("#j1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 66.0);
+tl.to("#j1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 68.5);
+tl.fromTo("#j1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 66.09);
+tl.to("#j1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 68.5);
+tl.fromTo("#j1", { scale: 1 }, { scale: 1.05, duration: 2.7, ease: "none", immediateRender: false }, 66.0);
+tl.set("#j1", { opacity: 0 }, 68.7);
 tl.set("#ga", { opacity: 1 }, 68.8);
 tl.fromTo("#ga-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 68.8);
 tl.fromTo("#ga-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 69.5);
@@ -960,17 +1021,26 @@ tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", imm
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 70.97);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 71.1);
 tl.set("#k1i", { opacity: 1 }, 71.1);
+tl.fromTo("#k1i", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.6, ease: "power3.inOut", immediateRender: false }, 71.1);
 tl.fromTo("#k1i img", { scale: 1.3, x: 30 }, { scale: 1.08, x: 0, duration: 1.52, ease: "power2.out", immediateRender: false }, 71.1);
 tl.set("#k1i", { opacity: 0 }, 72.62);
 tl.set("#k2i", { opacity: 1 }, 72.62);
 tl.fromTo("#k2i img", { scale: 1.3, x: -30 }, { scale: 1.08, x: 0, duration: 1.92, ease: "power2.out", immediateRender: false }, 72.62);
 tl.set("#k2i", { opacity: 0 }, 74.54);
-tl.fromTo("#k1", { opacity: 0, x: -900, skewX: 20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 71.3);
-tl.to("#k1", { scale: 1.06, duration: 0.9, ease: "none" }, 71.57);
-tl.to("#k1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 72.48);
-tl.fromTo("#k2", { opacity: 0, x: 900, skewX: -20 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 72.62);
-tl.to("#k2", { scale: 1.06, duration: 1.5, ease: "none" }, 72.89);
-tl.to("#k2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 74.4);
+tl.set("#k1", { opacity: 1 }, 71.3);
+tl.fromTo("#k1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 71.3);
+tl.to("#k1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 72.42);
+tl.fromTo("#k1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 71.39);
+tl.to("#k1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 72.42);
+tl.fromTo("#k1", { scale: 1 }, { scale: 1.05, duration: 1.32, ease: "none", immediateRender: false }, 71.3);
+tl.set("#k1", { opacity: 0 }, 72.62);
+tl.set("#k2", { opacity: 1 }, 72.62);
+tl.fromTo("#k2-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 72.62);
+tl.to("#k2-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 74.34);
+tl.fromTo("#k2-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 72.71);
+tl.to("#k2-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 74.34);
+tl.fromTo("#k2", { scale: 1 }, { scale: 1.05, duration: 1.92, ease: "none", immediateRender: false }, 72.62);
+tl.set("#k2", { opacity: 0 }, 74.54);
 tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 72.62);
 tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 74.41);
 tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 74.54);
@@ -978,13 +1048,19 @@ tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.1
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 74.54);
 tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 74.54);
 tl.fromTo("#rayons2", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 6.8, ease: "none", immediateRender: false }, 74.54);
+tl.set("#logo2b", { opacity: 1 }, 74.54);
+tl.fromTo("#logo2r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 75.09);
 tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 74.54);
 tl.to("#logo2", { scale: 1.06, duration: 6.3, ease: "sine.inOut" }, 75.04);
-tl.fromTo("#fin1", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 74.6);
-tl.to("#fin1", { scale: 1.06, duration: 7.32, ease: "none" }, 74.87);
+tl.set("#fin1", { opacity: 1 }, 74.6);
+tl.fromTo("#fin1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 74.6);
+tl.fromTo("#fin1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 74.69);
+tl.fromTo("#fin1", { scale: 1 }, { scale: 1.05, duration: 7.74, ease: "none", immediateRender: false }, 74.6);
 tl.fromTo("#url", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 75.2);
-tl.fromTo("#fin3", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 75.62);
-tl.to("#fin3", { scale: 1.06, duration: 6.3, ease: "none" }, 75.89);
+tl.set("#fin3", { opacity: 1 }, 75.62);
+tl.fromTo("#fin3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 75.62);
+tl.fromTo("#fin3-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 75.71);
+tl.fromTo("#fin3", { scale: 1 }, { scale: 1.05, duration: 6.72, ease: "none", immediateRender: false }, 75.62);
 tl.fromTo("#fin2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 77.2);
 tl.to("#fin2", { opacity: 0, duration: 0.15 }, 82.19);
 tl.fromTo("#barre", { scaleX: 0 }, { scaleX: 1, duration: 6.14, ease: "none", immediateRender: false }, 75.2);

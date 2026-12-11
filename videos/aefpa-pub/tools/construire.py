@@ -67,6 +67,21 @@ def secousse(sel, t, a=22):
 
 def slam(i, contenu, t0, t1, y, taille=200, entree="zoom", sortie=True, respire=True):
     """gros texte Anton qui claque (zoom, chute, gauche/droite, masque)"""
+    if entree == "masque":
+        # révélation par masque : chaque ligne monte de derrière une ligne invisible, l'une après l'autre
+        lignes = contenu.split("<br>")
+        H.append(f'<div class="mot" id="{i}" style="top:{y}px;font-size:{taille}px">' + "<br>".join(
+            f'<span class="ml"><span class="mli" id="{i}-l{n}">{l}</span></span>' for n, l in enumerate(lignes)) + '</div>')
+        montre(f"#{i}", t0)
+        for n in range(len(lignes)):
+            j(f'tl.fromTo("#{i}-l{n}", {{ yPercent: 115 }}, {{ yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }}, {r(t0 + n * 0.09)});')
+            if sortie:
+                j(f'tl.to("#{i}-l{n}", {{ yPercent: -115, duration: 0.2, ease: "power3.in" }}, {r(t1 - 0.2)});')
+        if respire and t1 - t0 > 0.8:
+            j(f'tl.fromTo("#{i}", {{ scale: 1 }}, {{ scale: 1.05, duration: {r(t1 - t0)}, ease: "none", immediateRender: false }}, {r(t0)});')
+        if sortie:
+            cache(f"#{i}", t1)
+        return
     H.append(f'<div class="mot" id="{i}" style="top:{y}px;font-size:{taille}px">{contenu}</div>')
     dep = {"zoom": "scale: 2.6, filter: 'blur(18px)'", "chute": "y: -260, rotation: -6, filter: 'blur(10px)'",
            "gauche": "x: -900, skewX: 20", "droite": "x: 900, skewX: -20", "bas": "y: 200, rotationX: -80"}[entree]
@@ -94,9 +109,11 @@ def sous(i, texte, t0, t1, y):
     j(f'tl.to("#{i}", {{ opacity: 0, duration: 0.15 }}, {r(t1 - 0.15)});')
 
 
-def plein_img(i, src, t0, t1, zoom=(1.28, 1.05), pan=(0, 0), filtre=True, pos="50% 50%"):
+def plein_img(i, src, t0, t1, zoom=(1.28, 1.05), pan=(0, 0), filtre=True, pos="50% 50%", iris=False):
     H.append(f'<div class="plein" id="{i}"><img src="{src}" style="object-position:{pos}">' + ('<div class="bleu"></div><div class="teinte"></div>' if filtre else '') + '</div>')
     montre(f"#{i}", t0)
+    if iris:  # la photo s'ouvre en cercle, comme un diaphragme
+        j(f'tl.fromTo("#{i}", {{ clipPath: "circle(0% at 50% 50%)" }}, {{ clipPath: "circle(80% at 50% 50%)", duration: 0.6, ease: "power3.inOut", immediateRender: false }}, {r(t0)});')
     j(f'tl.fromTo("#{i} img", {{ scale: {zoom[0]}, x: {pan[0]} }}, {{ scale: {zoom[1]}, x: {pan[1]}, duration: {r(t1 - t0)}, ease: "power2.out", immediateRender: false }}, {r(t0)});')
     cache(f"#{i}", t1)
 
@@ -176,7 +193,7 @@ HOOKM = [("COCODY.", 0.0, 1.28, 190), ("UNIVERSITÉ<br><span class='c'>FÉLIX HO
          ("UNE <span class='c'>FILIÈRE</span>", 3.6, 4.4, 170), ("OÙ L'ON APPREND", 4.4, 5.42, 130),
          ("À DES <span class='c'>QUESTIONS</span>", 5.42, 6.06, 130), ("SANS <span class='boite'>RÉPONSE.</span>", 6.06, b(12), 150)]
 for k, (m, t0, t1, taille) in enumerate(HOOKM):
-    slam(f"hm{k}", m, t0, t1, 820, taille, ["zoom", "chute", "gauche", "droite", "bas", "zoom"][k])
+    slam(f"hm{k}", m, t0, t1, 820, taille, ["zoom", "masque", "chute", "masque", "droite", "zoom"][k])
 son(b(10), "riser-trailer", 0.45)
 
 # ================================================================== B. 1er DROP (7,77–13,4) : sinistres, retraite
@@ -189,10 +206,10 @@ H.append('<svg class="courbe" id="courbe" viewBox="0 0 1080 700"><path class="zo
          '<path id="trait" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40" stroke-dasharray="1500" stroke-dashoffset="1500"/></svg>')
 montre("#courbe", b(12)); cache("#courbe", 13.4)
 j(f'tl.fromTo("#trait", {{ strokeDashoffset: 1500 }}, {{ strokeDashoffset: 0, duration: {r(13.3 - b(12))}, ease: "power1.inOut", immediateRender: false }}, {b(12)});')
-slam("b1", "COMBIEN DE", 8.36, 10.96, 260, 120, "chute")
+slam("b1", "COMBIEN DE", 8.36, 10.96, 260, 120, "masque")
 slam("b2", "<span class='boite'>SINISTRES ?</span>", 8.74, 10.96, 410, 190, "zoom")
 secousse("#sec", 8.74, 20); son(8.74, "impact-tambour", 0.42)
-slam("b3", "COMMENT PRÉVOIR", 11.06, 13.4, 240, 110, "gauche")
+slam("b3", "COMMENT PRÉVOIR", 11.06, 13.4, 240, 110, "masque")
 slam("b4", "<span class='c'>UNE RETRAITE</span>", 12.1, 13.4, 380, 150, "droite")
 slam("b5", "<span class='boite'>DANS 30 ANS ?</span>", 12.64, 13.4, 560, 120, "zoom")
 son(11.06, "swoosh-accent", 0.3); son(12.1, "impact-basse", 0.38); son(12.64, "tic", 0.3)
@@ -200,13 +217,13 @@ son(11.06, "swoosh-accent", 0.3); son(12.1, "impact-basse", 0.38); son(12.64, "t
 # ================================================================== C. « C'est ça, l'actuariat » (13,4–18,9)
 H.append('<div class="noir" id="noir0"></div>')
 montre("#noir0", 13.4); cache("#noir0", 14.94)
-slam("c0", "C'EST ÇA,", 13.4, 14.94, 640, 110, "bas")
+slam("c0", "C'EST ÇA,", 13.4, 14.94, 640, 110, "masque")
 slam("c1", "<span class='boite'>L'ACTUARIAT.</span>", 14.18, 14.94, 800, 170, "zoom")
 flash(14.18, 0.8); secousse("#sec", 14.18, 26); son(14.18, "impact-futur", 0.45); son(13.9, "riser-synth", 0.3)
 transition(14.94, "zoom-swipe")
 telephone("t1", "c06-parcours", 14.94, 18.9, 4.0, y=720, entree="bas", rot=(12, -10), echelle=(1, 1.1))
 mots("c2", ["DES CHIFFRES", "<span class='c'>→ DES DÉCISIONS</span>"], [15.58, 16.74], 17.62, 200, 96)
-slam("c3", "QUAND L'AVENIR<br><span class='c'>EST INCERTAIN.</span>", 17.62, 18.9, 180, 100, "chute")
+slam("c3", "QUAND L'AVENIR<br><span class='c'>EST INCERTAIN.</span>", 17.62, 18.9, 180, 100, "masque")
 son(15.58, "pop-click", 0.3); son(16.74, "power-up", 0.3)
 
 # ================================================================== D. l'UFR, hors des cours (18,9–23,92)
@@ -214,7 +231,7 @@ transition(18.9, "souffle-cine")
 telephone("t2", "c04-universite", 18.9, 21.36, 0.5, y=720, entree="gauche", rot=(16, -6))
 mots("d1", ["L'UFR", "<span class='c'>MATHS & INFO</span>"], [19.14, 19.46], 21.36, 220, 120)
 transition(21.36, "swoosh-vol")
-plein_img("d2i", "assets/img/journal-16.jpg", 21.36, 23.92, zoom=(1.3, 1.06), pan=(40, -20))
+plein_img("d2i", "assets/img/journal-16.jpg", 21.36, 23.92, zoom=(1.3, 1.06), pan=(40, -20), iris=True)
 slam("d2", "CETTE FILIÈRE,", 21.36, 22.0, 800, 120, "gauche")
 mots("d3", ["ON LA VIT", "<span class='c'>HORS DES COURS.</span>"], [22.04, 22.92], 23.92, 800, 120)
 
@@ -223,7 +240,7 @@ transition(23.92, "balaie-air")
 for k, (t0, t1, src, m) in enumerate([(23.92, 25.3, "journal-14", "DES <span class='c'>RENCONTRES</span>"),
                                        (25.3, 26.56, "bibliotheque-26", "DES <span class='c'>SUPPORTS</span>"),
                                        (26.56, 27.94, "journal-21", "ON SE <span class='c'>TRANSMET</span>")]):
-    plein_img(f"e{k}i", f"assets/img/{src}.jpg", t0, t1, zoom=(1.3, 1.08), pan=(-30 if k % 2 else 30, 0))
+    plein_img(f"e{k}i", f"assets/img/{src}.jpg", t0, t1, zoom=(1.3, 1.08), pan=(-30 if k % 2 else 30, 0), iris=(k == 0))
     slam(f"e{k}", m, max(t0, (24.5, 25.5, 26.6)[k]), t1, 760, 130, ["zoom", "gauche", "droite"][k])
     if k:
         flash(t0, 0.3); son(t0, "swoosh-court", 0.25)
@@ -231,7 +248,7 @@ puces("e3", ["Rencontres", "Supports", "Transmission"], [24.5, 25.5, 26.6], 27.9
 
 # ================================================================== F. « dans quel groupe ? » (27,94–35,14)
 transition(27.94, "zoom-in-out")
-slam("f0", "UNE <span class='c'>NOUVELLE PROMO</span>", 28.7, 30.6, 280, 110, "chute")
+slam("f0", "UNE <span class='c'>NOUVELLE PROMO</span>", 28.7, 30.6, 280, 110, "masque")
 son(28.7, "swoosh-monte", 0.3)
 MSGS = [(30.5, "g", "Nouveau · L3", "Bonjour, quelqu'un a le cours de proba ?"), (31.1, "g", "Étudiant · M1", "C'était dans l'autre groupe je crois"),
         (31.7, "d", "Toi", "Lequel ??"), (32.3, "g", "Étudiant · L3", "Le lien a expiré…"),
@@ -246,7 +263,7 @@ for k, (t, c, n, tx) in enumerate(MSGS):
     son(t, "pop-bulle" if c == "g" else "notif-positive", 0.32)
 j('tl.fromTo("#cpt99", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 32.0);')
 j('tl.fromTo("#cpt99", { scale: 1.25 }, { scale: 1, duration: 0.2, repeat: 4, ease: "power2.out", immediateRender: false }, 32.4);')
-slam("f1", "RETROUVER<br><span class='c'>TOUT ÇA ?</span>", 30.84, 33.06, 220, 100, "gauche")
+slam("f1", "RETROUVER<br><span class='c'>TOUT ÇA ?</span>", 30.84, 33.06, 220, 100, "masque")
 slam("f2", "DANS QUEL<br><span class='boite'>GROUPE ?</span>", 33.06, 35.14, 200, 120, "zoom")
 secousse("#chat", 33.5, 30); secousse("#chat", 34.3, 40)
 son(33.06, "buzz-faux", 0.3); son(34.3, "glitch-court", 0.4)
@@ -255,20 +272,22 @@ cache("#cpt99", 35.14)
 
 # ================================================================== G. « C'est pour ça que nous avons créé le site » (35,14–42,62)
 transition(35.14, "souffle-cine")
-slam("g0", "C'EST POUR ÇA…", 35.2, 36.76, 820, 110, "bas")
+slam("g0", "C'EST POUR ÇA…", 35.2, 36.76, 820, 110, "masque")
 H.append('<div class="rayons" id="rayons1"></div>')
 j(f'tl.fromTo("#rayons1", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(38.84 - 36.76)}, ease: "none", immediateRender: false }}, 36.76);')
 cache("#rayons1", 38.84)
 H.append('<img class="logo" id="logo1" src="assets/img/logo.png" style="top:520px">')
+H.append('<div class="brillance" id="logo1b" style="top:520px"><div id="logo1r"></div></div>')
+j('tl.set("#logo1b", { opacity: 1 }, 36.76);'); j('tl.fromTo("#logo1r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 37.31);')
 j('tl.fromTo("#logo1", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 36.76);')
 j(f'tl.to("#logo1", {{ scale: 1.08, duration: {r(38.84 - 36.76 - 0.6)}, ease: "none" }}, 37.17);')
 j('tl.to("#logo1", { opacity: 0, scale: 0.2, duration: 0.18, ease: "power3.in" }, 38.66);')
 flash(36.76, 1); secousse("#sec", 36.76, 30); son(36.76, "impact-futur", 0.5); son(36.76, "zoom-impact", 0.35); son(36.3, "riser-synth", 0.3)
-slam("g1", "LE NOUVEAU SITE<br>DE L'<span class='c'>AE–FPA</span>", 37.3, 38.84, 1150, 120, "bas")
+slam("g1", "LE NOUVEAU SITE<br>DE L'<span class='c'>AE–FPA</span>", 37.3, 38.84, 1150, 120, "masque")
 transition(38.84, "zoom-in")
 telephone("t3", "c01-accueil", 38.84, 42.62, 0.3, y=720, entree="bas")
-slam("g2", "ASSOCIATION<br><span class='c'>DES ÉTUDIANTS</span>", 38.96, 40.4, 180, 100, "chute")
-slam("g3", "FILIÈRE PROFESSIONNALISÉE<br><span class='c'>ACTUARIAT</span>", 40.4, 42.62, 190, 76, "gauche")
+slam("g2", "ASSOCIATION<br><span class='c'>DES ÉTUDIANTS</span>", 38.96, 40.4, 250, 100, "masque")
+slam("g3", "FILIÈRE PROFESSIONNALISÉE<br><span class='c'>ACTUARIAT</span>", 40.4, 42.62, 260, 76, "masque")
 
 # ================================================================== pages du site : 1 demi-temps = 1 page (42,62–b72)
 PAGES = [("UNIVERSITÉ", "universite"), ("FORMATION", "formation"), ("PARCOURS", "parcours"), ("ÉQUIPE", "equipe"),
@@ -350,7 +369,7 @@ for n, k in enumerate(ORDRE):
     bande_vers(k, t, 0.3)
     son(t, "swoosh-court" if n else "zoom-impact", 0.3 if n else 0.4)
 j(f'tl.to("#bande", {{ opacity: 0, scale: 1.15, duration: 0.14 }}, {r(b(82) - 0.14)});')
-slam("eq1", "L'ÉQUIPE.", b(78), b(82), 220, 230, "zoom")
+slam("eq1", "L'ÉQUIPE.", b(78), b(82), 220, 230, "masque")
 sous("eq2", "Bureau 2026–2027", b(79), b(82), 480)
 
 transition(b(82), "zoom-swipe")
@@ -387,13 +406,13 @@ montre("#dfl", T0)
 j(f'tl.fromTo("#dfv", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {r(b(85))});')
 j(f'tl.to("#dfl", {{ opacity: 0, scale: 1.25, duration: 0.15 }}, {r(T1 - 0.15)});')
 slam("df1", "<span class='boite'>TOUT LE BUREAU.</span>", b(85), b(88.5), 880, 120, "zoom")
-slam("mo-t", "UNE SEULE <span class='c'>ÉQUIPE.</span>", b(89), T1, 880, 118, "bas")
+slam("mo-t", "UNE SEULE <span class='c'>ÉQUIPE.</span>", b(89), T1, 880, 118, "masque")
 son(b(85), "impact-tambour", 0.38); son(b(89), "paillettes", 0.35); son(b(89), "impact-basse", 0.42)
 
 # ================================================================== H. Journal : les Lundis au bureau (58,5–61,72) — voix partie 2
 transition(58.5, "swoosh-vitesse")
 telephone("t8", "c08-journal", 58.5, 61.72, 0.8, y=760, entree="gauche", rot=(14, -8))
-slam("jr1", "UN RETOUR<br><span class='c'>EN IMAGES</span>", 58.6, 59.72, 200, 110, "chute")
+slam("jr1", "UN RETOUR<br><span class='c'>EN IMAGES</span>", 58.6, 59.72, 200, 110, "masque")
 slam("jr2", "<span class='boite'>LUNDI AU BUREAU</span>", 59.72, 61.06, 220, 110, "zoom")
 H.append('<img class="logo" id="aff" src="assets/img/journal-15.jpg" style="top:880px;left:auto;right:30px;width:520px;height:390px;margin:0;border-radius:24px;object-fit:cover;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));border:10px solid #fff">')
 j('tl.fromTo("#aff", { opacity: 0, x: 600, rotation: 14 }, { opacity: 1, x: 0, rotation: 5, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 59.72);')
@@ -411,17 +430,17 @@ son(63.0, "feuillette", 0.35); son(64.9, "pop-long", 0.3)
 # ================================================================== J. GaussIA (65,94–71,1)
 transition(65.94, "scintille-whoosh")
 telephone("t10", "c11-gaussia", 65.94, 71.1, 3.0, y=760, entree="zoom", rot=(10, -10), echelle=(1, 1.1))
-slam("j1", "PAR OÙ<br><span class='c'>COMMENCER ?</span>", 66.0, 68.7, 190, 110, "chute")
+slam("j1", "PAR OÙ<br><span class='c'>COMMENCER ?</span>", 66.0, 68.7, 190, 110, "masque")
 mots("ga", ["<span class='boite'>GAUSSIA</span>", "RÉPOND."], [68.8, 69.5], 71.1, 220, 140)
 sous("ga2", "l'assistant du site", 69.9, 71.1, 400)
 son(68.8, "magie", 0.35); son(67.0, "clavier-tel-2", 0.25)
 
 # ================================================================== K. « Que tu découvres l'actuariat… » (71,1–74,54) — voix partie 3
 transition(71.1, "balaie-air")
-plein_img("k1i", "assets/img/journal-17.jpg", 71.1, 72.62, zoom=(1.3, 1.08), pan=(30, 0))
+plein_img("k1i", "assets/img/journal-17.jpg", 71.1, 72.62, zoom=(1.3, 1.08), pan=(30, 0), iris=True)
 plein_img("k2i", "assets/img/journal-20.jpg", 72.62, 74.54, zoom=(1.3, 1.08), pan=(-30, 0))
-slam("k1", "TU DÉCOUVRES<br><span class='c'>L'ACTUARIAT ?</span>", 71.3, 72.62, 780, 120, "gauche")
-slam("k2", "TU ES DÉJÀ<br><span class='c'>DANS LA FILIÈRE ?</span>", 72.62, 74.54, 780, 110, "droite")
+slam("k1", "TU DÉCOUVRES<br><span class='c'>L'ACTUARIAT ?</span>", 71.3, 72.62, 780, 120, "masque")
+slam("k2", "TU ES DÉJÀ<br><span class='c'>DANS LA FILIÈRE ?</span>", 72.62, 74.54, 780, 110, "masque")
 flash(72.62, 0.35); son(72.62, "swoosh-court", 0.28)
 
 # ================================================================== FIN (74,54 → fin) : « le site est ouvert. Viens voir ce qu'on y construit. »
@@ -430,12 +449,14 @@ flash(74.54, 0.8)
 H.append('<div class="rayons" id="rayons2"></div>')
 j(f'tl.fromTo("#rayons2", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(DUREE - 74.54)}, ease: "none", immediateRender: false }}, 74.54);')
 H.append('<img class="logo" id="logo2" src="assets/img/logo.png" style="top:300px">')
+H.append('<div class="brillance" id="logo2b" style="top:300px"><div id="logo2r"></div></div>')
+j('tl.set("#logo2b", { opacity: 1 }, 74.54);'); j('tl.fromTo("#logo2r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 75.09);')
 j('tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 74.54);')
 j(f'tl.to("#logo2", {{ scale: 1.06, duration: {r(DUREE - 74.54 - 0.5)}, ease: "sine.inOut" }}, 75.04);')
-slam("fin1", "LE SITE<br><span class='c'>EST OUVERT.</span>", 74.6, DUREE + 1, 880, 140, "bas", sortie=False)
+slam("fin1", "LE SITE<br><span class='c'>EST OUVERT.</span>", 74.6, DUREE + 1, 880, 140, "masque", sortie=False)
 H.append('<div class="url" id="url" style="top:1200px"><span>aefpa-site.pages.dev</span></div>')
 j('tl.fromTo("#url", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 75.2);')
-slam("fin3", "VIENS VOIR CE QU'ON<br><span class='c'>Y CONSTRUIT.</span>", 75.62, DUREE + 1, 1380, 76, "bas", sortie=False)
+slam("fin3", "VIENS VOIR CE QU'ON<br><span class='c'>Y CONSTRUIT.</span>", 75.62, DUREE + 1, 1380, 76, "masque", sortie=False)
 sous("fin2", "AE-FPA · UFHB · Cocody, Abidjan", 77.2, DUREE + 1, 1600)
 son(74.54, "impact-futur", 0.45); son(75.2, "cloche-succes", 0.4); son(75.62, "impact-basse", 0.35)
 H.append('<div class="barre" id="barre" style="top:1700px;width:1080px"></div>')
