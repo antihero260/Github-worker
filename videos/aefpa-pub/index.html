@@ -19,7 +19,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #h1 { background: #1E6FD9; left: -300px; top: 100px; } #h2 { background: #5CC2FF; right: -380px; top: 1000px; opacity: 0.28; }
 
 /* médias plein cadre */
-.plein { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.plein { position: absolute; inset: -180px; overflow: hidden; opacity: 0; }
 .plein img, .plein video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .plein .teinte { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 22, 41, 0.15) 0%, rgba(6, 22, 41, 0.55) 100%); }
 .plein .bleu { position: absolute; inset: 0; background: #0B3A75; mix-blend-mode: multiply; opacity: 0.35; }
@@ -70,8 +70,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .mosaique .logo-case img { box-shadow: none; aspect-ratio: 1; width: 86%; opacity: 1; object-fit: contain; }
 
 /* divers */
-.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.noir { position: absolute; inset: 0; background: #02060D; opacity: 0; }
+.flash { position: absolute; inset: -220px; background: #fff; opacity: 0; pointer-events: none; }
+.noir { position: absolute; inset: -220px; background: #02060D; opacity: 0; }
 .barre { position: absolute; left: 0; height: 26px; background: var(--ciel); transform-origin: 0 50%; transform: scaleX(0); }
 .url { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
 .url span { display: inline-block; padding: 22px 44px; border-radius: 80px; background: #fff; color: #0A2547; font-weight: 900; font-size: 50px; }
@@ -84,8 +84,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .st span { background: rgba(4, 14, 28, 0.82); padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* bande des 13 membres qui défile de droite à gauche */
-.defile { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
-.defile .incl { position: absolute; left: -420px; top: 60px; width: 1920px; height: 1800px; transform: rotate(-8deg); }
+.defile { position: absolute; inset: -200px; opacity: 0; overflow: hidden; }
+.defile .incl { position: absolute; left: -220px; top: 260px; width: 1920px; height: 1800px; transform: rotate(-8deg); }
 .defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
 .carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 26px; border-radius: 30px; overflow: hidden; vertical-align: top;
   box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.85), 0 30px 60px rgba(0, 0, 0, 0.5); background: #0A2547; }
@@ -520,8 +520,8 @@ tl.to("#c1", { scale: 1.06, duration: 0.34, ease: "none" }, 14.45);
 tl.to("#c1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 14.8);
 tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 14.18);
 tl.fromTo("#sec", { x: -26 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 14.18);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 14.81);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 14.94);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 14.81);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 14.94);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 14.81);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 14.94);
 tl.fromTo("#t1", { opacity: 1, y: 1300, rotationX: 40, rotationY: 0 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 14.94);
@@ -539,8 +539,8 @@ tl.fromTo("#c3-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "pow
 tl.to("#c3-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 18.7);
 tl.fromTo("#c3", { scale: 1 }, { scale: 1.05, duration: 1.28, ease: "none", immediateRender: false }, 17.62);
 tl.set("#c3", { opacity: 0 }, 18.9);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 18.77);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 18.9);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 18.77);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 18.9);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 18.77);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 18.9);
 tl.fromTo("#t2", { opacity: 1, x: -1100, rotationY: 60 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 18.9);
@@ -551,8 +551,8 @@ tl.set("#d1", { opacity: 1 }, 19.14);
 tl.fromTo("#d1-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 19.14);
 tl.fromTo("#d1-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 19.46);
 tl.to("#d1", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 21.2);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 21.23);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 21.36);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 21.23);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 21.36);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 21.23);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 21.36);
 tl.set("#d2i", { opacity: 1 }, 21.36);
@@ -566,8 +566,8 @@ tl.set("#d3", { opacity: 1 }, 22.04);
 tl.fromTo("#d3-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 22.04);
 tl.fromTo("#d3-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 22.92);
 tl.to("#d3", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 23.76);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 23.79);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 23.92);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 23.79);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 23.92);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 23.79);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 23.92);
 tl.set("#e0i", { opacity: 1 }, 23.92);
@@ -595,8 +595,8 @@ tl.fromTo("#e3-0", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration:
 tl.fromTo("#e3-1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, 25.5);
 tl.fromTo("#e3-2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, 26.6);
 tl.to("#e3", { opacity: 0, duration: 0.15 }, 27.79);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 27.81);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 27.94);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 27.81);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 27.94);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 27.81);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 27.94);
 tl.set("#f0", { opacity: 1 }, 28.7);
@@ -627,8 +627,8 @@ tl.fromTo("#chat", { x: -30 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0
 tl.fromTo("#chat", { x: -40 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 34.3);
 tl.to("#chat", { opacity: 0, scale: 1.2, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, 34.92);
 tl.set("#cpt99", { opacity: 0 }, 35.14);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 35.01);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 35.14);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 35.01);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 35.14);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 35.01);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 35.14);
 tl.set("#g0", { opacity: 1 }, 35.2);
@@ -652,8 +652,8 @@ tl.fromTo("#g1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "pow
 tl.to("#g1-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 38.64);
 tl.fromTo("#g1", { scale: 1 }, { scale: 1.05, duration: 1.54, ease: "none", immediateRender: false }, 37.3);
 tl.set("#g1", { opacity: 0 }, 38.84);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 38.71);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 38.84);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 38.71);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 38.84);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 38.71);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 38.84);
 tl.fromTo("#t3", { opacity: 1, y: 1300, rotationX: 40, rotationY: 0 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 38.84);
@@ -905,8 +905,8 @@ tl.fromTo("#eq1", { scale: 1 }, { scale: 1.05, duration: 2.53, ease: "none", imm
 tl.set("#eq1", { opacity: 0 }, 52.046);
 tl.fromTo("#eq2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 50.149);
 tl.to("#eq2", { opacity: 0, duration: 0.15 }, 51.896);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 51.916);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 52.046);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 51.916);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 52.046);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 51.916);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 52.046);
 tl.fromTo("#t7", { opacity: 1, scale: 0.3, rotationZ: -25 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 52.046);
@@ -959,8 +959,8 @@ tl.fromTo("#mo-t-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "p
 tl.to("#mo-t-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 58.171);
 tl.fromTo("#mo-t", { scale: 1 }, { scale: 1.05, duration: 1.898, ease: "none", immediateRender: false }, 56.473);
 tl.set("#mo-t", { opacity: 0 }, 58.371);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 58.37);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 58.5);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 58.37);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 58.5);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 58.37);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 58.5);
 tl.fromTo("#t8", { opacity: 1, x: -1100, rotationY: 60 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 58.5);
@@ -981,8 +981,8 @@ tl.fromTo("#aff", { opacity: 0, x: 600, rotation: 14 }, { opacity: 1, x: 0, rota
 tl.set("#aff", { opacity: 0 }, 61.72);
 tl.fromTo("#jr3", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 61.06);
 tl.to("#jr3", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 61.58);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 61.59);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 61.72);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 61.59);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 61.72);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 61.59);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 61.72);
 tl.fromTo("#t9", { opacity: 1, x: 1100, rotationY: -60 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 61.72);
@@ -995,8 +995,8 @@ tl.fromTo("#i1-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, ro
 tl.to("#i1", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 64.74);
 tl.fromTo("#i2", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 64.9);
 tl.to("#i2", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 65.8);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 65.81);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 65.94);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 65.81);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 65.94);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 65.81);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 65.94);
 tl.fromTo("#t10", { opacity: 1, scale: 0.3, rotationZ: -25 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 65.94);
@@ -1016,8 +1016,8 @@ tl.fromTo("#ga-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, ro
 tl.to("#ga", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 70.94);
 tl.fromTo("#ga2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 69.9);
 tl.to("#ga2", { opacity: 0, duration: 0.15 }, 70.95);
-tl.fromTo("#fouet", { x: 0 }, { x: 380, duration: 0.13, ease: "power2.in", immediateRender: false }, 70.97);
-tl.fromTo("#fouet", { x: -380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 71.1);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 70.97);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 71.1);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 70.97);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 71.1);
 tl.set("#k1i", { opacity: 1 }, 71.1);
@@ -1042,8 +1042,8 @@ tl.to("#k2-l1", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 74.34);
 tl.fromTo("#k2", { scale: 1 }, { scale: 1.05, duration: 1.92, ease: "none", immediateRender: false }, 72.62);
 tl.set("#k2", { opacity: 0 }, 74.54);
 tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 72.62);
-tl.fromTo("#fouet", { x: 0 }, { x: -380, duration: 0.13, ease: "power2.in", immediateRender: false }, 74.41);
-tl.fromTo("#fouet", { x: 380 }, { x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 74.54);
+tl.fromTo("#fouet", { scale: 1 }, { scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }, 74.41);
+tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 74.54);
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 74.41);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 74.54);
 tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 74.54);

@@ -140,12 +140,11 @@ def puces(i, liste, temps, t1, y):
 
 
 def transition(t, nom="swoosh-vitesse", vol=0.38):
-    """panoramique filé : la caméra part vite d'un côté avec flou de bougé, l'image suivante arrive de l'autre côté"""
+    """zoom traversant : la caméra plonge dans l'image (zoom + flou), le plan suivant arrive en se posant (sans glissement latéral)"""
     son(t - 0.12, nom, vol)
     VOLETS.append(t)
-    sens = 1 if len(VOLETS) % 2 else -1
-    j(f'tl.fromTo("#fouet", {{ x: 0 }}, {{ x: {-380 * sens}, duration: 0.13, ease: "power2.in", immediateRender: false }}, {r(t - 0.13)});')
-    j(f'tl.fromTo("#fouet", {{ x: {380 * sens} }}, {{ x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }}, {r(t)});')
+    j(f'tl.fromTo("#fouet", {{ scale: 1 }}, {{ scale: 1.22, duration: 0.13, ease: "power2.in", immediateRender: false }}, {r(t - 0.13)});')
+    j(f'tl.fromTo("#fouet", {{ scale: 1.22 }}, {{ scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }}, {r(t)});')
     j(f'tl.fromTo("#cam", {{ filter: "blur(0px)" }}, {{ filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }}, {r(t - 0.13)});')
     j(f'tl.fromTo("#cam", {{ filter: "blur(16px)" }}, {{ filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }}, {r(t)});')
 
