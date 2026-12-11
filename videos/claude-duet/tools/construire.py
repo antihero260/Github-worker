@@ -113,7 +113,7 @@ def r(x):
 
 for i, (qui, txt) in enumerate(REP):
     a, b = T[i]
-    H.append(f'<div class="st" id="st{i}">{html.escape(txt)}</div>')
+    H.append(f'<div class="st" id="st{i}"><span>{html.escape(txt)}</span></div>')
     J.append(f'tl.fromTo("#st{i}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }}, {r(a)});')
     J.append(f'tl.to("#st{i}", {{ opacity: 0, duration: 0.12 }}, {r(b + 0.12)});')
 
