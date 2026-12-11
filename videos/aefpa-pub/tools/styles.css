@@ -103,3 +103,20 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .compteur { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton"; font-size: 220px; line-height: 1; color: #fff; }
 .compteur b { position: absolute; left: 0; right: 0; opacity: 0; font-weight: 400; }
 .compteur b span { display: inline-block; background: var(--bleu); padding: 0 34px 8px; border-radius: 12px; }
+
+/* conversation de groupe qui déborde (« dans quel groupe ? ») */
+.chat { position: absolute; left: 90px; width: 900px; top: 560px; height: 1060px; border-radius: 46px; background: #0B1C33; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.5), 0 50px 120px rgba(0, 0, 0, 0.6); }
+.chat .tete { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: #12305A; padding: 26px 40px; font-weight: 800; font-size: 40px; }
+.chat .tete small { display: block; font-weight: 600; font-size: 24px; color: #9CCBF0; }
+.chat .fil { position: absolute; left: 30px; right: 30px; bottom: 30px; }
+.msg { position: relative; max-width: 640px; margin-top: 18px; padding: 18px 26px; border-radius: 28px; font-weight: 600; font-size: 34px; line-height: 1.25; opacity: 0; }
+.msg b { display: block; font-size: 22px; font-weight: 800; color: #5CC2FF; margin-bottom: 4px; }
+.msg.g { background: #1B3A63; border-bottom-left-radius: 6px; }
+.msg.d { background: #1E6FD9; margin-left: auto; border-bottom-right-radius: 6px; }
+.msg.d b { color: #CFEAFF; }
+.bulle-compte { position: absolute; right: 70px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
+/* courbe du risque */
+.courbe { position: absolute; left: 0; top: 760px; width: 1080px; height: 700px; opacity: 0; }
+.courbe path { fill: none; stroke: var(--ciel); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 18px rgba(92, 194, 255, 0.8)); }
+.courbe .zone { fill: rgba(92, 194, 255, 0.12); stroke: none; filter: none; }

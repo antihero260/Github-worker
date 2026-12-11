@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Pub verticale (1080×1920, ≈ 86 s) du nouveau site de l'AE-FPA : https://aefpa-site.pages.dev/
-Voix off ElevenLabs « Gabriel » + musique Mixkit « Thunder » (prise à 12,6 s), textes qui claquent sur les temps, vraies captures du site
-filmées en version téléphone (tools/capture.cjs), les 13 membres du bureau 2026–2027.
-Grille : b(n) = temps n de la musique dans la vidéo. Hook b0–b12, 1er drop b12, cassure b44–b72, silence b72–b78, 2e drop b78, fin b128."""
+"""Pub verticale (1080×1920, ≈ 81 s) du nouveau site de l'AE-FPA : https://aefpa-site.pages.dev/
+Voix off ElevenLabs « Nicolas – Audiobook Narrator » (texte fourni par l'utilisateur, tools/voix.json), en 3 parties :
+le montage suit la voix (images calées sur les mots), et la musique Mixkit « Thunder » (prise à 12,6 s) donne les deux drops :
+b12 (« Combien de sinistres ? ») et b78 (l'équipe, après le silence b72–b78). Entre les parties de voix : la rafale des pages
+et l'équipe (bande des portraits, compteur, bande des 13 qui défile)."""
 import json, subprocess, html
 from pathlib import Path
 
@@ -15,7 +16,7 @@ def b(n):
     return round(PH + P * (20 + n) - OFF, 3)
 
 
-DUREE = round(b(138), 2)
+DUREE = round(b(128) + 0.2, 2)
 MEMBRES = json.loads((ICI / "assets/membres.json").read_text())
 H, J, SONS, MEDIAS, VOLETS = [], [], [], [], []
 PISTE = [20]
@@ -143,112 +144,132 @@ for k in range(26):
 for k, (d, sens) in enumerate([(1500, 1), (1050, -1)]):
     H.append(f'<div class="anneau" id="an{k}" style="width:{d}px;height:{d}px;margin:-{d // 2}px 0 0 -{d // 2}px"></div>')
     j(f'tl.fromTo("#an{k}", {{ rotation: 0 }}, {{ rotation: {sens * 200}, duration: {DUREE}, ease: "none" }}, 0);')
-# respiration caméra : zoom 6–8 % et légère rotation, plan par plan
-CAM = [0, 12, 16, 24, 28, 36, 40, 44, 50, 56, 66, 72, 78, 82, 86, 106, 114, 118, 122, 128, 131, 137]
+# respiration caméra : zoom 6–8 % et légère rotation, plan par plan (coupes calées sur la voix)
+CAM = [0, 7.77, 13.4, 14.94, 18.9, 21.36, 23.92, 27.94, 35.14, 38.84, 42.62, b(72), b(78), b(82), b(84), b(92), 61.72, 65.94, 71.1, 74.54, DUREE]
 for k in range(len(CAM) - 1):
-    a, z = b(CAM[k]), b(CAM[k + 1])
+    a, z = CAM[k], CAM[k + 1]
     sgn = 1 if k % 2 else -1
     j(f'tl.fromTo("#cam", {{ scale: 1, rotation: {0.6 * sgn}, x: {-30 * sgn} }}, {{ scale: 1.07, rotation: {-0.6 * sgn}, x: {30 * sgn}, duration: {r(z - a)}, ease: "sine.inOut", immediateRender: false }}, {r(a)});')
 
-# ================================================================== 1. HOOK (b0–b12) : une vraie image par temps + un mot
-HOOK = [("TOUTE", "img/accueil-01.jpg"), ("LA FILIÈRE", "img/journal-15.jpg"), ("<span class='c'>ACTUARIAT</span>", "img/accueil-04.jpg"),
-        ("LES COURS", "img/formation-09.jpg"), ("LE BUREAU", "membres/m01.jpg"), ("LE JOURNAL", "img/journal-14.jpg"),
-        ("LES DOCS", "img/bibliotheque-26.jpg"), ("LA VIE ÉTUDIANTE", "img/journal-19.jpg"), ("L'ÉQUIPE", "membres/m03.jpg"),
-        ("LES IDÉES", "img/accueil-07.jpg"), ("EN UN SEUL", "img/journal-17.jpg")]
-for k, (m, src) in enumerate(HOOK):
-    t0, t1 = b(k) if k else 0, b(k + 1)
+# ================================================================== A. HOOK (0–7,77) : « À Cocody … dont personne ne connaît encore la réponse. »
+PHOTOS = [(0, "img/accueil-01.jpg"), (1.28, "img/accueil-04.jpg"), (2.5, "img/accueil-02.jpg"), (3.6, "img/journal-19.jpg"),
+          (4.4, "img/formation-09.jpg"), (5.42, "img/formation-10.jpg"), (6.06, "img/parcours-12.jpg")]
+for k, (t0, src) in enumerate(PHOTOS):
+    t1 = PHOTOS[k + 1][0] if k + 1 < len(PHOTOS) else b(12)
     plein_img(f"hk{k}", f"assets/{src}", t0, t1, zoom=(1.35, 1.08), pan=(-40 if k % 2 else 40, 0))
-    slam(f"hm{k}", m, t0, t1, 820, 190 if len(m) < 12 else 150, entree=["zoom", "chute", "gauche", "droite", "bas"][k % 5])
-    son(t0, "impact-basse" if k % 2 == 0 else "flashs-photo", 0.42 if k % 2 == 0 else 0.3)
-    son(t0, "swoosh-court", 0.22)
+    son(t0, "impact-basse" if k % 2 == 0 else "flashs-photo", 0.4 if k % 2 == 0 else 0.3); son(t0, "swoosh-court", 0.22)
     if k:
         flash(t0, 0.35)
-H.append('<div class="noir" id="noir0"></div>')
-montre("#noir0", b(11)); cache("#noir0", b(12))
-slam("hm11", "<span class='boite'>ENDROIT.</span>", b(11), b(12), 820, 210, "zoom")
+HOOKM = [("COCODY.", 0.0, 1.28, 190), ("UNIVERSITÉ<br><span class='c'>FÉLIX HOUPHOUËT-BOIGNY</span>", 1.28, 3.6, 92),
+         ("UNE <span class='c'>FILIÈRE</span>", 3.6, 4.4, 170), ("OÙ L'ON APPREND", 4.4, 5.42, 130),
+         ("À DES <span class='c'>QUESTIONS</span>", 5.42, 6.06, 130), ("SANS <span class='boite'>RÉPONSE.</span>", 6.06, b(12), 150)]
+for k, (m, t0, t1, taille) in enumerate(HOOKM):
+    slam(f"hm{k}", m, t0, t1, 820, taille, ["zoom", "chute", "gauche", "droite", "bas", "zoom"][k])
 son(b(10), "riser-trailer", 0.45)
 
-# ================================================================== 2. 1er DROP (b12–b44)
-H.append('<div class="rayons" id="rayons"></div>')
-j(f'tl.fromTo("#rayons", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 40, duration: {r(b(16) - b(12))}, ease: "none", immediateRender: false }}, {b(12)});')
-cache("#rayons", b(16))
-H.append('<img class="logo" id="logo1" src="assets/img/logo.png" style="top:640px">')
-j(f'tl.fromTo("#logo1", {{ opacity: 0, scale: 3, rotation: -30 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }}, {b(12)});')
-j(f'tl.to("#logo1", {{ scale: 1.08, duration: {r(b(16) - b(12) - 0.6)}, ease: "none" }}, {r(b(12) + 0.41)});')
-j(f'tl.to("#logo1", {{ opacity: 0, scale: 0.2, duration: 0.18, ease: "power3.in" }}, {r(b(16) - 0.18)});')
-flash(b(12), 1)
-secousse("#sec", b(12), 30)
+# ================================================================== B. 1er DROP (7,77–13,4) : sinistres, retraite
+flash(b(12), 1); secousse("#sec", b(12), 30)
 son(b(12), "impact-futur", 0.5); son(b(12), "zoom-impact", 0.35)
-slam("d1a", "LE NOUVEAU SITE", b(12), b(16), 300, 140, "chute")
-slam("d1b", "DE L'<span class='c'>AE–FPA</span>", b(13), b(16), 1240, 150, "bas")
-sous("d1c", "est en ligne", b(14), b(16), 1440)
-son(b(13), "swoosh-accent", 0.3); son(b(14), "scintille", 0.3)
+H.append('<div class="rayons" id="rayons"></div>')
+j(f'tl.fromTo("#rayons", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 40, duration: {r(13.4 - b(12))}, ease: "none", immediateRender: false }}, {b(12)});')
+cache("#rayons", 13.4)
+H.append('<svg class="courbe" id="courbe" viewBox="0 0 1080 700"><path class="zone" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40 L1080,700 L0,700 Z"/>'
+         '<path id="trait" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40" stroke-dasharray="1500" stroke-dashoffset="1500"/></svg>')
+montre("#courbe", b(12)); cache("#courbe", 13.4)
+j(f'tl.fromTo("#trait", {{ strokeDashoffset: 1500 }}, {{ strokeDashoffset: 0, duration: {r(13.3 - b(12))}, ease: "power1.inOut", immediateRender: false }}, {b(12)});')
+slam("b1", "COMBIEN DE", 8.36, 10.96, 260, 120, "chute")
+slam("b2", "<span class='boite'>SINISTRES ?</span>", 8.74, 10.96, 410, 190, "zoom")
+secousse("#sec", 8.74, 20); son(8.74, "impact-tambour", 0.42)
+slam("b3", "COMMENT PRÉVOIR", 11.06, 13.4, 240, 110, "gauche")
+slam("b4", "<span class='c'>UNE RETRAITE</span>", 12.1, 13.4, 380, 150, "droite")
+slam("b5", "<span class='boite'>DANS 30 ANS ?</span>", 12.64, 13.4, 560, 120, "zoom")
+son(11.06, "swoosh-accent", 0.3); son(12.1, "impact-basse", 0.38); son(12.64, "tic", 0.3)
 
-# accueil dans le téléphone
-transition(b(16))
-telephone("t1", "c01-accueil", b(16), b(24), 0.3, y=700, entree="bas")
-mots("a1", ["L'ACTUARIAT", "<span class='c'>À L'UFHB.</span>"], [b(16) + 0.1, b(17)], b(20), 230, 130)
-mots("a2", ["L'ACCUEIL", "<span class='vide'>EN</span>", "UN", "COUP", "D'ŒIL"], [b(20), b(20.5), b(21), b(21.5), b(22)], b(24), 230, 110)
-son(b(16), "swoosh-monte", 0.35); son(b(20), "swoosh-court", 0.25)
+# ================================================================== C. « C'est ça, l'actuariat » (13,4–18,9)
+H.append('<div class="noir" id="noir0"></div>')
+montre("#noir0", 13.4); cache("#noir0", 14.94)
+slam("c0", "C'EST ÇA,", 13.4, 14.94, 640, 110, "bas")
+slam("c1", "<span class='boite'>L'ACTUARIAT.</span>", 14.18, 14.94, 800, 170, "zoom")
+flash(14.18, 0.8); secousse("#sec", 14.18, 26); son(14.18, "impact-futur", 0.45); son(13.9, "riser-synth", 0.3)
+transition(14.94, "zoom-swipe")
+telephone("t1", "c06-parcours", 14.94, 18.9, 4.0, y=720, entree="bas", rot=(12, -10), echelle=(1, 1.1))
+mots("c2", ["DES CHIFFRES", "<span class='c'>→ DES DÉCISIONS</span>"], [15.58, 16.74], 17.62, 200, 96)
+slam("c3", "QUAND L'AVENIR<br><span class='c'>EST INCERTAIN.</span>", 17.62, 18.9, 180, 100, "chute")
+son(15.58, "pop-click", 0.3); son(16.74, "power-up", 0.3)
 
-# menu : 9 pages
-transition(b(24), "zoom-swipe")
-telephone("t2", "c02-menu", b(24), b(28), 0.45, y=700, entree="zoom", rot=(12, -8))
-mots("a3", ["<span class='boite'>9</span>", "PAGES."], [b(25), b(25.5)], b(28), 260, 200)
-son(b(24) + 0.75, "pop-click", 0.4); son(b(25), "impact-tambour", 0.4)
+# ================================================================== D. l'UFR, hors des cours (18,9–23,92)
+transition(18.9, "souffle-cine")
+telephone("t2", "c04-universite", 18.9, 21.36, 0.5, y=720, entree="gauche", rot=(16, -6))
+mots("d1", ["L'UFR", "<span class='c'>MATHS & INFO</span>"], [19.14, 19.46], 21.36, 220, 120)
+transition(21.36, "swoosh-vol")
+plein_img("d2i", "assets/img/journal-16.jpg", 21.36, 23.92, zoom=(1.3, 1.06), pan=(40, -20))
+slam("d2", "CETTE FILIÈRE,", 21.36, 22.0, 800, 120, "gauche")
+mots("d3", ["ON LA VIT", "<span class='c'>HORS DES COURS.</span>"], [22.04, 22.92], 23.92, 800, 120)
 
-# rafale des pages : un temps = une page
+# ================================================================== E. rencontres, supports, transmission (23,92–27,94)
+transition(23.92, "balaie-air")
+for k, (t0, t1, src, m) in enumerate([(23.92, 25.3, "journal-14", "DES <span class='c'>RENCONTRES</span>"),
+                                       (25.3, 26.56, "bibliotheque-26", "DES <span class='c'>SUPPORTS</span>"),
+                                       (26.56, 27.94, "journal-21", "ON SE <span class='c'>TRANSMET</span>")]):
+    plein_img(f"e{k}i", f"assets/img/{src}.jpg", t0, t1, zoom=(1.3, 1.08), pan=(-30 if k % 2 else 30, 0))
+    slam(f"e{k}", m, max(t0, (24.5, 25.5, 26.6)[k]), t1, 760, 130, ["zoom", "gauche", "droite"][k])
+    if k:
+        flash(t0, 0.3); son(t0, "swoosh-court", 0.25)
+puces("e3", ["Rencontres", "Supports", "Transmission"], [24.5, 25.5, 26.6], 27.94, 1420)
+
+# ================================================================== F. « dans quel groupe ? » (27,94–35,14)
+transition(27.94, "zoom-in-out")
+slam("f0", "UNE <span class='c'>NOUVELLE PROMO</span>", 28.7, 30.6, 280, 110, "chute")
+son(28.7, "swoosh-monte", 0.3)
+MSGS = [(30.5, "g", "Nouveau · L3", "Bonjour, quelqu'un a le cours de proba ?"), (31.1, "g", "Étudiant · M1", "C'était dans l'autre groupe je crois"),
+        (31.7, "d", "Toi", "Lequel ??"), (32.3, "g", "Étudiant · L3", "Le lien a expiré…"),
+        (32.9, "g", "Nouveau · L3", "Qui peut renvoyer le PDF ?"), (33.5, "d", "Toi", "Dans quel groupe ???")]
+H.append('<div class="chat" id="chat"><div class="tete">Actuariat — promo 2026<small>238 membres · 4 groupes</small></div><div class="fil">'
+         + "".join(f'<div class="msg {c}" id="ms{k}"><b>{html.escape(n)}</b>{html.escape(t)}</div>' for k, (_, c, n, t) in enumerate(MSGS)) + '</div></div>')
+H.append('<div class="bulle-compte" id="cpt99">+99</div>')
+j(f'tl.fromTo("#chat", {{ opacity: 0, y: 900, rotation: 6 }}, {{ opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power4.out", immediateRender: false }}, 29.8);')
+son(29.8, "swoosh-vitesse", 0.3)
+for k, (t, c, n, tx) in enumerate(MSGS):
+    j(f'tl.fromTo("#ms{k}", {{ opacity: 0, scale: 0.6, x: {-80 if c == "g" else 80} }}, {{ opacity: 1, scale: 1, x: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: false }}, {t});')
+    son(t, "pop-bulle" if c == "g" else "notif-positive", 0.32)
+j('tl.fromTo("#cpt99", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 32.0);')
+j('tl.fromTo("#cpt99", { scale: 1.25 }, { scale: 1, duration: 0.2, repeat: 4, ease: "power2.out", immediateRender: false }, 32.4);')
+slam("f1", "RETROUVER<br><span class='c'>TOUT ÇA ?</span>", 30.84, 33.06, 220, 100, "gauche")
+slam("f2", "DANS QUEL<br><span class='boite'>GROUPE ?</span>", 33.06, 35.14, 200, 120, "zoom")
+secousse("#chat", 33.5, 30); secousse("#chat", 34.3, 40)
+son(33.06, "buzz-faux", 0.3); son(34.3, "glitch-court", 0.4)
+j('tl.to("#chat", { opacity: 0, scale: 1.2, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, 34.92);')
+cache("#cpt99", 35.14)
+
+# ================================================================== G. « C'est pour ça que nous avons créé le site » (35,14–42,62)
+transition(35.14, "souffle-cine")
+slam("g0", "C'EST POUR ÇA…", 35.2, 36.76, 820, 110, "bas")
+H.append('<div class="rayons" id="rayons1"></div>')
+j(f'tl.fromTo("#rayons1", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(38.84 - 36.76)}, ease: "none", immediateRender: false }}, 36.76);')
+cache("#rayons1", 38.84)
+H.append('<img class="logo" id="logo1" src="assets/img/logo.png" style="top:520px">')
+j('tl.fromTo("#logo1", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 36.76);')
+j(f'tl.to("#logo1", {{ scale: 1.08, duration: {r(38.84 - 36.76 - 0.6)}, ease: "none" }}, 37.17);')
+j('tl.to("#logo1", { opacity: 0, scale: 0.2, duration: 0.18, ease: "power3.in" }, 38.66);')
+flash(36.76, 1); secousse("#sec", 36.76, 30); son(36.76, "impact-futur", 0.5); son(36.76, "zoom-impact", 0.35); son(36.3, "riser-synth", 0.3)
+slam("g1", "LE NOUVEAU SITE<br>DE L'<span class='c'>AE–FPA</span>", 37.3, 38.84, 1150, 120, "bas")
+transition(38.84, "zoom-in")
+telephone("t3", "c01-accueil", 38.84, 42.62, 0.3, y=720, entree="bas")
+slam("g2", "ASSOCIATION<br><span class='c'>DES ÉTUDIANTS</span>", 38.96, 40.4, 180, 100, "chute")
+slam("g3", "FILIÈRE PROFESSIONNALISÉE<br><span class='c'>ACTUARIAT</span>", 40.4, 42.62, 190, 76, "gauche")
+
+# ================================================================== pages du site : 1 demi-temps = 1 page (42,62–b72)
 PAGES = [("UNIVERSITÉ", "universite"), ("FORMATION", "formation"), ("PARCOURS", "parcours"), ("ÉQUIPE", "equipe"),
          ("VIE ÉTUDIANTE", "vie-etudiante"), ("JOURNAL", "journal"), ("BIBLIOTHÈQUE", "bibliotheque"), ("PARLE-NOUS", "parle-nous")]
+PD = (b(72) - 42.62) / 8
 for k, (m, f) in enumerate(PAGES):
-    t0, t1 = b(28 + k), b(29 + k)
-    plein_img(f"pg{k}", f"assets/img/haut-{f}.jpg", t0, t1, zoom=(1.0, 1.12), pan=(0, 0), filtre=False)
-    j(f'tl.fromTo("#pg{k} img", {{ y: 0 }}, {{ y: -160, duration: {r(t1 - t0)}, ease: "none", immediateRender: false }}, {r(t0)});')
-    slam(f"pm{k}", f"<span class='boite'>{m}</span>", t0, t1, 1300, 120 if len(m) < 11 else 96, ["gauche", "droite"][k % 2])
+    t0, t1 = 42.62 + k * PD, 42.62 + (k + 1) * PD
+    plein_img(f"pg{k}", f"assets/img/haut-{f}.jpg", t0, t1, zoom=(1.0, 1.1), pan=(0, 0), filtre=False)
+    slam(f"pm{k}", f"<span class='boite'>{m}</span>", t0, t1, 1300, 120 if len(m) < 11 else 96, ["gauche", "droite"][k % 2], respire=False)
     H.append(f'<div class="sous" id="pn{k}" style="top:1470px;color:#0A2547">0{k + 1} / 08</div>')
     montre(f"#pn{k}", t0); cache(f"#pn{k}", t1)
-    son(t0, "swoosh-vitesse" if k % 2 else "balaie-rapide", 0.32); son(t0, "tic", 0.25)
-
-# recherche
-transition(b(36), "zoom-in")
-telephone("t3", "c03-recherche", b(36), b(40), 0.6, y=700, entree="droite", rot=(-10, 8))
-mots("a4", ["CHERCHE.", "<span class='c'>TROUVE.</span>"], [b(36) + 0.1, b(37)], b(40), 260, 170)
-son(b(37) - 0.2, "clavier-tel", 0.35)
-
-# « on fait le tour ? »
-plein_img("tour", "assets/img/parcours-11.jpg", b(40), b(44), zoom=(1.0, 1.25))
-mots("a5", ["ON", "FAIT", "LE", "<span class='c'>TOUR ?</span>"], [b(40), b(40.5), b(41), b(42)], b(44), 800, 170)
-son(b(42), "impact-basse", 0.4); son(b(43), "swoosh-tourbillon", 0.3)
-
-# ================================================================== 3. CASSURE (b44–b72) : plus posé, on explique
-transition(b(44), "souffle-cine")
-telephone("t4", "c04-universite", b(44), b(50), 0.5, y=720, entree="gauche", rot=(16, -6))
-mots("a6", ["L'UFHB,", "<span class='c'>DE PRÈS.</span>"], [b(44) + 0.1, b(45)], b(50), 200, 140)
-puces("p1", ["Histoire", "UFR MI", "Licence", "Master"], [b(46), b(47), b(48), b(49)], b(50), 410)
-
-transition(b(50), "swoosh-vol")
-telephone("t5", "c05-formation", b(50), b(56), 0.6, y=720, entree="droite", rot=(-16, 6))
-slam("f1", "LICENCE.", b(50), b(52), 230, 170, "gauche")
-slam("f2", "<span class='c'>MASTER.</span>", b(52), b(54), 230, 170, "droite")
-slam("f3", "<span class='boite'>PRÉREQUIS</span>", b(54), b(56), 240, 140, "zoom")
-for t in (b(50), b(52), b(54)):
-    son(t, "impact-tambour", 0.32)
-
-transition(b(56), "zoom-in-out")
-telephone("t6", "c06-parcours", b(56), b(66), 2.3, y=720, entree="bas", rot=(12, -10), echelle=(1, 1.12))
-mots("a7", ["DES", "COURS", "<span class='c'>À LA</span>", "<span class='c'>PRATIQUE.</span>"], [b(56) + 0.1, b(56.5), b(57), b(58)], b(61), 200, 130)
-mots("a8", ["UN", "<span class='boite'>SIMULATEUR</span>", "DE RISQUE."], [b(61), b(62), b(63)], b(66), 200, 110)
-son(b(62), "power-up", 0.35)
-
-transition(b(66), "balaie-air")
-plein_img("vie1", "assets/img/journal-16.jpg", b(66), b(69), zoom=(1.3, 1.08))
-plein_img("vie2", "assets/img/journal-21.jpg", b(69), b(72), zoom=(1.3, 1.08))
-slam("v1", "VIE<br><span class='c'>ÉTUDIANTE.</span>", b(66), b(69), 260, 170, "chute")
-H.append('<img class="logo" id="je" src="assets/img/vie-etudiante-13.jpg" style="top:1150px;width:560px;height:560px;margin-left:-280px;border-radius:40px;filter:none">')
-j(f'tl.fromTo("#je", {{ opacity: 0, scale: 0.4, rotation: 10 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }}, {b(69)});')
-cache("#je", b(72))
-slam("v2", "JUNIOR<br>ENTREPRISE", b(69), b(72), 300, 150, "zoom")
-son(b(66), "impact-basse", 0.35); son(b(69), "pop-long", 0.35)
+    son(t0, "swoosh-vitesse" if k % 2 else "balaie-rapide", 0.3); son(t0, "tic", 0.22)
+slam("pg-t", "<span class='boite'>9 PAGES.</span>", 42.62, b(72), 240, 140, "zoom")
 
 # ================================================================== 4. SILENCE (b72–b78) : suspense
 H.append('<div class="noir" id="noir1"></div>')
@@ -321,7 +342,7 @@ slam("eq1", "L'ÉQUIPE.", b(78), b(82), 220, 230, "zoom")
 sous("eq2", "Bureau 2026–2027", b(79), b(82), 480)
 
 transition(b(82), "zoom-swipe")
-telephone("t7", "c07-equipe", b(82), b(86), 3.4, y=720, entree="zoom", rot=(-12, 12))
+telephone("t7", "c07-equipe", b(82), b(84), 3.4, y=720, entree="zoom", rot=(-12, 12))
 H.append('<div class="compteur" id="cpt" style="top:200px">' + "".join(f'<b id="cp{n}"><span>{n}</span></b>' for n in range(1, 14)) + '</div>')
 for n in range(1, 14):
     tn = b(82) + 0.1 + (n - 1) * 0.05
@@ -330,32 +351,13 @@ for n in range(1, 14):
         j(f'tl.set("#cp{n}", {{ opacity: 0 }}, {r(tn + 0.05)});')
     else:
         j(f'tl.fromTo("#cp13", {{ scale: 1.5 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }}, {r(tn)});')
-        j(f'tl.to("#cp13", {{ opacity: 0, duration: 0.15 }}, {r(b(86) - 0.15)});')
-son(b(82) + 0.1, "tic", 0.3)
-slam("a9", "MEMBRES.", b(83), b(86), 440, 150, "bas")
+        j(f'tl.to("#cp13", {{ opacity: 0, duration: 0.15 }}, {r(b(84) - 0.15)});')
+son(b(82) + 0.1, "compteur", 0.3)
+slam("a9", "MEMBRES.", b(83), b(84), 440, 150, "bas", respire=False)
 son(b(83), "impact-tambour", 0.4)
 
-# les 13 membres : 2 temps chacun ; le président s'ouvre aussi sur sa fiche du site
-for k, mb in enumerate(MEMBRES):
-    t0, t1 = b(86 + 1.5 * k), (b(86 + 1.5 * (k + 1)) if k < 12 else b(106))
-    nom = html.escape(mb["nom"]).upper()
-    H.append(f'<div class="membre" id="mb{k}"><div class="flou" style="background-image:url({mb["photo"]})"></div><div class="grosnum" id="mbg{k}">{k + 1:02d}</div>'
-             f'<div class="cadre" id="mbc{k}"><img src="{mb["photo"]}"><div class="brille" id="mbb{k}"></div></div><div class="num">{k + 1:02d}/13</div>'
-             f'<div class="nom" id="mbn{k}" style="font-size:{96 if len(nom) < 22 else 80}px">{nom}</div>'
-             f'<div class="role" id="mbr{k}" style="top:{1560 if len(nom) < 22 else 1580}px"><span>{html.escape(mb["role"])}</span></div></div>')
-    montre(f"#mb{k}", t0)
-    sens = 1 if k % 2 == 0 else -1
-    j(f'tl.fromTo("#mbc{k}", {{ x: {900 * sens}, rotation: {12 * sens}, scale: 0.8 }}, {{ x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }}, {r(t0)});')
-    j(f'tl.to("#mbc{k}", {{ scale: 1.05, rotation: {-1.5 * sens}, duration: {r(t1 - t0 - 0.32)}, ease: "none" }}, {r(t0 + 0.32)});')
-    j(f'tl.fromTo("#mbn{k}", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }}, {r(t0 + 0.12)});')
-    j(f'tl.fromTo("#mbr{k}", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }}, {r(t0 + 0.3)});')
-    j(f'tl.fromTo("#mbg{k}", {{ x: {-300 * sens}, opacity: 0 }}, {{ x: {120 * sens}, opacity: 1, duration: {r(t1 - t0)}, ease: "power2.out", immediateRender: false }}, {r(t0)});')
-    j(f'tl.fromTo("#mbb{k}", {{ x: -400 }}, {{ x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }}, {r(t0 + 0.3)});')
-    cache(f"#mb{k}", t1)
-    son(t0, "obturateur", 0.3); son(t0, "swoosh-court", 0.28); son(t0 + 0.3, "pop-sec", 0.22)
-
 # bande des 13 qui défile de droite à gauche (3 rangées, vitesses différentes), puis « UNE SEULE ÉQUIPE »
-T0, T1 = b(106), b(114)
+T0, T1 = b(84), b(92)
 def carte(mb):
     mots_nom = mb["nom"].split()
     court = " ".join(mots_nom[:2]) if len(" ".join(mots_nom[:2])) <= 14 else mots_nom[0]
@@ -370,62 +372,69 @@ for q, (decal, vitesse, top) in enumerate([(0, 1500, 120), (5, 2100, 640), (9, 1
     son(T0 + q * 0.08, "swoosh-vitesse" if q % 2 else "balaie-rapide", 0.3)
 H.append('<div class="defile" id="dfl"><div class="incl">' + "".join(RANGS) + '</div><div class="voile" id="dfv"></div></div>')
 montre("#dfl", T0)
-j(f'tl.fromTo("#dfv", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {r(b(107))});')
+j(f'tl.fromTo("#dfv", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {r(b(85))});')
 j(f'tl.to("#dfl", {{ opacity: 0, scale: 1.25, duration: 0.15 }}, {r(T1 - 0.15)});')
-slam("df1", "<span class='boite'>TOUT LE BUREAU.</span>", b(107), b(111.5), 880, 120, "zoom")
-slam("mo-t", "UNE SEULE <span class='c'>ÉQUIPE.</span>", b(112), T1, 880, 118, "bas")
-son(b(107), "impact-tambour", 0.38); son(b(112), "paillettes", 0.35); son(b(112), "impact-basse", 0.42)
+slam("df1", "<span class='boite'>TOUT LE BUREAU.</span>", b(85), b(88.5), 880, 120, "zoom")
+slam("mo-t", "UNE SEULE <span class='c'>ÉQUIPE.</span>", b(89), T1, 880, 118, "bas")
+son(b(85), "impact-tambour", 0.38); son(b(89), "paillettes", 0.35); son(b(89), "impact-basse", 0.42)
 
-# journal
-transition(b(114), "swoosh-vitesse")
-telephone("t8", "c08-journal", b(114), b(118), 0.8, y=720, entree="gauche", rot=(14, -8))
-slam("j1", "LE <span class='c'>JOURNAL.</span>", b(114), b(116), 240, 160, "chute")
-H.append('<img class="logo" id="aff" src="assets/img/journal-14.jpg" style="top:820px;left:auto;right:40px;width:420px;height:525px;margin:0;border-radius:24px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))">')
-j(f'tl.fromTo("#aff", {{ opacity: 0, x: 600, rotation: 14 }}, {{ opacity: 1, x: 0, rotation: 5, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }}, {b(116)});')
-cache("#aff", b(118))
-slam("j2", "CONFÉRENCE<br><span class='c'>19 DÉCEMBRE</span>", b(116), b(118), 220, 120, "droite")
-son(b(116), "pop-long", 0.35)
+# ================================================================== H. Journal : les Lundis au bureau (58,5–61,72) — voix partie 2
+transition(58.5, "swoosh-vitesse")
+telephone("t8", "c08-journal", 58.5, 61.72, 0.8, y=760, entree="gauche", rot=(14, -8))
+slam("jr1", "UN RETOUR<br><span class='c'>EN IMAGES</span>", 58.6, 59.72, 200, 110, "chute")
+slam("jr2", "<span class='boite'>LUNDI AU BUREAU</span>", 59.72, 61.06, 220, 110, "zoom")
+H.append('<img class="logo" id="aff" src="assets/img/journal-15.jpg" style="top:880px;left:auto;right:30px;width:520px;height:390px;margin:0;border-radius:24px;object-fit:cover;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));border:10px solid #fff">')
+j('tl.fromTo("#aff", { opacity: 0, x: 600, rotation: 14 }, { opacity: 1, x: 0, rotation: 5, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 59.72);')
+cache("#aff", 61.72)
+slam("jr3", "LE <span class='c'>JOURNAL.</span>", 61.06, 61.72, 220, 150, "bas", respire=False)
+son(59.72, "obturateur", 0.35); son(61.06, "impact-tambour", 0.35)
 
-# bibliothèque
-transition(b(118), "papier-glisse")
-telephone("t9", "c10-bibliotheque", b(118), b(122), 0.9, y=720, entree="droite", rot=(-14, 8))
-mots("bi", ["TOUS LES", "<span class='c'>DOCUMENTS.</span>"], [b(118) + 0.1, b(119)], b(122), 220, 140)
-son(b(119), "feuillette", 0.35)
+# ================================================================== I. Bibliothèque (61,72–65,94)
+transition(61.72, "papier-glisse")
+telephone("t9", "c10-bibliotheque", 61.72, 65.94, 0.9, y=760, entree="droite", rot=(-14, 8))
+mots("i1", ["UN GUIDE", "<span class='c'>DE L'ASSURANCE</span>"], [61.9, 63.0], 64.9, 200, 104)
+slam("i2", "LA <span class='boite'>BIBLIOTHÈQUE.</span>", 64.9, 65.94, 210, 110, "zoom", respire=False)
+son(63.0, "feuillette", 0.35); son(64.9, "pop-long", 0.3)
 
-# GaussIA
-transition(b(122), "scintille-whoosh")
-telephone("t10", "c11-gaussia", b(122), b(128), 3.6, y=720, entree="zoom", rot=(10, -10), echelle=(1, 1.12))
-mots("ga", ["<span class='boite'>GAUSSIA</span>", "RÉPOND."], [b(122) + 0.1, b(123)], b(128), 230, 150)
-sous("ga2", "l'assistant du site", b(124), b(128), 420)
-son(b(122), "magie", 0.35)
+# ================================================================== J. GaussIA (65,94–71,1)
+transition(65.94, "scintille-whoosh")
+telephone("t10", "c11-gaussia", 65.94, 71.1, 3.0, y=760, entree="zoom", rot=(10, -10), echelle=(1, 1.1))
+slam("j1", "PAR OÙ<br><span class='c'>COMMENCER ?</span>", 66.0, 68.7, 190, 110, "chute")
+mots("ga", ["<span class='boite'>GAUSSIA</span>", "RÉPOND."], [68.8, 69.5], 71.1, 220, 140)
+sous("ga2", "l'assistant du site", 69.9, 71.1, 400)
+son(68.8, "magie", 0.35); son(67.0, "clavier-tel-2", 0.25)
 
-# ================================================================== 6. FIN (b128–b137)
-flash(b(128), 0.8)
-son(b(128), "impact-futur", 0.45)
-telephone("t11", "c12-parle-nous", b(128), b(131), 1.6, y=720, entree="bas", rot=(-10, 6))
-mots("pn", ["UNE IDÉE ?", "<span class='c'>PARLE-NOUS.</span>"], [b(128) + 0.1, b(129)], b(131), 230, 130)
-son(b(129), "clavier-tel-2", 0.3)
+# ================================================================== K. « Que tu découvres l'actuariat… » (71,1–74,54) — voix partie 3
+transition(71.1, "balaie-air")
+plein_img("k1i", "assets/img/journal-17.jpg", 71.1, 72.62, zoom=(1.3, 1.08), pan=(30, 0))
+plein_img("k2i", "assets/img/journal-20.jpg", 72.62, 74.54, zoom=(1.3, 1.08), pan=(-30, 0))
+slam("k1", "TU DÉCOUVRES<br><span class='c'>L'ACTUARIAT ?</span>", 71.3, 72.62, 780, 120, "gauche")
+slam("k2", "TU ES DÉJÀ<br><span class='c'>DANS LA FILIÈRE ?</span>", 72.62, 74.54, 780, 110, "droite")
+flash(72.62, 0.35); son(72.62, "swoosh-court", 0.28)
 
-transition(b(131), "zoom-expand")
+# ================================================================== FIN (74,54 → fin) : « le site est ouvert. Viens voir ce qu'on y construit. »
+transition(74.54, "zoom-expand")
+flash(74.54, 0.8)
 H.append('<div class="rayons" id="rayons2"></div>')
-j(f'tl.fromTo("#rayons2", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(DUREE - b(131))}, ease: "none", immediateRender: false }}, {b(131)});')
-H.append('<img class="logo" id="logo2" src="assets/img/logo.png" style="top:430px">')
-j(f'tl.fromTo("#logo2", {{ opacity: 0, scale: 0.2, rotation: 25 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }}, {b(131)});')
-j(f'tl.to("#logo2", {{ scale: 1.06, duration: {r(DUREE - b(131) - 0.5)}, ease: "sine.inOut" }}, {r(b(131) + 0.5)});')
-slam("fin1", "LE NOUVEAU SITE<br><span class='c'>EST EN LIGNE.</span>", b(132), DUREE + 1, 1010, 120, "bas", sortie=False)
-H.append('<div class="url" id="url" style="top:1330px"><span>aefpa-site.pages.dev</span></div>')
-j(f'tl.fromTo("#url", {{ opacity: 0, y: 60 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }}, {b(133)});')
-sous("fin2", "AE-FPA · UFHB · Cocody, Abidjan", b(134), DUREE + 1, 1500)
-son(b(131), "swoosh-monte", 0.35); son(b(132), "impact-basse", 0.4); son(b(133), "cloche-succes", 0.4)
-H.append('<div class="barre" id="barre" style="top:1640px;width:1080px"></div>')
-j(f'tl.fromTo("#barre", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {r(DUREE - b(133))}, ease: "none", immediateRender: false }}, {b(133)});')
+j(f'tl.fromTo("#rayons2", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(DUREE - 74.54)}, ease: "none", immediateRender: false }}, 74.54);')
+H.append('<img class="logo" id="logo2" src="assets/img/logo.png" style="top:300px">')
+j('tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 74.54);')
+j(f'tl.to("#logo2", {{ scale: 1.06, duration: {r(DUREE - 74.54 - 0.5)}, ease: "sine.inOut" }}, 75.04);')
+slam("fin1", "LE SITE<br><span class='c'>EST OUVERT.</span>", 74.6, DUREE + 1, 880, 140, "bas", sortie=False)
+H.append('<div class="url" id="url" style="top:1200px"><span>aefpa-site.pages.dev</span></div>')
+j('tl.fromTo("#url", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 75.2);')
+slam("fin3", "VIENS VOIR CE QU'ON<br><span class='c'>Y CONSTRUIT.</span>", 75.62, DUREE + 1, 1380, 76, "bas", sortie=False)
+sous("fin2", "AE-FPA · UFHB · Cocody, Abidjan", 77.2, DUREE + 1, 1600)
+son(74.54, "impact-futur", 0.45); son(75.2, "cloche-succes", 0.4); son(75.62, "impact-basse", 0.35)
+H.append('<div class="barre" id="barre" style="top:1700px;width:1080px"></div>')
+j(f'tl.fromTo("#barre", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {r(DUREE - 75.2)}, ease: "none", immediateRender: false }}, 75.2);')
 
-# ------------------------------------------------------------------ voix off (ElevenLabs, « Gabriel ») : une phrase par partie, sous-titres discrets
+# ------------------------------------------------------------------ voix off (ElevenLabs, « Nicolas – Audiobook Narrator »), en 3 parties, sous-titres discrets
 def decoupe_st(txt, maxi=32):
     """Coupe une phrase en morceaux d'une ligne (≤ maxi caractères), de préférence après la ponctuation."""
     out, cur = [], ""
     for w in txt.split():
-        if cur and (len(cur) + 1 + len(w) > maxi or (cur[-1] in ".?!…:" and len(cur) > 12)):
+        if cur and (len(cur) + 1 + len(w) > maxi or (cur[-1] in ".?!…:," and len(cur) > 14)):
             out.append(cur); cur = w
         else:
             cur = f"{cur} {w}".strip()
@@ -433,35 +442,21 @@ def decoupe_st(txt, maxi=32):
         out.append(cur)
     return out
 
-PHRASES = json.loads((ICI / "tools/voix.json").read_text())["phrases"]
-CIBLES = [0.15, b(12) + 0.05, b(16) + 0.1, b(24) + 0.1, b(28) - 0.2, b(36), b(40) + 0.2, b(44), b(50), b(56), b(66), b(72) + 0.2,
-          b(78) + 0.15, b(82) + 0.1, b(86), b(112) + 0.1, b(114) + 0.05, b(118), b(122), b(128) + 0.05, b(131) + 0.3]
-VOIX = []
-fin_prec = 0
-for k, (cible, txt) in enumerate(zip(CIBLES, PHRASES)):
-    src = ICI / f"assets/voix/l{k:02d}.wav"
-    d = duree(src)
-    t = max(cible - 0.15, fin_prec + 0.12) if k else cible
-    place = (CIBLES[k + 1] - 0.08 - t) if k + 1 < len(CIBLES) else 99
-    nom = f"l{k:02d}"
-    if d > place:  # la phrase déborde sur l'image suivante : on la resserre un peu (au plus ×1,15)
-        tempo = min(1.15, d / place)
-        nom = f"l{k:02d}-r"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"atempo={tempo:.3f}", str(ICI / f"assets/voix/{nom}.wav")], check=True)
-        d = duree(ICI / f"assets/voix/{nom}.wav")
-    VOIX.append((r(t), r(d), nom))
-    fin_prec = t + d
+VX = json.loads((ICI / "tools/voix.json").read_text())
+VOIX = [(p["debut"], duree(ICI / p["fichier"]), p["fichier"]) for p in VX["parties"]]
+for k, (t, d, f) in enumerate(VOIX):
+    assert t + d < DUREE and (k + 1 == len(VOIX) or t + d <= VOIX[k + 1][0]), (k, t, d)
+for k, (t0, t1, txt) in enumerate(VX["phrases"]):
     morceaux = decoupe_st(txt)
     total = sum(len(m) for m in morceaux)
-    tc = t
+    tc = t0
     for q, m in enumerate(morceaux):
-        dq = d * len(m) / total
+        dq = (t1 - t0) * len(m) / total
         H.append(f'<div class="st" id="st{k}_{q}"><span>{html.escape(m)}</span></div>')
         j(f'tl.fromTo("#st{k}_{q}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }}, {r(tc)});')
         j(f'tl.to("#st{k}_{q}", {{ opacity: 0, duration: 0.06 }}, {r(tc + dq - (0.07 if q + 1 < len(morceaux) else -0.05))});')
         tc += dq
-assert fin_prec < DUREE, (fin_prec, DUREE)
-print("voix : fin", r(fin_prec), "/", DUREE, "· retards", {k: r(v[0] - c) for k, (v, c) in enumerate(zip(VOIX, CIBLES)) if v[0] - c > 0.05}, "· resserrées", [v[2] for v in VOIX if v[2].endswith("-r")])
+print("voix :", [(r(t), r(t + d)) for t, d, _ in VOIX], "/", DUREE)
 
 H.append('<div class="volet" id="volB"></div><div class="volet" id="volA"></div>')
 for t in VOLETS:
@@ -471,8 +466,8 @@ H.append('<div class="flash" id="flash"></div>')
 
 # ------------------------------------------------------------------ audio
 AUDIO = [f'<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="{DUREE}" data-media-start="{OFF}" data-volume="0.44" data-track-index="2"></audio>']
-for k, (t, d, nom) in enumerate(VOIX):
-    AUDIO.append(f'<audio id="v{k:02d}" src="assets/voix/{nom}.wav" data-start="{t}" data-duration="{d}" data-volume="1" data-track-index="{3 + k % 2}"></audio>')
+for k, (t, d, f) in enumerate(VOIX):
+    AUDIO.append(f'<audio id="v{k:02d}" src="{f}" data-start="{r(t)}" data-duration="{r(d)}" data-volume="1" data-track-index="{3 + k % 2}"></audio>')
 DUR = {}
 for k, (t, nom, vol) in enumerate(sorted(SONS)):
     f = ICI / f"assets/sfx/{nom}.mp3"
@@ -503,3 +498,4 @@ window.__timelines["main"] = tl;
 '''
 (ICI / "index.html").write_text(page)
 print(DUREE, "s ·", len(SONS), "bruitages ·", sum(1 for x in H if "<video" in x), "vidéos")
+
