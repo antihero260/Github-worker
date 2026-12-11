@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pub verticale AE-FPA, version sobre « à la JE-FPA » (demande de l'utilisateur : « c'est exactement ce genre de rendu que je veux »).
 
-Même voix (Nicolas, tools/voix.json), même musique (Mixkit « Thunder ») et mêmes temps que tools/construire.py, mais le style
+Même voix (Nicolas, tools/voix.json), musique de motivation Mixkit « Driving Ambition » (demande : pas de musique « beat »), mêmes temps que tools/construire.py, mais le style
 de la vidéo de la JE-FPA : aplats unis (blanc, nuit, bleu du site), texte aligné à gauche qui se construit ligne par ligne au
-rythme de la voix, étiquettes empilées sur la photo du campus, vraies captures du site en plein écran, portraits en noir et blanc,
+rythme de la voix, étiquettes empilées sur la photo du campus, vraies captures du site en plein écran, portraits en couleur,
 coupes franches, sous-titres en boîtes bleues seulement sur les images. Aucun flash, aucune secousse, aucun rayon.
 
 Utilisation : python3 tools/construire-sobre.py [dossier de sortie]   (par défaut : le dossier du projet → index.html)"""
@@ -76,8 +76,14 @@ def fond(i, couleur, t0, t1):
     montre(f"#{i}", t0); cache(f"#{i}", t1)
 
 
+def insecable(txt):
+    """« AE-FPA » ne se coupe jamais en fin de ligne"""
+    return re.sub(r"AE[-–]FPA", '<span style="white-space:nowrap">AE–FPA</span>', txt)
+
+
 def bloc(i, lignes, t0, t1, y, fond_="nuit", taille=88, x=80, sortie=True):
     """texte aligné à gauche ; lignes = [(texte html, temps)] ; chaque ligne monte de derrière un masque à son temps"""
+    lignes = [(insecable(l), tl) for l, tl in lignes]
     H.append(f'<div class="bloc sur-{fond_}" id="{i}" style="top:{y}px;left:{x}px;font-size:{taille}px">'
              + "".join(f'<span class="l"><span id="{i}-{k}">{l}</span></span>' for k, (l, _) in enumerate(lignes)) + '</div>')
     montre(f"#{i}", t0)
@@ -111,7 +117,7 @@ ETIQ = {}
 
 def etiquette(groupe, i, texte, tt, t1, y, x=60):
     """étiquettes empilées : la nouvelle arrive en bleu, la précédente passe en encre"""
-    H.append(f'<div class="tag" id="{i}" style="top:{y}px;left:{x}px">{texte}</div>')
+    H.append(f'<div class="tag" id="{i}" style="top:{y}px;left:{x}px">{insecable(texte)}</div>')
     j(f'tl.fromTo("#{i}", {{ opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }}, {r(tt)});')
     if groupe in ETIQ:
         j(f'tl.to("#{ETIQ[groupe]}", {{ backgroundColor: "#0F2D49", duration: 0.25 }}, {r(tt)});')
@@ -356,14 +362,16 @@ for t0, t1, txt in VX["phrases"]:
         tb = min(tb, zz)
         if tb - ta < 0.25:
             continue
-        H.append(f'<div class="cap" id="cp{nst}"><span>{html.escape(c)}</span></div>')
+        H.append(f'<div class="cap" id="cp{nst}"><span>{insecable(html.escape(c))}</span></div>')
         j(f'tl.fromTo("#cp{nst}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }}, {r(ta)});')
         cache(f"#cp{nst}", tb - 0.02)
         nst += 1
 
 # ------------------------------------------------------------------ audio
 VOIX = [(p["debut"], duree(ICI / p["fichier"]), p["fichier"]) for p in VX["parties"]]
-AUDIO = [f'<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="{DUREE}" data-media-start="{OFF}" data-volume="0.44" data-track-index="2"></audio>']
+# musique de motivation (sans beat) : Mixkit « Driving Ambition » (licence gratuite Mixkit), prise à 12 s, fondus et niveau
+# déjà appliqués dans le fichier (≈ −21 LUFS, soit environ 5 dB sous la voix)
+AUDIO = [f'<audio id="musique" src="assets/music/driving-ambition-pub.mp3" data-start="0" data-duration="{DUREE}" data-media-start="0" data-volume="1" data-track-index="2"></audio>']
 for k, (tv, d, f) in enumerate(VOIX):
     AUDIO.append(f'<audio id="v{k:02d}" src="{f}" data-start="{r(tv)}" data-duration="{r(d)}" data-volume="1" data-track-index="{3 + k % 2}"></audio>')
 DUR = {}

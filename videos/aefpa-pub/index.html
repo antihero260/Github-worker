@@ -3,7 +3,7 @@
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>/* Pub AE-FPA, version sobre « à la JE-FPA » : aplats unis, texte aligné à gauche qui se construit ligne par ligne,
-   étiquettes empilées, vraies captures du site en plein écran, portraits en noir et blanc. Couleurs du site AE-FPA. */
+   étiquettes empilées, vraies captures du site en plein écran, portraits en couleur. Couleurs du site AE-FPA. */
 @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
 :root { --blanc: #F8F8F8; --encre: #0F2D49; --nuit: #0A1A2E; --bleu: #2B78B8; --ciel: #8CCBF5; --jaune: #F3CD4E; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,24 +51,24 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .frise .et b { display: block; margin-left: 64px; font-size: 92px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
 .frise .et small { display: block; margin-left: 66px; font-size: 34px; font-weight: 600; color: var(--ciel); }
 
-/* grille de portraits noir et blanc */
+/* grille de portraits */
 .grille { position: absolute; left: 80px; top: 240px; width: 920px; }
 .grille .case { position: absolute; width: 296px; height: 360px; overflow: hidden; opacity: 0; }
-.grille .case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); }
+.grille .case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 
-/* grand portrait noir et blanc avec nom et rôle */
+/* grand portrait avec nom et rôle */
 .portrait { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; background: var(--nuit); }
 .portrait .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1380px; overflow: hidden; }
-.portrait .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); }
+.portrait .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .portrait .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,26,46,0) 62%, rgba(10,26,46,0.9) 100%); }
 .portrait .nom { position: absolute; left: 70px; top: 1180px; font-size: 76px; font-weight: 700; letter-spacing: -0.02em; }
 .portrait .role { position: absolute; left: 72px; top: 1282px; font-size: 38px; font-weight: 600; color: var(--ciel); }
 
-/* bande des 13 membres qui défile de droite à gauche, en noir et blanc */
+/* bande des 13 membres qui défile de droite à gauche */
 .defile { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--nuit); }
 .defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
 .carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 20px; overflow: hidden; vertical-align: top; }
-.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 18px 18px; background: linear-gradient(180deg, rgba(10,26,46,0) 0%, rgba(10,26,46,0.92) 55%); }
 .carte .n { display: block; font-size: 34px; font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
 .carte .r { display: block; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ciel); white-space: normal; }
@@ -111,7 +111,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="fond blanc" id="f8"></div>
 <div class="bloc sur-blanc" id="b8" style="top:560px;left:80px;font-size:88px"><span class="l"><span id="b8-0">C'est pour ça que</span></span><span class="l"><span id="b8-1">nous avons créé</span></span><span class="l"><span id="b8-2">le site de</span></span></div>
 <img class="logo" id="lg8" src="assets/img/logo.png" style="left:80px;top:950px;width:240px;height:240px">
-<div class="bloc sur-blanc" id="b8b" style="top:980px;left:350px;font-size:70px"><span class="l"><span id="b8b-0"><span class='g a' style='font-size:118px;white-space:nowrap'>AE–FPA.</span></span></span></div>
+<div class="bloc sur-blanc" id="b8b" style="top:980px;left:350px;font-size:70px"><span class="l"><span id="b8b-0"><span class='g a' style='font-size:118px;white-space:nowrap'><span style="white-space:nowrap">AE–FPA</span>.</span></span></span></div>
 <div class="plein" id="s8"><video id="s8-v" src="assets/captures/c01-accueil.mp4" data-start="38.64" data-duration="3.98" data-media-start="0.2" data-track-index="22" muted playsinline></video></div>
 <div class="tag" id="e8a" style="top:1200px;left:60px">Association des étudiants</div>
 <div class="tag" id="e8b" style="top:1300px;left:60px">Filière Professionnalisée<br>Actuariat</div>
@@ -175,7 +175,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="cap" id="cp18"><span>question à GaussIA,</span></div>
 <div class="cap" id="cp19"><span>l&#x27;assistant du site.</span></div>
 </div>
-<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="81.34" data-media-start="12.6" data-volume="0.44" data-track-index="2"></audio>
+<audio id="musique" src="assets/music/driving-ambition-pub.mp3" data-start="0" data-duration="81.34" data-media-start="0" data-volume="1" data-track-index="2"></audio>
 <audio id="v00" src="assets/voix/nicolas/p1.wav" data-start="0.2" data-duration="42.42" data-volume="1" data-track-index="3"></audio>
 <audio id="v01" src="assets/voix/nicolas/p2.wav" data-start="58.5" data-duration="12.35" data-volume="1" data-track-index="4"></audio>
 <audio id="v02" src="assets/voix/nicolas/p3.wav" data-start="71.1" data-duration="5.87" data-volume="1" data-track-index="3"></audio>
