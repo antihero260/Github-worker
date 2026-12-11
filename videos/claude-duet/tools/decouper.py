@@ -32,12 +32,20 @@ if len(idx) > 1:
     mots = [(w.start, w.end, norm(w.word)) for s in segs for w in s.words if norm(w.word)]
     attendus = [len([w for w in re.split(r"[\s'’\-]+", REP[i][1]) if norm(w)]) for i in idx]
     # nombre de mots de chaque réplique (Whisper peut couper autrement : on se cale sur le cumul)
+    # silences du fichier brut (Whisper étire parfois un mot sur le silence : on coupe au milieu du vrai silence)
+    sd = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(brut), "-af", "silencedetect=n=-40dB:d=0.25", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    st = [float(v) for v in re.findall(r"silence_start: ([0-9.]+)", sd)]
+    en = [float(v) for v in re.findall(r"silence_end: ([0-9.]+)", sd)]
+    silences = [(a, b) for a, b in zip(st, en) if a > 0.05]
     k = 0
     for n in attendus[:-1]:
         k = min(len(mots) - 1, k + n)
-        fin_prec = mots[k - 1][1]
-        debut_suiv = mots[k][0]
-        coupes.append((fin_prec + debut_suiv) / 2)
+        tb = (mots[k - 1][1] + mots[k][0]) / 2
+        if silences:
+            a, b = min(silences, key=lambda s: 0 if s[0] <= tb <= s[1] else min(abs(tb - s[0]), abs(tb - s[1])) - (s[1] - s[0]) * 0.01)
+            tb = (a + b) / 2
+        coupes.append(tb)
 coupes.append(len(x) / 48000)
 
 for j, i in enumerate(idx):
