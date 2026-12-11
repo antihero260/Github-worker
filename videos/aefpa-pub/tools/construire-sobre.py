@@ -20,10 +20,24 @@ def b(n):
     return round(PH + P * (20 + n) - OFF, 3)
 
 
-DUREE = round(b(128) + 0.2, 2)
+# Passage sans voix (pages du site + équipe) raccourci à la demande de l'utilisateur (« on dirait que c'est coupé ») :
+# il dure G1 − 42,62 ≈ 7 s au lieu de 16 s ; tout ce qui venait après 58,5 s avance de D secondes.
+G0, G1 = 42.62, 49.62
+D = round(58.5 - G1, 3)
+
+
+def S(x):
+    """temps de l'ancienne ligne de temps (≥ 58,5 s) → nouvelle ligne de temps"""
+    return round(x - D, 3) if x >= 58 else x
+
+
+DUREE = round(b(128) + 0.2 - D, 2)
 MEMBRES = json.loads((ICI / "assets/membres.json").read_text())
 VX = json.loads((ICI / "tools/voix.json").read_text())
-MOTS = json.loads((ICI / "tools/mots-voix.json").read_text())   # [mot, début, fin] sur la ligne de temps de la vidéo
+for prt in VX["parties"]:
+    prt["debut"] = S(prt["debut"])
+VX["phrases"] = [[S(a), S(z), txt] for a, z, txt in VX["phrases"]]
+MOTS = [[w, S(a), S(z)] for w, a, z in json.loads((ICI / "tools/mots-voix.json").read_text())]   # [mot, début, fin]
 H, J, SONS = [], [], []
 PISTE = [20]
 
@@ -135,8 +149,8 @@ def coupe(tt, nom="balaie-air", vol=0.22):
 
 
 # ------------------------------------------------------------------ caméra : respiration douce, plan par plan (zoom 3 %)
-CAM = [0, 5.24, b(12), 11.06, 13.4, 14.76, 18.9, 21.16, 23.92, 27.94, 31.52, 35.14, 38.64, 42.62, b(72), b(78), b(82), b(84),
-       58.5, 61.72, 65.94, 71.1, 74.53, DUREE]
+CAM = [0, 5.24, b(12), 11.06, 13.4, 14.76, 18.9, 21.16, 23.92, 27.94, 31.52, 35.14, 38.64, 42.62, 45.02, 46.42, 47.82,
+       S(58.5), S(61.72), S(65.94), S(71.1), S(74.53), DUREE]
 for k in range(len(CAM) - 1):
     a, z = CAM[k], CAM[k + 1]
     j(f'tl.fromTo("#cam", {{ scale: 1 }}, {{ scale: 1.03, duration: {r(z - a)}, ease: "sine.inOut", immediateRender: false }}, {r(a)});')
@@ -235,51 +249,40 @@ plein("s8", "assets/captures/c01-accueil.mp4", 38.64, 42.62, zoom=(1.0, 1.05), m
 etiquette("site", "e8a", "Association des étudiants", t("lassociation"), 42.62, 1200)
 etiquette("site", "e8b", "Filière Professionnalisée<br>Actuariat", t("filiere", 40), 42.62, 1300)
 
-# ================================================================== 9. les pages du site, une par demi-temps (musique seule)
+# ================================================================== 9. les pages du site, vite (musique seule, 42,62 → 45,02)
 PAGES = [("Université", "universite"), ("Formation", "formation"), ("Parcours", "parcours"), ("Équipe", "equipe"),
          ("Vie étudiante", "vie-etudiante"), ("Journal", "journal"), ("Bibliothèque", "bibliotheque"), ("Parle-nous", "parle-nous")]
-PD = (b(72) - 42.62) / 8
+PD = 0.3
 for k, (nom, f) in enumerate(PAGES):
-    t0, t1 = 42.62 + k * PD, 42.62 + (k + 1) * PD
+    t0, t1 = G0 + k * PD, G0 + (k + 1) * PD
     plein(f"pg{k}", f"assets/img/haut-{f}.jpg", t0, t1, zoom=(1.0, 1.03))
     H.append(f'<div class="tag" id="pt{k}" style="top:1500px;left:60px">0{k + 1} · {nom}</div>')
     montre(f"#pt{k}", t0); cache(f"#pt{k}", t1)
-    son(t0, "clic-souris", 0.25)
+    son(t0, "clic-souris", 0.22)
+TA = G0 + 8 * PD                     # 45,02
 
-# ================================================================== 10. silence : « Et derrière ce site, une équipe. »
-fond("f10", "nuit", b(72), b(78))
-bloc("b10", [("Et derrière", b(72) + 0.3), ("ce site,", b(73.5)), ("<span class='g a'>une équipe.</span>", b(75.5))], b(72), b(78), 640, taille=96)
-son(b(76.5), "riser-synth", 0.3)
+# ================================================================== 10. « Et derrière ce site, une équipe. » (45,02 → 46,42)
+TB = TA + 1.4
+fond("f10", "nuit", TA, TB)
+bloc("b10", [("Et derrière", TA + 0.05), ("ce site,", TA + 0.35), ("<span class='g a'>une équipe.</span>", TA + 0.7)], TA, TB, 640, taille=96)
 
-# ================================================================== 11. drop 2 : grille du bureau en noir et blanc (blanc)
-son(b(78), "impact-basse", 0.35)
-fond("f11", "blanc", b(78), b(82))
+# ================================================================== 11. grille du bureau (46,42 → 47,82)
+TC = TB + 1.4
+son(TB, "impact-basse", 0.3)
+fond("f11", "blanc", TB, TC)
 GR = [0, 1, 2, 3, 4, 6]
 H.append('<div class="grille" id="gr">' + "".join(
     f'<div class="case" id="gc{k}" style="left:{(k % 3) * 312}px;top:{(k // 3) * 376}px"><img src="assets/membres/m{m:02d}.jpg"></div>'
     for k, m in enumerate(GR)) + '</div>')
 for k in range(len(GR)):
-    tk = b(78) + k * 0.12
-    j(f'tl.fromTo("#gc{k}", {{ opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.out", immediateRender: false }}, {r(tk)});')
-    son(tk, "obturateur" if k % 2 else "photo", 0.18)
-cache("#gr", b(82))
-bloc("b11", [("Le bureau", b(79)), ("2026–2027,", b(79.5)), ("<span class='a'>13 étudiants.</span>", b(80.5))], b(79), b(82), 1060, "blanc", 92)
+    tk = TB + k * 0.07
+    j(f'tl.fromTo("#gc{k}", {{ opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }}, {r(tk)});')
+    son(tk, "obturateur" if k % 2 else "photo", 0.16)
+cache("#gr", TC)
+bloc("b11", [("Le bureau", TB + 0.2), ("2026–2027,", TB + 0.45), ("<span class='a'>13 étudiants.</span>", TB + 0.75)], TB, TC, 1060, "blanc", 92)
 
-# ================================================================== 12. portraits : le président, puis le vice-président (glissement horizontal)
-for k, m in enumerate(MEMBRES[:2]):
-    H.append(f'<div class="portrait" id="po{k}"><div class="ph"><img src="{m["photo"]}"></div>'
-             f'<div class="nom">{html.escape(m["nom"])}</div><div class="role">{html.escape(m["role"])} · Bureau 2026–2027</div></div>')
-montre("#po0", b(82))
-j(f'tl.fromTo("#po0 .ph img", {{ scale: 1.12 }}, {{ scale: 1.0, duration: {r(b(84) - b(82))}, ease: "none", immediateRender: false }}, {b(82)});')
-son(b(82), "balaie-rapide", 0.25)
-j(f'tl.set("#po1", {{ opacity: 1, x: 1080 }}, {r(b(83) - 0.01)});')
-j(f'tl.to("#po1", {{ x: 0, duration: 0.45, ease: "power3.inOut" }}, {b(83)});')
-j(f'tl.to("#po0", {{ x: -1080, duration: 0.45, ease: "power3.inOut" }}, {b(83)});')
-son(b(83), "balaie-air", 0.25)
-cache("#po0", b(84)); cache("#po1", b(84))
-
-# ================================================================== 13. les 13 membres qui défilent de droite à gauche
-T0, T1 = b(84), b(92)
+# ================================================================== 13. les 13 membres qui défilent de droite à gauche (47,82 → 49,62)
+T0, T1 = TC, G1
 
 
 def carte(mb):
@@ -290,49 +293,49 @@ def carte(mb):
 
 
 RANGS = []
-for q, (decal, vitesse, top) in enumerate([(0, 1500, 150), (5, 2100, 690), (9, 1750, 1230)]):
+for q, (decal, vitesse, top) in enumerate([(0, 900, 150), (5, 1200, 690), (9, 1050, 1230)]):
     ordre = MEMBRES[decal:] + MEMBRES[:decal]
     RANGS.append(f'<div class="rang" id="rg{q}" style="top:{top}px">' + "".join(carte(m) for m in ordre * 2) + '</div>')
-    j(f'tl.fromTo("#rg{q}", {{ x: 1200 }}, {{ x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }}, {r(T0 + q * 0.08)});')
-    j(f'tl.fromTo("#rg{q}", {{ x: 0 }}, {{ x: -{vitesse}, duration: {r(T1 - T0 - 0.6 - q * 0.08)}, ease: "none", immediateRender: false }}, {r(T0 + 0.6 + q * 0.08)});')
-    son(T0 + q * 0.08, "balaie-rapide" if q % 2 else "balaie-air", 0.22)
+    j(f'tl.fromTo("#rg{q}", {{ x: 1200 }}, {{ x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }}, {r(T0 + q * 0.06)});')
+    j(f'tl.fromTo("#rg{q}", {{ x: 0 }}, {{ x: -{vitesse}, duration: {r(T1 - T0 - 0.45 - q * 0.06)}, ease: "none", immediateRender: false }}, {r(T0 + 0.45 + q * 0.06)});')
+    son(T0 + q * 0.06, "balaie-rapide" if q % 2 else "balaie-air", 0.2)
 H.append('<div class="defile" id="dfl">' + "".join(RANGS) + '<div class="voile" id="dfv"></div></div>')
 montre("#dfl", T0)
-j(f'tl.to("#dfv", {{ opacity: 1, duration: 0.4 }}, {r(b(86))});')
+j(f'tl.to("#dfv", {{ opacity: 1, duration: 0.3 }}, {r(T0 + 0.35)});')
 cache("#dfl", T1)
-bloc("b13", [("Tout le bureau.", b(86.2)), ("<span class='a'>Une seule équipe.</span>", b(88.5))], b(86), T1, 720, taille=96)
+bloc("b13", [("Tout le bureau.", T0 + 0.45), ("<span class='a'>Une seule équipe.</span>", T0 + 0.95)], T0 + 0.4, T1, 720, taille=96)
 
 # ================================================================== 14. Journal, Bibliothèque, GaussIA : les captures du site
-coupe(58.5)
-plein("s14", "assets/captures/c08-journal.mp4", 58.5, 61.72, zoom=(1.0, 1.05), m0=0.8)
-etiquette("journal", "e14", "Le Journal", t("journal", 60), 61.72, 1360)
-coupe(61.72)
-plein("s15", "assets/captures/c10-bibliotheque.mp4", 61.72, 65.94, zoom=(1.0, 1.05), m0=0.9)
-etiquette("biblio", "e15", "La Bibliothèque", t("bibliotheque"), 65.94, 1360)
-coupe(65.94)
-plein("s16", "assets/captures/c11-gaussia.mp4", 65.94, 71.1, zoom=(1.0, 1.05), m0=3.0)
-etiquette("gaussia", "e16a", "GaussIA", t("gossia"), 71.1, 1260)
-etiquette("gaussia", "e16b", "l'assistant du site", t("lassistant"), 71.1, 1360)
+coupe(S(58.5))
+plein("s14", "assets/captures/c08-journal.mp4", S(58.5), S(61.72), zoom=(1.0, 1.05), m0=0.8)
+etiquette("journal", "e14", "Le Journal", t("journal", S(60)), S(61.72), 1360)
+coupe(S(61.72))
+plein("s15", "assets/captures/c10-bibliotheque.mp4", S(61.72), S(65.94), zoom=(1.0, 1.05), m0=0.9)
+etiquette("biblio", "e15", "La Bibliothèque", t("bibliotheque"), S(65.94), 1360)
+coupe(S(65.94))
+plein("s16", "assets/captures/c11-gaussia.mp4", S(65.94), S(71.1), zoom=(1.0, 1.05), m0=3.0)
+etiquette("gaussia", "e16a", "GaussIA", t("gossia"), S(71.1), 1260)
+etiquette("gaussia", "e16b", "l'assistant du site", t("lassistant"), S(71.1), 1360)
 
 # ================================================================== 15. « Que tu découvres l'actuariat… » (bleu)
-coupe(71.1, "balaie-rapide", 0.25)
-fond("f17", "bleu", 71.1, 74.53)
-bloc("b17", [("Que tu découvres", 71.1), ("<span class='a'>l'actuariat</span>", t("lactuaria", 71.5)), ("ou que tu fasses déjà", t("ou", 72.2)),
-             ("partie de", t("partie", 73)), ("<span class='a'>la filière,</span>", t("filiere", 73.5))], 71.1, 74.53, 560, "bleu")
+coupe(S(71.1), "balaie-rapide", 0.25)
+fond("f17", "bleu", S(71.1), S(74.53))
+bloc("b17", [("Que tu découvres", S(71.1)), ("<span class='a'>l'actuariat</span>", t("lactuaria", S(71.5))), ("ou que tu fasses déjà", t("ou", S(72.2))),
+             ("partie de", t("partie", S(73))), ("<span class='a'>la filière,</span>", t("filiere", S(73.5)))], S(71.1), S(74.53), 560, "bleu")
 
 # ================================================================== 16. fin (blanc) : vraie barre du site, « le site est ouvert », « viens voir », adresse
-coupe(74.53)
-fond("f18", "blanc", 74.53, DUREE + 1)
+coupe(S(74.53))
+fond("f18", "blanc", S(74.53), DUREE + 1)
 H.append('<div class="capture" id="fe" style="left:80px;top:420px;width:920px"><img src="assets/img/r-entete.jpg"></div>')
-j('tl.fromTo("#fe", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 74.53);')
-bloc("b18", [("Le site", 74.53), ("<span class='g a' style='font-size:150px'>est ouvert.</span>", t("ouvert"))], 74.53, DUREE + 1, 740, "blanc", 92, sortie=False)
+j(f'tl.fromTo("#fe", {{ opacity: 0, y: -40 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }}, {S(74.53)});')
+bloc("b18", [("Le site", S(74.53)), ("<span class='g a' style='font-size:150px'>est ouvert.</span>", t("ouvert"))], S(74.53), DUREE + 1, 740, "blanc", 92, sortie=False)
 bloc("b18b", [("Viens voir ce qu'on", t("viens")), ("<span class='a'>y construit.</span>", t("construit"))], t("viens"), DUREE + 1, 1170, "blanc", 80, sortie=False)
 H.append('<div class="url" id="url" style="top:1420px">aefpa-site.pages.dev</div>')
 j(f'tl.fromTo("#url", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }}, {r(t("construit") + 0.6)});')
 son(t("ouvert"), "cloche-succes", 0.3); son(t("construit") + 0.6, "pop-click", 0.22)
 
 # ------------------------------------------------------------------ sous-titres (boîtes bleues), seulement quand l'image ne dit pas déjà la phrase
-AVEC_ST = [(0, 5.24), (18.9, 23.92), (38.64, 42.62), (58.5, 71.1)]
+AVEC_ST = [(0, 5.24), (18.9, 23.92), (38.64, 42.62), (S(58.5), S(71.1))]
 
 
 def morceaux(txt, maxi=30):
@@ -379,9 +382,9 @@ for t0, t1, txt in VX["phrases"]:
 
 # ------------------------------------------------------------------ audio
 VOIX = [(p["debut"], duree(ICI / p["fichier"]), p["fichier"]) for p in VX["parties"]]
-# musique de motivation (sans beat) : Mixkit « Driving Ambition » (licence gratuite Mixkit), prise à 12 s, fondus et niveau
+# musique de motivation (sans beat) : Mixkit « Driving Ambition » (licence gratuite Mixkit), prise à 12 s + D (pour finir sur la fin du morceau), fondus et niveau
 # déjà appliqués dans le fichier (≈ −21 LUFS, soit environ 5 dB sous la voix)
-AUDIO = [f'<audio id="musique" src="assets/music/driving-ambition-pub.mp3" data-start="0" data-duration="{DUREE}" data-media-start="0" data-volume="1" data-track-index="2"></audio>']
+AUDIO = [f'<audio id="musique" src="assets/music/driving-ambition-pub2.mp3" data-start="0" data-duration="{DUREE}" data-media-start="0" data-volume="1" data-track-index="2"></audio>']
 for k, (tv, d, f) in enumerate(VOIX):
     AUDIO.append(f'<audio id="v{k:02d}" src="{f}" data-start="{r(tv)}" data-duration="{r(d)}" data-volume="1" data-track-index="{3 + k % 2}"></audio>')
 DUR = {}
