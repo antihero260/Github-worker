@@ -20,9 +20,13 @@ def b(n):
     return round(PH + P * (20 + n) - OFF, 3)
 
 
-# Passage sans voix (pages du site + équipe) raccourci à la demande de l'utilisateur (« on dirait que c'est coupé ») :
-# il dure G1 − 42,62 ≈ 7 s au lieu de 16 s ; tout ce qui venait après 58,5 s avance de D secondes.
-G0, G1 = 42.62, 49.62
+# Passage entre les parties 1 et 2 de la voix, raccourci à la demande de l'utilisateur (« on dirait que c'est coupé ») :
+# pages du site (2,4 s, musique), puis une phrase de voix ajoutée sur l'équipe (assets/voix/nicolas/equipe.wav, 8,16 s,
+# « Et derrière ce site, il y a une équipe : le bureau 2026-2027. Treize étudiants. Tout le bureau… une seule équipe. »).
+# Tout ce qui venait après 58,5 s avance de D secondes.
+G0 = 42.62
+TA = round(G0 + 8 * 0.3, 2)          # début de la phrase sur l'équipe
+G1 = round(TA + 8.6, 2)              # reprise de la voix (partie 2)
 D = round(58.5 - G1, 3)
 
 
@@ -36,6 +40,8 @@ MEMBRES = json.loads((ICI / "assets/membres.json").read_text())
 VX = json.loads((ICI / "tools/voix.json").read_text())
 for prt in VX["parties"]:
     prt["debut"] = S(prt["debut"])
+VX["parties"].append({"fichier": "assets/voix/nicolas/equipe.wav", "debut": TA})
+VX["parties"].sort(key=lambda prt: prt["debut"])
 VX["phrases"] = [[S(a), S(z), txt] for a, z, txt in VX["phrases"]]
 MOTS = [[w, S(a), S(z)] for w, a, z in json.loads((ICI / "tools/mots-voix.json").read_text())]   # [mot, début, fin]
 H, J, SONS = [], [], []
@@ -149,7 +155,7 @@ def coupe(tt, nom="balaie-air", vol=0.22):
 
 
 # ------------------------------------------------------------------ caméra : respiration douce, plan par plan (zoom 3 %)
-CAM = [0, 5.24, b(12), 11.06, 13.4, 14.76, 18.9, 21.16, 23.92, 27.94, 31.52, 35.14, 38.64, 42.62, 45.02, 46.42, 47.82,
+CAM = [0, 5.24, b(12), 11.06, 13.4, 14.76, 18.9, 21.16, 23.92, 27.94, 31.52, 35.14, 38.64, 42.62, TA, TA + 2.4, TA + 6.1,
        S(58.5), S(61.72), S(65.94), S(71.1), S(74.53), DUREE]
 for k in range(len(CAM) - 1):
     a, z = CAM[k], CAM[k + 1]
@@ -259,15 +265,16 @@ for k, (nom, f) in enumerate(PAGES):
     H.append(f'<div class="tag" id="pt{k}" style="top:1500px;left:60px">0{k + 1} · {nom}</div>')
     montre(f"#pt{k}", t0); cache(f"#pt{k}", t1)
     son(t0, "clic-souris", 0.22)
-TA = G0 + 8 * PD                     # 45,02
+# temps des mots de la phrase sur l'équipe (ElevenLabs) : derrière 0,24 · site 0,72 · équipe 1,8 · bureau 2,56 · deux mille 2,96 ·
+# treize 5,2 · tout 6,24 · une seule 7,28
 
-# ================================================================== 10. « Et derrière ce site, une équipe. » (45,02 → 46,42)
-TB = TA + 1.4
+# ================================================================== 10. « Et derrière ce site, il y a une équipe » (voix)
+TB = TA + 2.4
 fond("f10", "nuit", TA, TB)
-bloc("b10", [("Et derrière", TA + 0.05), ("ce site,", TA + 0.35), ("<span class='g a'>une équipe.</span>", TA + 0.7)], TA, TB, 640, taille=96)
+bloc("b10", [("Et derrière", TA), ("ce site,", TA + 0.7), ("<span class='g a'>une équipe.</span>", TA + 1.7)], TA, TB, 640, taille=96)
 
-# ================================================================== 11. grille du bureau (46,42 → 47,82)
-TC = TB + 1.4
+# ================================================================== 11. grille du bureau : « le bureau 2026-2027. Treize étudiants. »
+TC = TA + 6.1
 son(TB, "impact-basse", 0.3)
 fond("f11", "blanc", TB, TC)
 GR = [0, 1, 2, 3, 4, 6]
@@ -279,9 +286,9 @@ for k in range(len(GR)):
     j(f'tl.fromTo("#gc{k}", {{ opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }}, {r(tk)});')
     son(tk, "obturateur" if k % 2 else "photo", 0.16)
 cache("#gr", TC)
-bloc("b11", [("Le bureau", TB + 0.2), ("2026–2027,", TB + 0.45), ("<span class='a'>13 étudiants.</span>", TB + 0.75)], TB, TC, 1060, "blanc", 92)
+bloc("b11", [("Le bureau", TA + 2.5), ("2026–2027,", TA + 2.95), ("<span class='a'>13 étudiants.</span>", TA + 5.15)], TB, TC, 1060, "blanc", 92)
 
-# ================================================================== 13. les 13 membres qui défilent de droite à gauche (47,82 → 49,62)
+# ================================================================== 13. les 13 membres qui défilent : « Tout le bureau… une seule équipe. »
 T0, T1 = TC, G1
 
 
@@ -293,7 +300,7 @@ def carte(mb):
 
 
 RANGS = []
-for q, (decal, vitesse, top) in enumerate([(0, 900, 150), (5, 1200, 690), (9, 1050, 1230)]):
+for q, (decal, vitesse, top) in enumerate([(0, 1100, 150), (5, 1500, 690), (9, 1300, 1230)]):
     ordre = MEMBRES[decal:] + MEMBRES[:decal]
     RANGS.append(f'<div class="rang" id="rg{q}" style="top:{top}px">' + "".join(carte(m) for m in ordre * 2) + '</div>')
     j(f'tl.fromTo("#rg{q}", {{ x: 1200 }}, {{ x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }}, {r(T0 + q * 0.06)});')
@@ -301,9 +308,9 @@ for q, (decal, vitesse, top) in enumerate([(0, 900, 150), (5, 1200, 690), (9, 10
     son(T0 + q * 0.06, "balaie-rapide" if q % 2 else "balaie-air", 0.2)
 H.append('<div class="defile" id="dfl">' + "".join(RANGS) + '<div class="voile" id="dfv"></div></div>')
 montre("#dfl", T0)
-j(f'tl.to("#dfv", {{ opacity: 1, duration: 0.3 }}, {r(T0 + 0.35)});')
+j(f'tl.to("#dfv", {{ opacity: 1, duration: 0.25 }}, {r(T0 - 0.05)});')
 cache("#dfl", T1)
-bloc("b13", [("Tout le bureau.", T0 + 0.45), ("<span class='a'>Une seule équipe.</span>", T0 + 0.95)], T0 + 0.4, T1, 720, taille=96)
+bloc("b13", [("Tout le bureau.", TA + 6.2), ("<span class='a'>Une seule équipe.</span>", TA + 7.25)], TA + 6.15, T1, 720, taille=96)
 
 # ================================================================== 14. Journal, Bibliothèque, GaussIA : les captures du site
 coupe(S(58.5))
