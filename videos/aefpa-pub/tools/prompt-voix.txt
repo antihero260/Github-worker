@@ -1,0 +1,65 @@
+Tu es concepteur-rédacteur de voix off publicitaire. Écris le texte de la voix off d'une pub vidéo verticale (TikTok / Reels / WhatsApp) de 1 min 27 qui présente le NOUVEAU SITE de l'AE-FPA.
+
+CONTEXTE
+- AE-FPA = Association des Étudiants de la Filière Actuariat de l'UFHB (Université Félix Houphouët-Boigny, Cocody, Abidjan). La filière dépend de l'UFR Mathématiques et Informatique.
+- Le site : aefpa-site.pages.dev
+- Public : les étudiants de la filière, les futurs candidats (bacheliers, licence), les anciens, les partenaires.
+- Le montage est DÉJÀ FAIT : musique, images et textes à l'écran sont calés sur le rythme. Ta voix off doit coller exactement aux 21 plans ci-dessous, dans l'ordre.
+
+TON ET STYLE (très important)
+- Voix masculine posée, confiante et élégante. PAS d'enthousiasme forcé, pas de ton de vendeur, pas de « incroyable », « exceptionnel », « révolutionnaire ».
+- Phrases courtes, claires, qui sonnent bien à l'oral. Un peu de mystère au milieu (avant l'équipe).
+- Tutoiement (« découvre », « tu trouves »).
+- Au maximum 2 points d'exclamation dans tout le texte.
+- N'invente AUCUNE information : utilise seulement les faits de la liste « CE QUI EST SUR LE SITE ».
+
+CE QUI EST SUR LE SITE (faits vérifiés)
+- 9 pages : Accueil, Université, Formation, Parcours, Équipe, Vie étudiante, Journal, Bibliothèque, Parle-nous.
+- Accueil : présente l'actuariat à l'UFHB simplement (les maths et les données pour comprendre et mesurer les risques).
+- Une recherche : on tape un mot et on trouve la bonne page.
+- Université : l'UFHB, son histoire, l'UFR Mathématiques et Informatique, la licence et le master.
+- Formation : la licence, le master, et les prérequis à vérifier avant de candidater.
+- Parcours : le parcours de l'étudiant, des cours à la pratique, avec un simulateur de risque interactif.
+- Vie étudiante : la Junior Entreprise de la filière, les activités.
+- Équipe : le bureau 2026–2027, 13 membres, chacun avec sa fiche (photo, rôle). Rôles : président, vice-président, secrétaire général, trésorerie, informatique, organisation, communication, secrétariat adjoint, trésorière adjointe, organisation adjointe, informatique adjoint, réseaux sociaux, design et visuels.
+- Journal : conférences, annonces, retours en images (ex. une conférence le 19 décembre).
+- Bibliothèque : les documents de la filière à télécharger.
+- GaussIA : l'assistant du site (une IA) qui répond aux questions des visiteurs.
+- Parle-nous : un formulaire pour envoyer une idée ou un message au bureau.
+
+LES 21 PLANS (ce qu'on voit à l'écran → durée → nombre de mots MAXIMUM)
+Rythme de lecture : environ 2,3 mots par seconde. Ne dépasse JAMAIS le nombre de mots indiqué, sinon la voix déborde sur le plan suivant.
+00. Rafale de photos (filière, cours, bureau, journal, docs, vie étudiante) + « EN UN SEUL ENDROIT. » → 7,4 s → 17 mots max
+01. Logo AE-FPA qui claque + « LE NOUVEAU SITE DE L'AE-FPA est en ligne » → 2,3 s → 5 mots max
+02. Le site sur un téléphone, page d'accueil « L'ACTUARIAT À L'UFHB. » → 4,8 s → 11 mots max
+03. Le menu s'ouvre : « 9 PAGES. » → 1,9 s → 4 mots max
+04. Les pages défilent une par une : Université, Formation, Parcours, Équipe, Vie étudiante, Journal, Bibliothèque, Parle-nous → 5,0 s → 11 mots max (tu peux simplement citer les 8 noms dans cet ordre)
+05. Quelqu'un tape dans la recherche : « CHERCHE. TROUVE. » → 2,4 s → 5 mots max
+06. Photo du campus : « ON FAIT LE TOUR ? » → 2,0 s → 4 mots max
+07. Page Université : « L'UFHB, DE PRÈS. » (histoire, UFR, licence, master) → 3,5 s → 8 mots max
+08. Page Formation : « LICENCE. MASTER. PRÉREQUIS » → 3,5 s → 8 mots max
+09. Page Parcours : « DES COURS À LA PRATIQUE. » puis « UN SIMULATEUR DE RISQUE. » → 6,0 s → 13 mots max
+10. Photos de la vie étudiante + logo « JUNIOR ENTREPRISE » → 3,7 s → 8 mots max
+11. Écran noir, suspense, texte tapé « Et derrière ce site… » puis « UNE ÉQUIPE. » → 3,4 s → 7 mots max
+12. Les portraits du bureau s'ouvrent un par un : « L'ÉQUIPE. Bureau 2026–2027 » → 2,2 s → 5 mots max
+13. Compteur « 13 MEMBRES. » → 2,1 s → 4 mots max
+14. Les 13 fiches défilent (photo, nom, rôle), puis une bande avec tous les membres « TOUT LE BUREAU. » → 16,2 s → 35 mots max (présente les rôles et dis que chacun a sa fiche sur le site ; ne cite pas les noms)
+15. « UNE SEULE ÉQUIPE. » → 0,9 s → 3 mots max
+16. Page Journal + affiche « CONFÉRENCE 19 DÉCEMBRE » → 2,2 s → 5 mots max
+17. Page Bibliothèque : « TOUS LES DOCUMENTS. » → 2,2 s → 5 mots max
+18. GaussIA qui répond à une question : « GAUSSIA RÉPOND. l'assistant du site » → 3,5 s → 8 mots max
+19. Formulaire : « UNE IDÉE ? PARLE-NOUS. » → 1,8 s → 4 mots max
+20. Fin : logo, « LE NOUVEAU SITE EST EN LIGNE. », adresse aefpa-site.pages.dev → 3,8 s → 8 mots max (n'épelle pas l'adresse, elle est écrite à l'écran)
+
+RÈGLES DE PRONONCIATION (la voix est générée par une IA, ElevenLabs)
+- Écris les sigles comme ils doivent être lus : « A-E-F-P-A », « U-F-H-B », « U-F-R ».
+- Écris « Gauss-I-A » pour GaussIA.
+- Écris les nombres en lettres : « deux mille vingt-six, deux mille vingt-sept », « treize ».
+- Pas d'émojis, pas de hashtags, pas de didascalies, pas de balises.
+
+FORMAT DE RÉPONSE (obligatoire)
+Exactement 21 lignes numérotées de 00 à 20, une ligne par plan, avec seulement le texte à lire. Rien avant, rien après. Exemple de forme :
+00. …
+01. …
+…
+20. …
