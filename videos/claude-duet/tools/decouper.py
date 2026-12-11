@@ -24,7 +24,17 @@ def norm(m):
 
 x = lire(brut)
 coupes = [0.0]
-if len(idx) > 1:
+if len(sys.argv) > 3:
+    # coupes données (ex. horodatages ElevenLabs) : recalées sur le micro-silence le plus proche (±0,3 s)
+    sd = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(brut), "-af", "silencedetect=n=-40dB:d=0.03", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    st = [float(v) for v in re.findall(r"silence_start: ([0-9.]+)", sd)]
+    en = [float(v) for v in re.findall(r"silence_end: ([0-9.]+)", sd)]
+    mil = [(a + b) / 2 for a, b in zip(st, en)]
+    for tb in [float(v) for v in sys.argv[3].split(",")]:
+        proche = min(mil, key=lambda m: abs(m - tb)) if mil else tb
+        coupes.append(proche if abs(proche - tb) < 0.3 else tb)
+elif len(idx) > 1:
     from faster_whisper import WhisperModel
     m = WhisperModel("small", device="cpu", compute_type="int8")
     x16 = x[::3]
