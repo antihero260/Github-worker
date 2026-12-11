@@ -88,6 +88,7 @@ def bloc(i, lignes, t0, t1, y, fond_="nuit", taille=88, x=80, sortie=True):
              + "".join(f'<span class="l"><span id="{i}-{k}">{l}</span></span>' for k, (l, _) in enumerate(lignes)) + '</div>')
     montre(f"#{i}", t0)
     for k, (_, tk) in enumerate(lignes):
+        j(f'tl.set("#{i}-{k}", {{ yPercent: 110 }}, {r(t0)});')   # cachée derrière son masque jusqu'à son mot
         j(f'tl.fromTo("#{i}-{k}", {{ yPercent: 110 }}, {{ yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }}, {r(tk)});')
         son(tk, "balaie-petit" if k % 2 else "balaie-court", 0.12)
     # le bloc dérive doucement vers le haut (jamais statique)
