@@ -2,3 +2,4 @@ renders/
 .hyperframes/
 node_modules/
 assets/captures/
+assets/voix/reference/*.wav
