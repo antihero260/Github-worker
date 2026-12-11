@@ -154,17 +154,6 @@ H.append('<div id="fond"></div><div id="grille"></div><div class="halo" id="h1">
 j(f'tl.fromTo("#grille", {{ backgroundPosition: "0px 0px" }}, {{ backgroundPosition: "0px 2400px", duration: {DUREE}, ease: "none" }}, 0);')
 j(f'tl.fromTo("#h1", {{ x: 0, y: 0 }}, {{ x: 500, y: 700, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
 j(f'tl.fromTo("#h2", {{ x: 0, y: 0 }}, {{ x: -420, y: -900, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
-# particules qui montent et anneaux qui tournent, tout le long
-import random
-random.seed(7)
-for k in range(26):
-    x, y0, taille = random.randint(20, 1060), random.randint(0, 1920), random.choice([8, 10, 14, 18])
-    per = random.uniform(7, 13)
-    H.append(f'<div class="part" id="pa{k}" style="left:{x}px;top:{y0}px;width:{taille}px;height:{taille}px;opacity:{random.uniform(.25, .7):.2f}"></div>')
-    j(f'tl.fromTo("#pa{k}", {{ y: 0 }}, {{ y: -2100, duration: {r(per)}, ease: "none", repeat: {int(DUREE / per) + 1}, immediateRender: false }}, {r(-random.uniform(0, per) if False else 0)});')
-for k, (d, sens) in enumerate([(1500, 1), (1050, -1)]):
-    H.append(f'<div class="anneau" id="an{k}" style="width:{d}px;height:{d}px;margin:-{d // 2}px 0 0 -{d // 2}px"></div>')
-    j(f'tl.fromTo("#an{k}", {{ rotation: 0 }}, {{ rotation: {sens * 200}, duration: {DUREE}, ease: "none" }}, 0);')
 # respiration caméra : zoom 6–8 % et légère rotation, plan par plan (coupes calées sur la voix)
 CAM = [0, 7.77, 13.4, 14.94, 18.9, 21.36, 23.92, 27.94, 35.14, 38.84, 42.62, b(72), b(78), b(82), b(84), b(92), 61.72, 65.94, 71.1, 74.54, DUREE]
 for k in range(len(CAM) - 1):
