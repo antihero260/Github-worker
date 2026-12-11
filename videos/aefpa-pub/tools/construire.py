@@ -64,14 +64,15 @@ def secousse(sel, t, a=22):
     j(f'tl.fromTo("{sel}", {{ x: -{a} }}, {{ x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }}, {r(t)});')
 
 
-def slam(i, contenu, t0, t1, y, taille=200, entree="zoom", sortie=True):
+def slam(i, contenu, t0, t1, y, taille=200, entree="zoom", sortie=True, respire=True):
     """gros texte Anton qui claque (zoom, chute, gauche/droite, masque)"""
     H.append(f'<div class="mot" id="{i}" style="top:{y}px;font-size:{taille}px">{contenu}</div>')
     dep = {"zoom": "scale: 2.6, filter: 'blur(18px)'", "chute": "y: -260, rotation: -6, filter: 'blur(10px)'",
            "gauche": "x: -900, skewX: 20", "droite": "x: 900, skewX: -20", "bas": "y: 200, rotationX: -80"}[entree]
     j(f'tl.fromTo("#{i}", {{ opacity: 0, {dep} }}, {{ opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", '
       f'duration: 0.26, ease: "power4.out", immediateRender: false }}, {r(t0)});')
-    j(f'tl.to("#{i}", {{ scale: 1.06, duration: {r(max(0.1, t1 - t0 - 0.3))}, ease: "none" }}, {r(t0 + 0.26)});')
+    if respire and t1 - t0 > 0.5:
+        j(f'tl.to("#{i}", {{ scale: 1.06, duration: {r(t1 - t0 - 0.42)}, ease: "none" }}, {r(t0 + 0.27)});')
     if sortie:
         j(f'tl.to("#{i}", {{ opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }}, {r(t1 - 0.14)});')
 
@@ -88,7 +89,7 @@ def mots(i, liste, temps, t1, y, taille=150, cls=""):
 
 def sous(i, texte, t0, t1, y):
     H.append(f'<div class="sous" id="{i}" style="top:{y}px">{texte}</div>')
-    j(f'tl.fromTo("#{i}", {{ opacity: 0, letterSpacing: "0.6em" }}, {{ opacity: 1, letterSpacing: "0.18em", duration: 0.5, ease: "power3.out", immediateRender: false }}, {r(t0)});')
+    j(f'tl.fromTo("#{i}", {{ opacity: 0, scaleX: 1.5 }}, {{ opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }}, {r(t0)});')
     j(f'tl.to("#{i}", {{ opacity: 0, duration: 0.15 }}, {r(t1 - 0.15)});')
 
 
@@ -106,7 +107,8 @@ def telephone(i, clip, t0, t1, m0, y=700, entree="bas", rot=(-14, 10), echelle=(
     dep = {"bas": "y: 1300, rotationX: 40, rotationY: 0", "gauche": "x: -1100, rotationY: 60", "droite": "x: 1100, rotationY: -60",
            "zoom": "scale: 0.3, rotationZ: -25", "face": "scale: 1.8"}[entree]
     j(f'tl.fromTo("#{i}", {{ opacity: 1, {dep} }}, {{ x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: {echelle[0]}, duration: 0.45, ease: "power4.out", immediateRender: false }}, {r(t0)});')
-    j(f'tl.fromTo("#{i}", {{ rotationY: {rot[0]} }}, {{ rotationY: {rot[1]}, scale: {echelle[1]}, duration: {r(t1 - t0)}, ease: "sine.inOut", immediateRender: false }}, {r(t0)});')
+    j(f'tl.fromTo("#{i}", {{ rotationY: {rot[0]} }}, {{ rotationY: {rot[1]}, duration: {r(t1 - t0)}, ease: "sine.inOut", immediateRender: false }}, {r(t0)});')
+    j(f'tl.to("#{i}", {{ scale: {echelle[1]}, duration: {r(t1 - t0 - 0.46)}, ease: "sine.inOut" }}, {r(t0 + 0.46)});')
     j(f'tl.to("#{i}", {{ opacity: 0, duration: 0.01 }}, {r(t1)});')
 
 
@@ -160,7 +162,7 @@ j(f'tl.fromTo("#rayons", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation:
 cache("#rayons", b(16))
 H.append('<img class="logo" id="logo1" src="assets/img/logo.png" style="top:640px">')
 j(f'tl.fromTo("#logo1", {{ opacity: 0, scale: 3, rotation: -30 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }}, {b(12)});')
-j(f'tl.to("#logo1", {{ scale: 1.08, duration: {r(b(16) - b(12) - 0.5)}, ease: "none" }}, {r(b(12) + 0.4)});')
+j(f'tl.to("#logo1", {{ scale: 1.08, duration: {r(b(16) - b(12) - 0.6)}, ease: "none" }}, {r(b(12) + 0.41)});')
 j(f'tl.to("#logo1", {{ opacity: 0, scale: 0.2, duration: 0.18, ease: "power3.in" }}, {r(b(16) - 0.18)});')
 flash(b(12), 1)
 secousse("#sec", b(12), 30)
@@ -249,9 +251,9 @@ for k in range(len(PHRASE)):
         son(t, "touche", 0.22)
 j(f'tl.fromTo("#cur", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3, repeat: 7, yoyo: true, ease: "steps(1)", immediateRender: false }}, {b(72)});')
 j(f'tl.to("#mach", {{ opacity: 0, duration: 0.2 }}, {r(b(75.5))});')
-slam("eq0", "UNE <span class='c'>ÉQUIPE.</span>", b(75.5), b(78), 860, 170, "zoom")
-for k in range(4):
-    j(f'tl.fromTo("#eq0", {{ scale: 1.12 }}, {{ scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }}, {r(b(76 + k * 0.5))});')
+slam("eq0", "UNE <span class='c'>ÉQUIPE.</span>", b(75.5), b(78), 860, 170, "zoom", respire=False)
+for k in range(1, 4):
+    j(f'tl.fromTo("#eq0", {{ scale: 1.12 }}, {{ scale: 1, duration: 0.17, ease: "power2.out", immediateRender: false }}, {r(b(76 + k * 0.5))});')
 son(b(75.5), "battements", 0.5)
 son(b(76.5), "riser-synth", 0.4)
 
