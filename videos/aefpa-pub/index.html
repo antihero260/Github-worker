@@ -10,13 +10,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
 #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
 
-/* décor vivant : dégradé, grille qui dérive, halos */
-#fond { position: absolute; inset: -200px; background: radial-gradient(120% 80% at 50% 20%, #12407A 0%, #0A2547 45%, #061629 100%); }
-#grille { position: absolute; inset: -400px; opacity: 0.16;
-  background-image: linear-gradient(rgba(92, 194, 255, 0.5) 2px, transparent 2px), linear-gradient(90deg, rgba(92, 194, 255, 0.5) 2px, transparent 2px);
-  background-size: 120px 120px; transform: perspective(900px) rotateX(55deg) translateY(300px); transform-origin: 50% 100%; }
-.halo { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: 0.45; }
-#h1 { background: #1E6FD9; left: -300px; top: 100px; } #h2 { background: #5CC2FF; right: -380px; top: 1000px; opacity: 0.28; }
+/* fond bleu uni, rien derrière */
+#fond { position: absolute; inset: -260px; background: linear-gradient(180deg, #0B2A50 0%, #081F3D 100%); }
 
 /* médias plein cadre */
 .plein { position: absolute; inset: -180px; overflow: hidden; opacity: 0; }
@@ -26,7 +21,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* téléphone */
 .tel { position: absolute; left: 50%; width: 600px; height: 1067px; margin-left: -300px; border-radius: 74px; background: #05080F; padding: 18px;
-  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6), 0 0 120px rgba(92, 194, 255, 0.25); opacity: 0; transform-style: preserve-3d; }
+  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6); opacity: 0; transform-style: preserve-3d; }
 .tel .ecran { position: relative; width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #F7F7F7; }
 .tel video, .tel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tel .encoche { position: absolute; top: 18px; left: 50%; width: 150px; height: 40px; margin-left: -75px; border-radius: 22px; background: #05080F; z-index: 3; }
@@ -47,9 +42,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* logo */
 .logo { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; opacity: 0;
-  filter: drop-shadow(0 0 60px rgba(92, 194, 255, 0.6)); border-radius: 50%; }
-.rayons { position: absolute; left: 50%; top: 50%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; opacity: 0;
-  background: repeating-conic-gradient(from 0deg, rgba(92, 194, 255, 0.16) 0deg 6deg, transparent 6deg 18deg); border-radius: 50%; }
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45)); border-radius: 50%; }
 
 /* membres */
 .membre { position: absolute; inset: 0; opacity: 0; }
@@ -120,10 +113,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .msg.d { background: #1E6FD9; margin-left: auto; border-bottom-right-radius: 6px; }
 .msg.d b { color: #CFEAFF; }
 .bulle-compte { position: absolute; right: 120px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
-/* courbe du risque */
-.courbe { position: absolute; left: 0; top: 760px; width: 1080px; height: 700px; opacity: 0; }
-.courbe path { fill: none; stroke: var(--ciel); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 18px rgba(92, 194, 255, 0.8)); }
-.courbe .zone { fill: rgba(92, 194, 255, 0.12); stroke: none; filter: none; }
 /* caméra : panoramique filé, suivi, coups de zoom */
 #fouet, #suivi, #punch { position: absolute; inset: 0; transform-origin: 50% 50%; }
 /* révélation par masque des titres */
@@ -133,11 +122,15 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .brillance { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; z-index: 2; }
 .brillance div { position: absolute; top: -100px; left: 160px; width: 160px; height: 720px; transform: rotate(20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); }
+
+/* vraies captures du site */
+.capture { position: absolute; opacity: 0; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5); transform-origin: 50% 50%; }
+.capture img { display: block; width: 100%; height: auto; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="81.34" data-width="1080" data-height="1920">
 <div id="cam"><div id="fouet"><div id="suivi"><div id="punch"><div id="sec">
-<div id="fond"></div><div id="grille"></div><div class="halo" id="h1"></div><div class="halo" id="h2"></div>
+<div id="fond"></div>
 <div class="plein" id="hk0"><img src="assets/img/formation-10.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="plein" id="hk1"><img src="assets/img/campus.jpg" style="object-position:62% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="plein" id="hk2"><img src="assets/img/journal-19.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
@@ -150,8 +143,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="mot" id="hm3" style="top:820px;font-size:130px"><span class="ml"><span class="mli" id="hm3-l0">OÙ L'ON APPREND</span></span></div>
 <div class="mot" id="hm4" style="top:820px;font-size:130px">À DES <span class='c'>QUESTIONS</span></div>
 <div class="mot" id="hm5" style="top:820px;font-size:150px">SANS <span class='boite'>RÉPONSE.</span></div>
-<div class="rayons" id="rayons"></div>
-<svg class="courbe" id="courbe" viewBox="0 0 1080 700"><path class="zone" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40 L1080,700 L0,700 Z"/><path id="trait" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40" stroke-dasharray="1500" stroke-dashoffset="1500"/></svg>
+<div class="capture" id="simu" style="left:200px;top:760px;width:680px"><img src="assets/img/r-simulateur.jpg"></div>
 <div class="mot" id="b1" style="top:260px;font-size:120px"><span class="ml"><span class="mli" id="b1-l0">COMBIEN DE</span></span></div>
 <div class="mot" id="b2" style="top:410px;font-size:190px"><span class='boite'>SINISTRES ?</span></div>
 <div class="mot" id="b3" style="top:240px;font-size:110px"><span class="ml"><span class="mli" id="b3-l0">COMMENT PRÉVOIR</span></span></div>
@@ -181,7 +173,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="mot" id="f1" style="top:220px;font-size:100px"><span class="ml"><span class="mli" id="f1-l0">RETROUVER</span></span><br><span class="ml"><span class="mli" id="f1-l1"><span class='c'>TOUT ÇA ?</span></span></span></div>
 <div class="mot" id="f2" style="top:200px;font-size:120px">DANS QUEL<br><span class='boite'>GROUPE ?</span></div>
 <div class="mot" id="g0" style="top:820px;font-size:110px"><span class="ml"><span class="mli" id="g0-l0">C'EST POUR ÇA…</span></span></div>
-<div class="rayons" id="rayons1"></div>
 <img class="logo" id="logo1" src="assets/img/logo.png" style="top:520px">
 <div class="brillance" id="logo1b" style="top:520px"><div id="logo1r"></div></div>
 <div class="mot" id="g1" style="top:1150px;font-size:120px"><span class="ml"><span class="mli" id="g1-l0">LE NOUVEAU SITE</span></span><br><span class="ml"><span class="mli" id="g1-l1">DE L'<span class='c'>AE–FPA</span></span></span></div>
@@ -241,14 +232,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="plein" id="k2i"><img src="assets/img/journal-20.jpg" style="object-position:50% 50%"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="mot" id="k1" style="top:780px;font-size:120px"><span class="ml"><span class="mli" id="k1-l0">TU DÉCOUVRES</span></span><br><span class="ml"><span class="mli" id="k1-l1"><span class='c'>L'ACTUARIAT ?</span></span></span></div>
 <div class="mot" id="k2" style="top:780px;font-size:110px"><span class="ml"><span class="mli" id="k2-l0">TU ES DÉJÀ</span></span><br><span class="ml"><span class="mli" id="k2-l1"><span class='c'>DANS LA FILIÈRE ?</span></span></span></div>
-<div class="rayons" id="rayons2"></div>
-<img class="logo" id="logo2" src="assets/img/logo.png" style="top:300px">
-<div class="brillance" id="logo2b" style="top:300px"><div id="logo2r"></div></div>
+<div class="capture" id="fe" style="left:80px;top:150px;width:920px;border-radius:30px"><img src="assets/img/r-entete.jpg"></div>
+<div class="capture" id="ft" style="left:100px;top:330px;width:880px;border-radius:30px"><img src="assets/img/r-titre.jpg"></div>
 <div class="mot" id="fin1" style="top:880px;font-size:140px"><span class="ml"><span class="mli" id="fin1-l0">LE SITE</span></span><br><span class="ml"><span class="mli" id="fin1-l1"><span class='c'>EST OUVERT.</span></span></span></div>
 <div class="url" id="url" style="top:1200px"><span>aefpa-site.pages.dev</span></div>
 <div class="mot" id="fin3" style="top:1380px;font-size:76px"><span class="ml"><span class="mli" id="fin3-l0">VIENS VOIR CE QU'ON</span></span><br><span class="ml"><span class="mli" id="fin3-l1"><span class='c'>Y CONSTRUIT.</span></span></span></div>
-<div class="sous" id="fin2" style="top:1600px">AE-FPA · UFHB · Cocody, Abidjan</div>
-<div class="barre" id="barre" style="top:1700px;width:1080px"></div>
+<div class="capture" id="fg" style="left:600px;top:1570px;width:376px;border-radius:46px;box-shadow:none"><img src="assets/img/r-gaussia.jpg"></div>
+<div class="capture" id="fn" style="left:100px;top:1690px;width:880px;border-radius:34px"><img src="assets/img/r-nav.jpg"></div>
 <div class="st" id="st0_0"><span>À Cocody, à l&#x27;Université Félix</span></div>
 <div class="st" id="st0_1"><span>Houphouët-Boigny,</span></div>
 <div class="st" id="st0_2"><span>il y a une filière où l&#x27;on</span></div>
@@ -406,14 +396,14 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <audio id="s101" src="assets/sfx/swoosh-court.mp3" data-start="72.62" data-duration="1.28" data-volume="0.224" data-track-index="43"></audio>
 <audio id="s102" src="assets/sfx/zoom-expand.mp3" data-start="74.42" data-duration="0.679" data-volume="0.304" data-track-index="44"></audio>
 <audio id="s103" src="assets/sfx/impact-futur.mp3" data-start="74.54" data-duration="2.795" data-volume="0.36" data-track-index="45"></audio>
-<audio id="s104" src="assets/sfx/cloche-succes.mp3" data-start="75.2" data-duration="2.429" data-volume="0.32" data-track-index="46"></audio>
-<audio id="s105" src="assets/sfx/impact-basse.mp3" data-start="75.62" data-duration="1.149" data-volume="0.28" data-track-index="47"></audio>
+<audio id="s104" src="assets/sfx/swoosh-court.mp3" data-start="74.74" data-duration="1.28" data-volume="0.224" data-track-index="46"></audio>
+<audio id="s105" src="assets/sfx/cloche-succes.mp3" data-start="75.2" data-duration="2.429" data-volume="0.32" data-track-index="47"></audio>
+<audio id="s106" src="assets/sfx/impact-basse.mp3" data-start="75.62" data-duration="1.149" data-volume="0.28" data-track-index="48"></audio>
+<audio id="s107" src="assets/sfx/swoosh-monte.mp3" data-start="76.9" data-duration="1.071" data-volume="0.224" data-track-index="49"></audio>
+<audio id="s108" src="assets/sfx/pop-click.mp3" data-start="77.3" data-duration="1.202" data-volume="0.24" data-track-index="50"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#grille", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 2400px", duration: 81.34, ease: "none" }, 0);
-tl.fromTo("#h1", { x: 0, y: 0 }, { x: 500, y: 700, duration: 81.34, ease: "sine.inOut" }, 0);
-tl.fromTo("#h2", { x: 0, y: 0 }, { x: -420, y: -900, duration: 81.34, ease: "sine.inOut" }, 0);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 7.77, ease: "sine.inOut", immediateRender: false }, 0);
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 5.63, ease: "sine.inOut", immediateRender: false }, 7.77);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 1.54, ease: "sine.inOut", immediateRender: false }, 13.4);
@@ -483,11 +473,10 @@ tl.to("#hm5", { scale: 1.06, duration: 1.293, ease: "none" }, 6.33);
 tl.to("#hm5", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 7.633);
 tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 7.773);
 tl.fromTo("#sec", { x: -30 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 7.773);
-tl.fromTo("#rayons", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 40, duration: 5.627, ease: "none", immediateRender: false }, 7.773);
-tl.set("#rayons", { opacity: 0 }, 13.4);
-tl.set("#courbe", { opacity: 1 }, 7.773);
-tl.set("#courbe", { opacity: 0 }, 13.4);
-tl.fromTo("#trait", { strokeDashoffset: 1500 }, { strokeDashoffset: 0, duration: 5.527, ease: "power1.inOut", immediateRender: false }, 7.773);
+tl.fromTo("#simu", { opacity: 0, y: 1100, rotationX: 35, rotation: -4 }, { opacity: 1, y: 0, rotationX: 0, rotation: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 7.773);
+tl.to("#simu", { scale: 1.05, y: 10, duration: 5.077, ease: "sine.inOut" }, 8.323);
+tl.fromTo("#simu", { rotation: 0 }, { rotation: 3, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 11.06);
+tl.to("#simu", { opacity: 0, scale: 1.4, filter: "blur(14px)", duration: 0.2, ease: "power2.in" }, 13.2);
 tl.set("#b1", { opacity: 1 }, 8.36);
 tl.fromTo("#b1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 8.36);
 tl.to("#b1-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 10.76);
@@ -636,8 +625,6 @@ tl.fromTo("#g0-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "pow
 tl.to("#g0-l0", { yPercent: -115, duration: 0.2, ease: "power3.in" }, 36.56);
 tl.fromTo("#g0", { scale: 1 }, { scale: 1.05, duration: 1.56, ease: "none", immediateRender: false }, 35.2);
 tl.set("#g0", { opacity: 0 }, 36.76);
-tl.fromTo("#rayons1", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 2.08, ease: "none", immediateRender: false }, 36.76);
-tl.set("#rayons1", { opacity: 0 }, 38.84);
 tl.set("#logo1b", { opacity: 1 }, 36.76);
 tl.fromTo("#logo1r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 37.31);
 tl.fromTo("#logo1", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 36.76);
@@ -1047,11 +1034,9 @@ tl.fromTo("#fouet", { scale: 1.22 }, { scale: 1, duration: 0.36, ease: "power3.o
 tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, 74.41);
 tl.fromTo("#cam", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 74.54);
 tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 74.54);
-tl.fromTo("#rayons2", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 6.8, ease: "none", immediateRender: false }, 74.54);
-tl.set("#logo2b", { opacity: 1 }, 74.54);
-tl.fromTo("#logo2r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 75.09);
-tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 74.54);
-tl.to("#logo2", { scale: 1.06, duration: 6.3, ease: "sine.inOut" }, 75.04);
+tl.fromTo("#fe", { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, 74.54);
+tl.fromTo("#ft", { opacity: 0, y: 140, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out", immediateRender: false }, 74.74);
+tl.to("#ft", { scale: 1.04, duration: 6.1, ease: "sine.inOut" }, 75.24);
 tl.set("#fin1", { opacity: 1 }, 74.6);
 tl.fromTo("#fin1-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 74.6);
 tl.fromTo("#fin1-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 74.69);
@@ -1061,9 +1046,8 @@ tl.set("#fin3", { opacity: 1 }, 75.62);
 tl.fromTo("#fin3-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 75.62);
 tl.fromTo("#fin3-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: "power4.out", immediateRender: false }, 75.71);
 tl.fromTo("#fin3", { scale: 1 }, { scale: 1.05, duration: 6.72, ease: "none", immediateRender: false }, 75.62);
-tl.fromTo("#fin2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 77.2);
-tl.to("#fin2", { opacity: 0, duration: 0.15 }, 82.19);
-tl.fromTo("#barre", { scaleX: 0 }, { scaleX: 1, duration: 6.14, ease: "none", immediateRender: false }, 75.2);
+tl.fromTo("#fn", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, 76.9);
+tl.fromTo("#fg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, 77.3);
 tl.fromTo("#st0_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 0.2);
 tl.to("#st0_0", { opacity: 0, duration: 0.06 }, 1.656);
 tl.fromTo("#st0_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 1.726);
@@ -1182,7 +1166,7 @@ tl.fromTo("#suivi", { scale: 1, x: 0, y: 0, rotation: 0 }, { scale: 1.09, x: -70
 tl.fromTo("#suivi", { scale: 1.06, x: 0, y: 50, rotation: 0 }, { scale: 1.08, x: 0, y: -10, rotation: 0, duration: 4.22, ease: "sine.inOut", immediateRender: false }, 61.72);
 tl.fromTo("#suivi", { scale: 1, x: 0, y: 20, rotation: 0 }, { scale: 1.09, x: 0, y: -20, rotation: 0, duration: 5.16, ease: "sine.inOut", immediateRender: false }, 65.94);
 tl.fromTo("#suivi", { scale: 1.05, x: 60, y: 0, rotation: 0 }, { scale: 1.15, x: -60, y: 0, rotation: 0, duration: 3.44, ease: "sine.inOut", immediateRender: false }, 71.1);
-tl.fromTo("#suivi", { scale: 1.25, x: 0, y: 0, rotation: 0 }, { scale: 1, x: 0, y: 0, rotation: 0, duration: 6.8, ease: "power3.out", immediateRender: false }, 74.54);
+tl.fromTo("#suivi", { scale: 1.12, x: 0, y: 0, rotation: 0 }, { scale: 1, x: 0, y: 0, rotation: 0, duration: 6.8, ease: "power3.out", immediateRender: false }, 74.54);
 tl.fromTo("#punch", { scale: 1.12 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, 0);
 tl.fromTo("#punch", { scale: 1.12 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, 1.28);
 tl.fromTo("#punch", { scale: 1.12 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, 3.6);

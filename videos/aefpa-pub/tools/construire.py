@@ -166,10 +166,7 @@ def suivi(t0, t1, de, a, ease="sine.inOut"):
 
 
 # ------------------------------------------------------------------ décor + caméra qui respire tout le temps
-H.append('<div id="fond"></div><div id="grille"></div><div class="halo" id="h1"></div><div class="halo" id="h2"></div>')
-j(f'tl.fromTo("#grille", {{ backgroundPosition: "0px 0px" }}, {{ backgroundPosition: "0px 2400px", duration: {DUREE}, ease: "none" }}, 0);')
-j(f'tl.fromTo("#h1", {{ x: 0, y: 0 }}, {{ x: 500, y: 700, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
-j(f'tl.fromTo("#h2", {{ x: 0, y: 0 }}, {{ x: -420, y: -900, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
+H.append('<div id="fond"></div>')
 # respiration caméra : zoom 6–8 % et légère rotation, plan par plan (coupes calées sur la voix)
 CAM = [0, 7.77, 13.4, 14.94, 18.9, 21.36, 23.92, 27.94, 35.14, 38.84, 42.62, b(72), b(78), b(82), b(84), b(92), 61.72, 65.94, 71.1, 74.54, DUREE]
 for k in range(len(CAM) - 1):
@@ -198,13 +195,12 @@ son(b(10), "riser-trailer", 0.45)
 # ================================================================== B. 1er DROP (7,77–13,4) : sinistres, retraite
 flash(b(12), 1); secousse("#sec", b(12), 30)
 son(b(12), "impact-futur", 0.5); son(b(12), "zoom-impact", 0.35)
-H.append('<div class="rayons" id="rayons"></div>')
-j(f'tl.fromTo("#rayons", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 40, duration: {r(13.4 - b(12))}, ease: "none", immediateRender: false }}, {b(12)});')
-cache("#rayons", 13.4)
-H.append('<svg class="courbe" id="courbe" viewBox="0 0 1080 700"><path class="zone" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40 L1080,700 L0,700 Z"/>'
-         '<path id="trait" d="M0,620 C180,600 260,380 420,420 C560,455 600,160 760,190 C880,212 940,80 1080,40" stroke-dasharray="1500" stroke-dashoffset="1500"/></svg>')
-montre("#courbe", b(12)); cache("#courbe", 13.4)
-j(f'tl.fromTo("#trait", {{ strokeDashoffset: 1500 }}, {{ strokeDashoffset: 0, duration: {r(13.3 - b(12))}, ease: "power1.inOut", immediateRender: false }}, {b(12)});')
+# le vrai « Banc d'essai » du site (sinistres attendus) : il monte, puis la caméra pousse sur le résultat
+H.append('<div class="capture" id="simu" style="left:200px;top:760px;width:680px"><img src="assets/img/r-simulateur.jpg"></div>')
+j(f'tl.fromTo("#simu", {{ opacity: 0, y: 1100, rotationX: 35, rotation: -4 }}, {{ opacity: 1, y: 0, rotationX: 0, rotation: 0, duration: 0.55, ease: "power4.out", immediateRender: false }}, {b(12)});')
+j(f'tl.to("#simu", {{ scale: 1.05, y: 10, duration: {r(13.4 - b(12) - 0.55)}, ease: "sine.inOut" }}, {r(b(12) + 0.55)});')
+j('tl.fromTo("#simu", { rotation: 0 }, { rotation: 3, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 11.06);')
+j('tl.to("#simu", { opacity: 0, scale: 1.4, filter: "blur(14px)", duration: 0.2, ease: "power2.in" }, 13.2);')
 slam("b1", "COMBIEN DE", 8.36, 10.96, 260, 120, "masque")
 slam("b2", "<span class='boite'>SINISTRES ?</span>", 8.74, 10.96, 410, 190, "zoom")
 secousse("#sec", 8.74, 20); son(8.74, "impact-tambour", 0.42)
@@ -272,9 +268,6 @@ cache("#cpt99", 35.14)
 # ================================================================== G. « C'est pour ça que nous avons créé le site » (35,14–42,62)
 transition(35.14, "souffle-cine")
 slam("g0", "C'EST POUR ÇA…", 35.2, 36.76, 820, 110, "masque")
-H.append('<div class="rayons" id="rayons1"></div>')
-j(f'tl.fromTo("#rayons1", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(38.84 - 36.76)}, ease: "none", immediateRender: false }}, 36.76);')
-cache("#rayons1", 38.84)
 H.append('<img class="logo" id="logo1" src="assets/img/logo.png" style="top:520px">')
 H.append('<div class="brillance" id="logo1b" style="top:520px"><div id="logo1r"></div></div>')
 j('tl.set("#logo1b", { opacity: 1 }, 36.76);'); j('tl.fromTo("#logo1r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 37.31);')
@@ -445,26 +438,28 @@ flash(72.62, 0.35); son(72.62, "swoosh-court", 0.28)
 # ================================================================== FIN (74,54 → fin) : « le site est ouvert. Viens voir ce qu'on y construit. »
 transition(74.54, "zoom-expand")
 flash(74.54, 0.8)
-H.append('<div class="rayons" id="rayons2"></div>')
-j(f'tl.fromTo("#rayons2", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 30, duration: {r(DUREE - 74.54)}, ease: "none", immediateRender: false }}, 74.54);')
-H.append('<img class="logo" id="logo2" src="assets/img/logo.png" style="top:300px">')
-H.append('<div class="brillance" id="logo2b" style="top:300px"><div id="logo2r"></div></div>')
-j('tl.set("#logo2b", { opacity: 1 }, 74.54);'); j('tl.fromTo("#logo2r", { x: -700 }, { x: 700, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 75.09);')
-j('tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 74.54);')
-j(f'tl.to("#logo2", {{ scale: 1.06, duration: {r(DUREE - 74.54 - 0.5)}, ease: "sine.inOut" }}, 75.04);')
+# vrais éléments du site : sa barre du haut, son titre d'accueil, puis sa navigation et le bouton GaussIA
+H.append('<div class="capture" id="fe" style="left:80px;top:150px;width:920px;border-radius:30px"><img src="assets/img/r-entete.jpg"></div>')
+H.append('<div class="capture" id="ft" style="left:100px;top:330px;width:880px;border-radius:30px"><img src="assets/img/r-titre.jpg"></div>')
+j('tl.fromTo("#fe", { opacity: 0, y: -320 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, 74.54);')
+j('tl.fromTo("#ft", { opacity: 0, y: 140, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power4.out", immediateRender: false }, 74.74);')
+j(f'tl.to("#ft", {{ scale: 1.04, duration: {r(DUREE - 75.24)}, ease: "sine.inOut" }}, 75.24);')
+son(74.74, "swoosh-court", 0.28)
 slam("fin1", "LE SITE<br><span class='c'>EST OUVERT.</span>", 74.6, DUREE + 1, 880, 140, "masque", sortie=False)
 H.append('<div class="url" id="url" style="top:1200px"><span>aefpa-site.pages.dev</span></div>')
 j('tl.fromTo("#url", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 75.2);')
 slam("fin3", "VIENS VOIR CE QU'ON<br><span class='c'>Y CONSTRUIT.</span>", 75.62, DUREE + 1, 1380, 76, "masque", sortie=False)
-sous("fin2", "AE-FPA · UFHB · Cocody, Abidjan", 77.2, DUREE + 1, 1600)
+H.append('<div class="capture" id="fg" style="left:600px;top:1570px;width:376px;border-radius:46px;box-shadow:none"><img src="assets/img/r-gaussia.jpg"></div>')
+H.append('<div class="capture" id="fn" style="left:100px;top:1690px;width:880px;border-radius:34px"><img src="assets/img/r-nav.jpg"></div>')
+j('tl.fromTo("#fn", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, 76.9);')
+j('tl.fromTo("#fg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, 77.3);')
+son(76.9, "swoosh-monte", 0.28); son(77.3, "pop-click", 0.3)
 son(74.54, "impact-futur", 0.45); son(75.2, "cloche-succes", 0.4); son(75.62, "impact-basse", 0.35)
-H.append('<div class="barre" id="barre" style="top:1700px;width:1080px"></div>')
-j(f'tl.fromTo("#barre", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {r(DUREE - 75.2)}, ease: "none", immediateRender: false }}, 75.2);')
 
 # ------------------------------------------------------------------ plan de caméra : elle suit l'action (échelle, x, y, rotation)
 N = (1, 0, 0, 0)
 for seg in [(0, 1.28, N, (1.08, 0, 0, 0)), (1.28, 3.6, N, (1.1, -40, 0, 0)), (3.6, 7.77, (1, -30, 0, 0), (1.08, 40, 0, 0)),
-            (7.77, 13.4, (1.02, 30, 0, 0), (1.1, -60, 40, -1)),          # suit la courbe qui monte vers la droite
+            (7.77, 13.4, (1.02, 30, 0, 0), (1.1, -60, 40, -1)),          # suit le simulateur qui monte
             (13.4, 14.94, N, (1.1, 0, 0, 0)), (14.94, 18.9, (1, 0, 40, 0), (1.08, 0, -20, 0)),
             (18.9, 21.36, (1.03, 60, 20, 0), (1.09, -40, 0, 0)), (21.36, 23.92, (1.14, 0, -40, 0), N),
             (23.92, 27.94, (1.06, -90, 0, 0), (1.06, 90, 0, 0)),                # travelling sur les trois photos
@@ -476,7 +471,7 @@ for seg in [(0, 1.28, N, (1.08, 0, 0, 0)), (1.28, 3.6, N, (1.1, -40, 0, 0)), (3.
             (b(82), b(84), N, (1.08, 0, -10, 0)), (b(84), b(92), (1.06, 60, 0, -1.5), (1.12, -60, 0, 1.5)),   # suit la bande
             (b(92), 61.72, N, (1.09, -70, 20, 0)),                               # va vers la photo du Lundi au bureau
             (61.72, 65.94, (1.06, 0, 50, 0), (1.08, 0, -10, 0)), (65.94, 71.1, (1, 0, 20, 0), (1.09, 0, -20, 0)),
-            (71.1, 74.54, (1.05, 60, 0, 0), (1.15, -60, 0, 0)), (74.54, DUREE, (1.25, 0, 0, 0), N, "power3.out")]:
+            (71.1, 74.54, (1.05, 60, 0, 0), (1.15, -60, 0, 0)), (74.54, DUREE, (1.12, 0, 0, 0), N, "power3.out")]:
     suivi(*seg)
 for t in [8.74, 12.1, 12.64, 14.18, 16.74, 22.92, 24.5, 25.5, 26.6, 28.7, 33.06, 36.76, 37.3, b(78), b(82) + 0.75,
           b(85), b(89), 59.72, 61.06, 63.0, 64.9, 68.8, 72.62, 75.2] + [42.62 + k * PD for k in range(8)]:

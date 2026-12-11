@@ -6,13 +6,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
 #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
 
-/* décor vivant : dégradé, grille qui dérive, halos */
-#fond { position: absolute; inset: -200px; background: radial-gradient(120% 80% at 50% 20%, #12407A 0%, #0A2547 45%, #061629 100%); }
-#grille { position: absolute; inset: -400px; opacity: 0.16;
-  background-image: linear-gradient(rgba(92, 194, 255, 0.5) 2px, transparent 2px), linear-gradient(90deg, rgba(92, 194, 255, 0.5) 2px, transparent 2px);
-  background-size: 120px 120px; transform: perspective(900px) rotateX(55deg) translateY(300px); transform-origin: 50% 100%; }
-.halo { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: 0.45; }
-#h1 { background: #1E6FD9; left: -300px; top: 100px; } #h2 { background: #5CC2FF; right: -380px; top: 1000px; opacity: 0.28; }
+/* fond bleu uni, rien derrière */
+#fond { position: absolute; inset: -260px; background: linear-gradient(180deg, #0B2A50 0%, #081F3D 100%); }
 
 /* médias plein cadre */
 .plein { position: absolute; inset: -180px; overflow: hidden; opacity: 0; }
@@ -22,7 +17,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* téléphone */
 .tel { position: absolute; left: 50%; width: 600px; height: 1067px; margin-left: -300px; border-radius: 74px; background: #05080F; padding: 18px;
-  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6), 0 0 120px rgba(92, 194, 255, 0.25); opacity: 0; transform-style: preserve-3d; }
+  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6); opacity: 0; transform-style: preserve-3d; }
 .tel .ecran { position: relative; width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #F7F7F7; }
 .tel video, .tel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tel .encoche { position: absolute; top: 18px; left: 50%; width: 150px; height: 40px; margin-left: -75px; border-radius: 22px; background: #05080F; z-index: 3; }
@@ -43,9 +38,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* logo */
 .logo { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; opacity: 0;
-  filter: drop-shadow(0 0 60px rgba(92, 194, 255, 0.6)); border-radius: 50%; }
-.rayons { position: absolute; left: 50%; top: 50%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; opacity: 0;
-  background: repeating-conic-gradient(from 0deg, rgba(92, 194, 255, 0.16) 0deg 6deg, transparent 6deg 18deg); border-radius: 50%; }
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45)); border-radius: 50%; }
 
 /* membres */
 .membre { position: absolute; inset: 0; opacity: 0; }
@@ -116,10 +109,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .msg.d { background: #1E6FD9; margin-left: auto; border-bottom-right-radius: 6px; }
 .msg.d b { color: #CFEAFF; }
 .bulle-compte { position: absolute; right: 120px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
-/* courbe du risque */
-.courbe { position: absolute; left: 0; top: 760px; width: 1080px; height: 700px; opacity: 0; }
-.courbe path { fill: none; stroke: var(--ciel); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 18px rgba(92, 194, 255, 0.8)); }
-.courbe .zone { fill: rgba(92, 194, 255, 0.12); stroke: none; filter: none; }
 /* caméra : panoramique filé, suivi, coups de zoom */
 #fouet, #suivi, #punch { position: absolute; inset: 0; transform-origin: 50% 50%; }
 /* révélation par masque des titres */
@@ -129,3 +118,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .brillance { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; z-index: 2; }
 .brillance div { position: absolute; top: -100px; left: 160px; width: 160px; height: 720px; transform: rotate(20deg);
   background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); }
+
+/* vraies captures du site */
+.capture { position: absolute; opacity: 0; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5); transform-origin: 50% 50%; }
+.capture img { display: block; width: 100%; height: auto; }
