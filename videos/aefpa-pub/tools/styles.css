@@ -53,7 +53,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .membre .cadre { position: absolute; left: 140px; top: 330px; width: 800px; height: 960px; border-radius: 46px; overflow: hidden;
   box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(92, 194, 255, 0.85); }
 .membre .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-.membre .num { position: absolute; right: 150px; top: 250px; font-family: "Anton"; font-size: 64px; color: var(--ciel); }
+.membre .num { position: absolute; right: 150px; top: 250px; font-family: "Anton"; font-size: 64px; color: #A8E1FF; text-shadow: 0 4px 18px rgba(0,0,0,0.8); }
 .membre .nom { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; font-family: "Anton"; text-transform: uppercase;
   font-size: 96px; line-height: 0.98; color: #fff; text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
 .membre .role { position: absolute; left: 0; right: 0; text-align: center; }
@@ -87,8 +87,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.85), 0 30px 60px rgba(0, 0, 0, 0.5); background: #0A2547; }
 .carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 14px 18px; text-align: center; background: linear-gradient(180deg, rgba(6,22,41,0) 0%, rgba(6,22,41,0.92) 55%); }
-.carte .n { display: block; font-family: "Anton"; text-transform: uppercase; font-size: 36px; line-height: 1.05; color: #fff; white-space: normal; }
-.carte .r { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 30px; background: var(--bleu); font-weight: 800; font-size: 19px; letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; }
+.carte .n { display: block; font-family: "Anton"; text-transform: uppercase; font-size: 38px; line-height: 1.2; color: #fff; white-space: nowrap; margin-bottom: 10px; }
+.carte .r { display: inline-block; padding: 6px 16px; border-radius: 30px; background: var(--bleu); font-weight: 800; font-size: 22px; line-height: 1.25; letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; }
 .defile .voile { position: absolute; inset: 0; background: radial-gradient(60% 22% at 50% 50%, rgba(6,22,41,0.85) 0%, rgba(6,22,41,0) 100%); }
 
 /* motion design : volets de transition, particules, anneaux, gros numéro, reflet */

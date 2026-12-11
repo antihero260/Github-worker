@@ -358,7 +358,7 @@ for k, mb in enumerate(MEMBRES):
 T0, T1 = b(106), b(114)
 def carte(mb):
     mots_nom = mb["nom"].split()
-    court = " ".join(mots_nom[:2]) if len(" ".join(mots_nom[:2])) < 20 else mots_nom[0]
+    court = " ".join(mots_nom[:2]) if len(" ".join(mots_nom[:2])) <= 14 else mots_nom[0]
     return (f'<div class="carte"><img src="{mb["photo"]}"><div class="bas"><span class="n">{html.escape(court)}</span>'
             f'<span class="r">{html.escape(mb["role"])}</span></div></div>')
 RANGS = []
