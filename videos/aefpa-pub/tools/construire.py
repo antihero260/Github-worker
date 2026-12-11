@@ -260,9 +260,13 @@ son(b(76.5), "riser-synth", 0.4)
 # ================================================================== 5. 2e DROP (b78–b128) : L'ÉQUIPE, les 13 membres, puis le reste du site
 flash(b(78), 1); secousse("#sec", b(78), 34)
 son(b(78), "impact-futur", 0.55); son(b(78), "tonnerre-transition", 0.4)
-plein_img("eqf", "assets/img/journal-15.jpg", b(78), b(82), zoom=(1.4, 1.1))
-slam("eq1", "L'ÉQUIPE.", b(78), b(82), 700, 250, "zoom")
-sous("eq2", "Bureau 2026–2027", b(79), b(82), 1000)
+# pas de photo de groupe du bureau : l'orbite des 13 portraits, telle qu'elle est sur le site
+H.append('<img class="logo" id="orb" src="assets/img/orbite.jpg" style="top:720px;width:1000px;height:1000px;margin-left:-500px;filter:drop-shadow(0 0 80px rgba(92,194,255,.45))">')
+j(f'tl.fromTo("#orb", {{ opacity: 0, scale: 0.3, rotation: -90 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "power4.out", immediateRender: false }}, {b(78)});')
+j(f'tl.to("#orb", {{ rotation: 12, scale: 1.08, duration: {r(b(82) - b(78) - 0.5)}, ease: "none" }}, {r(b(78) + 0.5)});')
+cache("#orb", b(82))
+slam("eq1", "L'ÉQUIPE.", b(78), b(82), 250, 230, "zoom")
+sous("eq2", "Bureau 2026–2027", b(79), b(82), 520)
 
 transition(b(82), "zoom-swipe")
 telephone("t7", "c07-equipe", b(82), b(86), 3.4, y=720, entree="zoom", rot=(-12, 12))

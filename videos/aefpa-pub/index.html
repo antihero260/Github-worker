@@ -164,9 +164,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="noir" id="noir1"></div>
 <div class="machine" id="mach" style="top:880px"><b id="ml0">E</b><b id="ml1">t</b><b id="ml2">&nbsp;</b><b id="ml3">d</b><b id="ml4">e</b><b id="ml5">r</b><b id="ml6">r</b><b id="ml7">i</b><b id="ml8">è</b><b id="ml9">r</b><b id="ml10">e</b><b id="ml11">&nbsp;</b><b id="ml12">c</b><b id="ml13">e</b><b id="ml14">&nbsp;</b><b id="ml15">s</b><b id="ml16">i</b><b id="ml17">t</b><b id="ml18">e</b><b id="ml19">…</b><span class="curseur" id="cur"></span></div>
 <div class="mot" id="eq0" style="top:860px;font-size:170px">UNE <span class='c'>ÉQUIPE.</span></div>
-<div class="plein" id="eqf"><img src="assets/img/journal-15.jpg"><div class="bleu"></div><div class="teinte"></div></div>
-<div class="mot" id="eq1" style="top:700px;font-size:250px">L'ÉQUIPE.</div>
-<div class="sous" id="eq2" style="top:1000px">Bureau 2026–2027</div>
+<img class="logo" id="orb" src="assets/img/orbite.jpg" style="top:720px;width:1000px;height:1000px;margin-left:-500px;filter:drop-shadow(0 0 80px rgba(92,194,255,.45))">
+<div class="mot" id="eq1" style="top:250px;font-size:230px">L'ÉQUIPE.</div>
+<div class="sous" id="eq2" style="top:520px">Bureau 2026–2027</div>
 <div class="tel" id="t7" style="top:720px"><div class="ecran"><video id="t7-v" class="" src="assets/captures/c07-equipe.mp4" data-start="52.046" data-duration="2.53" data-media-start="3.4" data-track-index="21" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
 <div class="mot " id="a9" style="top:260px;font-size:180px"><span class="w" id="a9-0"><span class='boite'>13</span></span> <span class="w" id="a9-1">MEMBRES.</span></div>
 <div class="membre" id="mb0"><div class="flou" style="background-image:url(assets/membres/m00.jpg)"></div><div class="cadre" id="mbc0"><img src="assets/membres/m00.jpg"></div><div class="num">01/13</div><div class="nom" id="mbn0" style="font-size:96px">BOLOU BLÉ NÉHÉMIE</div><div class="role" id="mbr0" style="top:1560px"><span>Président</span></div></div>
@@ -666,9 +666,9 @@ tl.fromTo("#eq0", { scale: 1.12 }, { scale: 1, duration: 0.17, ease: "power2.out
 tl.fromTo("#eq0", { scale: 1.12 }, { scale: 1, duration: 0.17, ease: "power2.out", immediateRender: false }, 49.2);
 tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 49.516);
 tl.fromTo("#sec", { x: -34 }, { x: 0, duration: 0.32, ease: "elastic.out(1.2, 0.3)", immediateRender: false }, 49.516);
-tl.set("#eqf", { opacity: 1 }, 49.516);
-tl.fromTo("#eqf img", { scale: 1.4, x: 0 }, { scale: 1.1, x: 0, duration: 2.53, ease: "power2.out", immediateRender: false }, 49.516);
-tl.set("#eqf", { opacity: 0 }, 52.046);
+tl.fromTo("#orb", { opacity: 0, scale: 0.3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "power4.out", immediateRender: false }, 49.516);
+tl.to("#orb", { rotation: 12, scale: 1.08, duration: 2.03, ease: "none" }, 50.016);
+tl.set("#orb", { opacity: 0 }, 52.046);
 tl.fromTo("#eq1", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 49.516);
 tl.to("#eq1", { scale: 1.06, duration: 2.11, ease: "none" }, 49.786);
 tl.to("#eq1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 51.906);
