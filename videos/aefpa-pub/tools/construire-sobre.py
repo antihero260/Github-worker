@@ -291,7 +291,7 @@ H.append('<div class="defile" id="dfl">' + "".join(RANGS) + '<div class="voile" 
 montre("#dfl", T0)
 j(f'tl.to("#dfv", {{ opacity: 1, duration: 0.4 }}, {r(b(86))});')
 cache("#dfl", T1)
-bloc("b13", [("Tout le bureau.", b(86.2)), ("<span class='a'>Une seule équipe.</span>", b(88.5))], b(86), T1, 860, taille=96)
+bloc("b13", [("Tout le bureau.", b(86.2)), ("<span class='a'>Une seule équipe.</span>", b(88.5))], b(86), T1, 720, taille=96)
 
 # ================================================================== 14. Journal, Bibliothèque, GaussIA : les captures du site
 coupe(58.5)
