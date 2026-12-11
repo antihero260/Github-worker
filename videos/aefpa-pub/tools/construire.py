@@ -15,7 +15,7 @@ def b(n):
     return round(PH + P * (20 + n) - OFF, 3)
 
 
-DUREE = round(b(137), 2)
+DUREE = round(b(138), 2)
 MEMBRES = json.loads((ICI / "assets/membres.json").read_text())
 H, J, SONS, MEDIAS = [], [], [], []
 PISTE = [20]
@@ -384,16 +384,61 @@ son(b(131), "swoosh-monte", 0.35); son(b(132), "impact-basse", 0.4); son(b(133),
 H.append('<div class="barre" id="barre" style="top:1640px;width:1080px"></div>')
 j(f'tl.fromTo("#barre", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {r(DUREE - b(133))}, ease: "none", immediateRender: false }}, {b(133)});')
 
+# ------------------------------------------------------------------ voix off (ElevenLabs, « Gabriel ») : une phrase par partie, sous-titres discrets
+def decoupe_st(txt, maxi=32):
+    """Coupe une phrase en morceaux d'une ligne (≤ maxi caractères), de préférence après la ponctuation."""
+    out, cur = [], ""
+    for w in txt.split():
+        if cur and (len(cur) + 1 + len(w) > maxi or (cur[-1] in ".?!…:" and len(cur) > 12)):
+            out.append(cur); cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        out.append(cur)
+    return out
+
+PHRASES = json.loads((ICI / "tools/voix.json").read_text())["phrases"]
+CIBLES = [0.15, b(12) + 0.05, b(16) + 0.1, b(24) + 0.1, b(28) - 0.2, b(36), b(40) + 0.2, b(44), b(50), b(56), b(66), b(72) + 0.2,
+          b(78) + 0.15, b(82) + 0.1, b(86), b(112) + 0.1, b(114) + 0.05, b(118), b(122), b(128) + 0.05, b(131) + 0.3]
+VOIX = []
+fin_prec = 0
+for k, (cible, txt) in enumerate(zip(CIBLES, PHRASES)):
+    src = ICI / f"assets/voix/l{k:02d}.wav"
+    d = duree(src)
+    t = max(cible - 0.15, fin_prec + 0.12) if k else cible
+    place = (CIBLES[k + 1] - 0.08 - t) if k + 1 < len(CIBLES) else 99
+    nom = f"l{k:02d}"
+    if d > place:  # la phrase déborde sur l'image suivante : on la resserre un peu (au plus ×1,15)
+        tempo = min(1.15, d / place)
+        nom = f"l{k:02d}-r"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"atempo={tempo:.3f}", str(ICI / f"assets/voix/{nom}.wav")], check=True)
+        d = duree(ICI / f"assets/voix/{nom}.wav")
+    VOIX.append((r(t), r(d), nom))
+    fin_prec = t + d
+    morceaux = decoupe_st(txt)
+    total = sum(len(m) for m in morceaux)
+    tc = t
+    for q, m in enumerate(morceaux):
+        dq = d * len(m) / total
+        H.append(f'<div class="st" id="st{k}_{q}"><span>{html.escape(m)}</span></div>')
+        j(f'tl.fromTo("#st{k}_{q}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }}, {r(tc)});')
+        j(f'tl.to("#st{k}_{q}", {{ opacity: 0, duration: 0.06 }}, {r(tc + dq - (0.07 if q + 1 < len(morceaux) else -0.05))});')
+        tc += dq
+assert fin_prec < DUREE, (fin_prec, DUREE)
+print("voix : fin", r(fin_prec), "/", DUREE, "· retards", {k: r(v[0] - c) for k, (v, c) in enumerate(zip(VOIX, CIBLES)) if v[0] - c > 0.05}, "· resserrées", [v[2] for v in VOIX if v[2].endswith("-r")])
+
 H.append('<div class="flash" id="flash"></div>')
 
 # ------------------------------------------------------------------ audio
-AUDIO = [f'<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="{DUREE}" data-media-start="{OFF}" data-volume="1" data-track-index="2"></audio>']
+AUDIO = [f'<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="{DUREE}" data-media-start="{OFF}" data-volume="0.44" data-track-index="2"></audio>']
+for k, (t, d, nom) in enumerate(VOIX):
+    AUDIO.append(f'<audio id="v{k:02d}" src="assets/voix/{nom}.wav" data-start="{t}" data-duration="{d}" data-volume="1" data-track-index="{3 + k % 2}"></audio>')
 DUR = {}
 for k, (t, nom, vol) in enumerate(sorted(SONS)):
     f = ICI / f"assets/sfx/{nom}.mp3"
     assert f.exists(), nom
     d = DUR.setdefault(nom, duree(f))
-    AUDIO.append(f'<audio id="s{k:03d}" src="assets/sfx/{nom}.mp3" data-start="{max(0, t)}" data-duration="{r(min(d, 3.0, DUREE - max(0, t)))}" data-volume="{vol}" data-track-index="{40 + k % 14}"></audio>')
+    AUDIO.append(f'<audio id="s{k:03d}" src="assets/sfx/{nom}.mp3" data-start="{max(0, t)}" data-duration="{r(min(d, 3.0, DUREE - max(0, t)))}" data-volume="{r(vol * 0.8)}" data-track-index="{40 + k % 14}"></audio>')
 
 CSS = (ICI / "tools/styles.css").read_text()
 page = f'''<!doctype html>

@@ -79,9 +79,12 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .machine b { opacity: 0; font-weight: 800; }
 .curseur { display: inline-block; width: 8px; height: 70px; background: var(--ciel); vertical-align: -8px; margin-left: 6px; opacity: 0; }
 #sec { position: absolute; inset: 0; perspective: 2000px; }
+/* sous-titres discrets de la voix off, sous le téléphone */
+.st { position: absolute; left: 60px; right: 60px; top: 1790px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.5; color: #fff; opacity: 0; z-index: 5; }
+.st span { background: rgba(4, 14, 28, 0.82); padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="86.83" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="87.46" data-width="1080" data-height="1920">
 <div id="cam"><div id="sec">
 <div id="fond"></div><div id="grille"></div><div class="halo" id="h1"></div><div class="halo" id="h2"></div>
 <div class="plein" id="hk0"><img src="assets/img/accueil-01.jpg"><div class="bleu"></div><div class="teinte"></div></div>
@@ -201,155 +204,224 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="url" id="url" style="top:1330px"><span>aefpa-site.pages.dev</span></div>
 <div class="sous" id="fin2" style="top:1500px">AE-FPA · UFHB · Cocody, Abidjan</div>
 <div class="barre" id="barre" style="top:1640px;width:1080px"></div>
+<div class="st" id="st0_0"><span>Toute la filière Actuariat.</span></div>
+<div class="st" id="st0_1"><span>Les cours, le bureau, le</span></div>
+<div class="st" id="st0_2"><span>journal, les documents, la vie</span></div>
+<div class="st" id="st0_3"><span>étudiante… en un seul endroit.</span></div>
+<div class="st" id="st1_0"><span>Voici le nouveau site de</span></div>
+<div class="st" id="st1_1"><span>l&#x27;AE-FPA !</span></div>
+<div class="st" id="st2_0"><span>L&#x27;actuariat à l&#x27;UFHB, expliqué</span></div>
+<div class="st" id="st2_1"><span>simplement, dès l&#x27;accueil.</span></div>
+<div class="st" id="st3_0"><span>Neuf pages. Tout est à portée de</span></div>
+<div class="st" id="st3_1"><span>main.</span></div>
+<div class="st" id="st4_0"><span>Université, formation, parcours,</span></div>
+<div class="st" id="st4_1"><span>équipe, vie étudiante, journal,</span></div>
+<div class="st" id="st4_2"><span>bibliothèque, parle-nous.</span></div>
+<div class="st" id="st5_0"><span>Tu cherches quelque chose ?</span></div>
+<div class="st" id="st5_1"><span>Tu tapes… et tu trouves.</span></div>
+<div class="st" id="st6_0"><span>On fait le tour ?</span></div>
+<div class="st" id="st7_0"><span>Découvre l&#x27;UFHB de près :</span></div>
+<div class="st" id="st7_1"><span>son histoire, l&#x27;UFR, la licence</span></div>
+<div class="st" id="st7_2"><span>et le master.</span></div>
+<div class="st" id="st8_0"><span>Les deux formations, et les</span></div>
+<div class="st" id="st8_1"><span>prérequis à vérifier avant de</span></div>
+<div class="st" id="st8_2"><span>candidater.</span></div>
+<div class="st" id="st9_0"><span>Le parcours étudiant, des cours</span></div>
+<div class="st" id="st9_1"><span>à la pratique…</span></div>
+<div class="st" id="st9_2"><span>avec un vrai simulateur de</span></div>
+<div class="st" id="st9_3"><span>risque.</span></div>
+<div class="st" id="st10_0"><span>Et la vie étudiante, avec la</span></div>
+<div class="st" id="st10_1"><span>Junior Entreprise.</span></div>
+<div class="st" id="st11_0"><span>Et derrière ce site…</span></div>
+<div class="st" id="st11_1"><span>une équipe.</span></div>
+<div class="st" id="st12_0"><span>Le bureau 2026–2027 !</span></div>
+<div class="st" id="st13_0"><span>Treize membres.</span></div>
+<div class="st" id="st14_0"><span>Un président, un vice-président,</span></div>
+<div class="st" id="st14_1"><span>le secrétariat, la trésorerie,</span></div>
+<div class="st" id="st14_2"><span>l&#x27;informatique, l&#x27;organisation,</span></div>
+<div class="st" id="st14_3"><span>la communication…</span></div>
+<div class="st" id="st14_4"><span>chacun a son rôle, et chacun a</span></div>
+<div class="st" id="st14_5"><span>sa fiche sur le site.</span></div>
+<div class="st" id="st15_0"><span>Une seule équipe.</span></div>
+<div class="st" id="st16_0"><span>Le journal : conférences,</span></div>
+<div class="st" id="st16_1"><span>annonces, retours en images.</span></div>
+<div class="st" id="st17_0"><span>Tous les documents de la</span></div>
+<div class="st" id="st17_1"><span>filière, à télécharger.</span></div>
+<div class="st" id="st18_0"><span>Et GaussIA, l&#x27;assistant du site,</span></div>
+<div class="st" id="st18_1"><span>répond à tes questions.</span></div>
+<div class="st" id="st19_0"><span>Une idée ? Parle-nous !</span></div>
+<div class="st" id="st20_0"><span>Le nouveau site de l&#x27;AE-FPA est</span></div>
+<div class="st" id="st20_1"><span>en ligne. Va le découvrir !</span></div>
 <div class="flash" id="flash"></div>
 </div></div>
-<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="86.83" data-media-start="12.6" data-volume="1" data-track-index="2"></audio>
-<audio id="s000" src="assets/sfx/impact-basse.mp3" data-start="0" data-duration="1.149" data-volume="0.42" data-track-index="40"></audio>
-<audio id="s001" src="assets/sfx/swoosh-court.mp3" data-start="0" data-duration="1.28" data-volume="0.22" data-track-index="41"></audio>
-<audio id="s002" src="assets/sfx/flashs-photo.mp3" data-start="0.816" data-duration="1.541" data-volume="0.3" data-track-index="42"></audio>
-<audio id="s003" src="assets/sfx/swoosh-court.mp3" data-start="0.816" data-duration="1.28" data-volume="0.22" data-track-index="43"></audio>
-<audio id="s004" src="assets/sfx/impact-basse.mp3" data-start="1.448" data-duration="1.149" data-volume="0.42" data-track-index="44"></audio>
-<audio id="s005" src="assets/sfx/swoosh-court.mp3" data-start="1.448" data-duration="1.28" data-volume="0.22" data-track-index="45"></audio>
-<audio id="s006" src="assets/sfx/flashs-photo.mp3" data-start="2.081" data-duration="1.541" data-volume="0.3" data-track-index="46"></audio>
-<audio id="s007" src="assets/sfx/swoosh-court.mp3" data-start="2.081" data-duration="1.28" data-volume="0.22" data-track-index="47"></audio>
-<audio id="s008" src="assets/sfx/impact-basse.mp3" data-start="2.713" data-duration="1.149" data-volume="0.42" data-track-index="48"></audio>
-<audio id="s009" src="assets/sfx/swoosh-court.mp3" data-start="2.713" data-duration="1.28" data-volume="0.22" data-track-index="49"></audio>
-<audio id="s010" src="assets/sfx/flashs-photo.mp3" data-start="3.345" data-duration="1.541" data-volume="0.3" data-track-index="50"></audio>
-<audio id="s011" src="assets/sfx/swoosh-court.mp3" data-start="3.345" data-duration="1.28" data-volume="0.22" data-track-index="51"></audio>
-<audio id="s012" src="assets/sfx/impact-basse.mp3" data-start="3.978" data-duration="1.149" data-volume="0.42" data-track-index="52"></audio>
-<audio id="s013" src="assets/sfx/swoosh-court.mp3" data-start="3.978" data-duration="1.28" data-volume="0.22" data-track-index="53"></audio>
-<audio id="s014" src="assets/sfx/flashs-photo.mp3" data-start="4.61" data-duration="1.541" data-volume="0.3" data-track-index="40"></audio>
-<audio id="s015" src="assets/sfx/swoosh-court.mp3" data-start="4.61" data-duration="1.28" data-volume="0.22" data-track-index="41"></audio>
-<audio id="s016" src="assets/sfx/impact-basse.mp3" data-start="5.243" data-duration="1.149" data-volume="0.42" data-track-index="42"></audio>
-<audio id="s017" src="assets/sfx/swoosh-court.mp3" data-start="5.243" data-duration="1.28" data-volume="0.22" data-track-index="43"></audio>
-<audio id="s018" src="assets/sfx/flashs-photo.mp3" data-start="5.875" data-duration="1.541" data-volume="0.3" data-track-index="44"></audio>
-<audio id="s019" src="assets/sfx/swoosh-court.mp3" data-start="5.875" data-duration="1.28" data-volume="0.22" data-track-index="45"></audio>
-<audio id="s020" src="assets/sfx/impact-basse.mp3" data-start="6.508" data-duration="1.149" data-volume="0.42" data-track-index="46"></audio>
-<audio id="s021" src="assets/sfx/riser-trailer.mp3" data-start="6.508" data-duration="2.612" data-volume="0.45" data-track-index="47"></audio>
-<audio id="s022" src="assets/sfx/swoosh-court.mp3" data-start="6.508" data-duration="1.28" data-volume="0.22" data-track-index="48"></audio>
-<audio id="s023" src="assets/sfx/impact-futur.mp3" data-start="7.773" data-duration="2.795" data-volume="0.5" data-track-index="49"></audio>
-<audio id="s024" src="assets/sfx/zoom-impact.mp3" data-start="7.773" data-duration="1.254" data-volume="0.35" data-track-index="50"></audio>
-<audio id="s025" src="assets/sfx/swoosh-accent.mp3" data-start="8.405" data-duration="1.149" data-volume="0.3" data-track-index="51"></audio>
-<audio id="s026" src="assets/sfx/scintille.mp3" data-start="9.038" data-duration="1.332" data-volume="0.3" data-track-index="52"></audio>
-<audio id="s027" src="assets/sfx/swoosh-vitesse.mp3" data-start="10.183" data-duration="2.638" data-volume="0.38" data-track-index="53"></audio>
-<audio id="s028" src="assets/sfx/swoosh-monte.mp3" data-start="10.303" data-duration="1.071" data-volume="0.35" data-track-index="40"></audio>
-<audio id="s029" src="assets/sfx/swoosh-court.mp3" data-start="12.833" data-duration="1.28" data-volume="0.25" data-track-index="41"></audio>
-<audio id="s030" src="assets/sfx/zoom-swipe.mp3" data-start="15.242" data-duration="1.097" data-volume="0.38" data-track-index="42"></audio>
-<audio id="s031" src="assets/sfx/impact-tambour.mp3" data-start="15.995" data-duration="3.0" data-volume="0.4" data-track-index="43"></audio>
-<audio id="s032" src="assets/sfx/pop-click.mp3" data-start="16.112" data-duration="1.202" data-volume="0.4" data-track-index="44"></audio>
-<audio id="s033" src="assets/sfx/balaie-rapide.mp3" data-start="17.892" data-duration="1.959" data-volume="0.32" data-track-index="45"></audio>
-<audio id="s034" src="assets/sfx/tic.mp3" data-start="17.892" data-duration="0.888" data-volume="0.25" data-track-index="46"></audio>
-<audio id="s035" src="assets/sfx/swoosh-vitesse.mp3" data-start="18.525" data-duration="2.638" data-volume="0.32" data-track-index="47"></audio>
-<audio id="s036" src="assets/sfx/tic.mp3" data-start="18.525" data-duration="0.888" data-volume="0.25" data-track-index="48"></audio>
-<audio id="s037" src="assets/sfx/balaie-rapide.mp3" data-start="19.157" data-duration="1.959" data-volume="0.32" data-track-index="49"></audio>
-<audio id="s038" src="assets/sfx/tic.mp3" data-start="19.157" data-duration="0.888" data-volume="0.25" data-track-index="50"></audio>
-<audio id="s039" src="assets/sfx/swoosh-vitesse.mp3" data-start="19.79" data-duration="2.638" data-volume="0.32" data-track-index="51"></audio>
-<audio id="s040" src="assets/sfx/tic.mp3" data-start="19.79" data-duration="0.888" data-volume="0.25" data-track-index="52"></audio>
-<audio id="s041" src="assets/sfx/balaie-rapide.mp3" data-start="20.422" data-duration="1.959" data-volume="0.32" data-track-index="53"></audio>
-<audio id="s042" src="assets/sfx/tic.mp3" data-start="20.422" data-duration="0.888" data-volume="0.25" data-track-index="40"></audio>
-<audio id="s043" src="assets/sfx/swoosh-vitesse.mp3" data-start="21.055" data-duration="2.638" data-volume="0.32" data-track-index="41"></audio>
-<audio id="s044" src="assets/sfx/tic.mp3" data-start="21.055" data-duration="0.888" data-volume="0.25" data-track-index="42"></audio>
-<audio id="s045" src="assets/sfx/balaie-rapide.mp3" data-start="21.687" data-duration="1.959" data-volume="0.32" data-track-index="43"></audio>
-<audio id="s046" src="assets/sfx/tic.mp3" data-start="21.687" data-duration="0.888" data-volume="0.25" data-track-index="44"></audio>
-<audio id="s047" src="assets/sfx/swoosh-vitesse.mp3" data-start="22.32" data-duration="2.638" data-volume="0.32" data-track-index="45"></audio>
-<audio id="s048" src="assets/sfx/tic.mp3" data-start="22.32" data-duration="0.888" data-volume="0.25" data-track-index="46"></audio>
-<audio id="s049" src="assets/sfx/zoom-in.mp3" data-start="22.832" data-duration="0.705" data-volume="0.38" data-track-index="47"></audio>
-<audio id="s050" src="assets/sfx/clavier-tel.mp3" data-start="23.385" data-duration="3.0" data-volume="0.35" data-track-index="48"></audio>
-<audio id="s051" src="assets/sfx/impact-basse.mp3" data-start="26.747" data-duration="1.149" data-volume="0.4" data-track-index="49"></audio>
-<audio id="s052" src="assets/sfx/swoosh-tourbillon.mp3" data-start="27.379" data-duration="3.0" data-volume="0.3" data-track-index="50"></audio>
-<audio id="s053" src="assets/sfx/souffle-cine.mp3" data-start="27.892" data-duration="1.384" data-volume="0.38" data-track-index="51"></audio>
-<audio id="s054" src="assets/sfx/pop-click.mp3" data-start="29.277" data-duration="1.202" data-volume="0.3" data-track-index="52"></audio>
-<audio id="s055" src="assets/sfx/pop-click.mp3" data-start="29.909" data-duration="1.202" data-volume="0.3" data-track-index="53"></audio>
-<audio id="s056" src="assets/sfx/pop-click.mp3" data-start="30.542" data-duration="1.202" data-volume="0.3" data-track-index="40"></audio>
-<audio id="s057" src="assets/sfx/pop-click.mp3" data-start="31.174" data-duration="1.202" data-volume="0.3" data-track-index="41"></audio>
-<audio id="s058" src="assets/sfx/swoosh-vol.mp3" data-start="31.687" data-duration="1.672" data-volume="0.38" data-track-index="42"></audio>
-<audio id="s059" src="assets/sfx/impact-tambour.mp3" data-start="31.807" data-duration="3.0" data-volume="0.32" data-track-index="43"></audio>
-<audio id="s060" src="assets/sfx/impact-tambour.mp3" data-start="33.072" data-duration="3.0" data-volume="0.32" data-track-index="44"></audio>
-<audio id="s061" src="assets/sfx/impact-tambour.mp3" data-start="34.337" data-duration="3.0" data-volume="0.32" data-track-index="45"></audio>
-<audio id="s062" src="assets/sfx/zoom-in-out.mp3" data-start="35.482" data-duration="1.28" data-volume="0.38" data-track-index="46"></audio>
-<audio id="s063" src="assets/sfx/power-up.mp3" data-start="39.396" data-duration="2.038" data-volume="0.35" data-track-index="47"></audio>
-<audio id="s064" src="assets/sfx/balaie-air.mp3" data-start="41.806" data-duration="0.888" data-volume="0.38" data-track-index="48"></audio>
-<audio id="s065" src="assets/sfx/impact-basse.mp3" data-start="41.926" data-duration="1.149" data-volume="0.35" data-track-index="49"></audio>
-<audio id="s066" src="assets/sfx/pop-long.mp3" data-start="43.824" data-duration="0.522" data-volume="0.35" data-track-index="50"></audio>
-<audio id="s067" src="assets/sfx/touche.mp3" data-start="45.821" data-duration="0.313" data-volume="0.22" data-track-index="51"></audio>
-<audio id="s068" src="assets/sfx/touche.mp3" data-start="46.161" data-duration="0.313" data-volume="0.22" data-track-index="52"></audio>
-<audio id="s069" src="assets/sfx/touche.mp3" data-start="46.331" data-duration="0.313" data-volume="0.22" data-track-index="53"></audio>
-<audio id="s070" src="assets/sfx/touche.mp3" data-start="46.501" data-duration="0.313" data-volume="0.22" data-track-index="40"></audio>
-<audio id="s071" src="assets/sfx/touche.mp3" data-start="46.671" data-duration="0.313" data-volume="0.22" data-track-index="41"></audio>
-<audio id="s072" src="assets/sfx/touche.mp3" data-start="46.841" data-duration="0.313" data-volume="0.22" data-track-index="42"></audio>
-<audio id="s073" src="assets/sfx/touche.mp3" data-start="47.181" data-duration="0.313" data-volume="0.22" data-track-index="43"></audio>
-<audio id="s074" src="assets/sfx/touche.mp3" data-start="47.351" data-duration="0.313" data-volume="0.22" data-track-index="44"></audio>
-<audio id="s075" src="assets/sfx/battements.mp3" data-start="47.935" data-duration="2.638" data-volume="0.5" data-track-index="45"></audio>
-<audio id="s076" src="assets/sfx/riser-synth.mp3" data-start="48.567" data-duration="3.0" data-volume="0.4" data-track-index="46"></audio>
-<audio id="s077" src="assets/sfx/impact-futur.mp3" data-start="49.516" data-duration="2.795" data-volume="0.55" data-track-index="47"></audio>
-<audio id="s078" src="assets/sfx/tonnerre-transition.mp3" data-start="49.516" data-duration="3.0" data-volume="0.4" data-track-index="48"></audio>
-<audio id="s079" src="assets/sfx/zoom-impact.mp3" data-start="50.149" data-duration="1.254" data-volume="0.4" data-track-index="49"></audio>
-<audio id="s080" src="assets/sfx/swoosh-court.mp3" data-start="50.465" data-duration="1.28" data-volume="0.3" data-track-index="50"></audio>
-<audio id="s081" src="assets/sfx/swoosh-court.mp3" data-start="50.781" data-duration="1.28" data-volume="0.3" data-track-index="51"></audio>
-<audio id="s082" src="assets/sfx/swoosh-court.mp3" data-start="51.097" data-duration="1.28" data-volume="0.3" data-track-index="52"></audio>
-<audio id="s083" src="assets/sfx/swoosh-court.mp3" data-start="51.413" data-duration="1.28" data-volume="0.3" data-track-index="53"></audio>
-<audio id="s084" src="assets/sfx/swoosh-court.mp3" data-start="51.73" data-duration="1.28" data-volume="0.3" data-track-index="40"></audio>
-<audio id="s085" src="assets/sfx/zoom-swipe.mp3" data-start="51.926" data-duration="1.097" data-volume="0.38" data-track-index="41"></audio>
-<audio id="s086" src="assets/sfx/impact-tambour.mp3" data-start="52.678" data-duration="3.0" data-volume="0.4" data-track-index="42"></audio>
-<audio id="s087" src="assets/sfx/obturateur.mp3" data-start="54.576" data-duration="1.463" data-volume="0.3" data-track-index="43"></audio>
-<audio id="s088" src="assets/sfx/swoosh-court.mp3" data-start="54.576" data-duration="1.28" data-volume="0.28" data-track-index="44"></audio>
-<audio id="s089" src="assets/sfx/pop-sec.mp3" data-start="54.876" data-duration="0.34" data-volume="0.22" data-track-index="45"></audio>
-<audio id="s090" src="assets/sfx/obturateur.mp3" data-start="55.841" data-duration="1.463" data-volume="0.3" data-track-index="46"></audio>
-<audio id="s091" src="assets/sfx/swoosh-court.mp3" data-start="55.841" data-duration="1.28" data-volume="0.28" data-track-index="47"></audio>
-<audio id="s092" src="assets/sfx/pop-sec.mp3" data-start="56.141" data-duration="0.34" data-volume="0.22" data-track-index="48"></audio>
-<audio id="s093" src="assets/sfx/obturateur.mp3" data-start="57.106" data-duration="1.463" data-volume="0.3" data-track-index="49"></audio>
-<audio id="s094" src="assets/sfx/swoosh-court.mp3" data-start="57.106" data-duration="1.28" data-volume="0.28" data-track-index="50"></audio>
-<audio id="s095" src="assets/sfx/pop-sec.mp3" data-start="57.406" data-duration="0.34" data-volume="0.22" data-track-index="51"></audio>
-<audio id="s096" src="assets/sfx/obturateur.mp3" data-start="58.371" data-duration="1.463" data-volume="0.3" data-track-index="52"></audio>
-<audio id="s097" src="assets/sfx/swoosh-court.mp3" data-start="58.371" data-duration="1.28" data-volume="0.28" data-track-index="53"></audio>
-<audio id="s098" src="assets/sfx/pop-sec.mp3" data-start="58.671" data-duration="0.34" data-volume="0.22" data-track-index="40"></audio>
-<audio id="s099" src="assets/sfx/obturateur.mp3" data-start="59.636" data-duration="1.463" data-volume="0.3" data-track-index="41"></audio>
-<audio id="s100" src="assets/sfx/swoosh-court.mp3" data-start="59.636" data-duration="1.28" data-volume="0.28" data-track-index="42"></audio>
-<audio id="s101" src="assets/sfx/pop-sec.mp3" data-start="59.936" data-duration="0.34" data-volume="0.22" data-track-index="43"></audio>
-<audio id="s102" src="assets/sfx/obturateur.mp3" data-start="60.901" data-duration="1.463" data-volume="0.3" data-track-index="44"></audio>
-<audio id="s103" src="assets/sfx/swoosh-court.mp3" data-start="60.901" data-duration="1.28" data-volume="0.28" data-track-index="45"></audio>
-<audio id="s104" src="assets/sfx/pop-sec.mp3" data-start="61.201" data-duration="0.34" data-volume="0.22" data-track-index="46"></audio>
-<audio id="s105" src="assets/sfx/obturateur.mp3" data-start="62.166" data-duration="1.463" data-volume="0.3" data-track-index="47"></audio>
-<audio id="s106" src="assets/sfx/swoosh-court.mp3" data-start="62.166" data-duration="1.28" data-volume="0.28" data-track-index="48"></audio>
-<audio id="s107" src="assets/sfx/pop-sec.mp3" data-start="62.466" data-duration="0.34" data-volume="0.22" data-track-index="49"></audio>
-<audio id="s108" src="assets/sfx/obturateur.mp3" data-start="63.43" data-duration="1.463" data-volume="0.3" data-track-index="50"></audio>
-<audio id="s109" src="assets/sfx/swoosh-court.mp3" data-start="63.43" data-duration="1.28" data-volume="0.28" data-track-index="51"></audio>
-<audio id="s110" src="assets/sfx/pop-sec.mp3" data-start="63.73" data-duration="0.34" data-volume="0.22" data-track-index="52"></audio>
-<audio id="s111" src="assets/sfx/obturateur.mp3" data-start="64.695" data-duration="1.463" data-volume="0.3" data-track-index="53"></audio>
-<audio id="s112" src="assets/sfx/swoosh-court.mp3" data-start="64.695" data-duration="1.28" data-volume="0.28" data-track-index="40"></audio>
-<audio id="s113" src="assets/sfx/pop-sec.mp3" data-start="64.995" data-duration="0.34" data-volume="0.22" data-track-index="41"></audio>
-<audio id="s114" src="assets/sfx/obturateur.mp3" data-start="65.96" data-duration="1.463" data-volume="0.3" data-track-index="42"></audio>
-<audio id="s115" src="assets/sfx/swoosh-court.mp3" data-start="65.96" data-duration="1.28" data-volume="0.28" data-track-index="43"></audio>
-<audio id="s116" src="assets/sfx/pop-sec.mp3" data-start="66.26" data-duration="0.34" data-volume="0.22" data-track-index="44"></audio>
-<audio id="s117" src="assets/sfx/obturateur.mp3" data-start="67.225" data-duration="1.463" data-volume="0.3" data-track-index="45"></audio>
-<audio id="s118" src="assets/sfx/swoosh-court.mp3" data-start="67.225" data-duration="1.28" data-volume="0.28" data-track-index="46"></audio>
-<audio id="s119" src="assets/sfx/pop-sec.mp3" data-start="67.525" data-duration="0.34" data-volume="0.22" data-track-index="47"></audio>
-<audio id="s120" src="assets/sfx/obturateur.mp3" data-start="68.49" data-duration="1.463" data-volume="0.3" data-track-index="48"></audio>
-<audio id="s121" src="assets/sfx/swoosh-court.mp3" data-start="68.49" data-duration="1.28" data-volume="0.28" data-track-index="49"></audio>
-<audio id="s122" src="assets/sfx/pop-sec.mp3" data-start="68.79" data-duration="0.34" data-volume="0.22" data-track-index="50"></audio>
-<audio id="s123" src="assets/sfx/obturateur.mp3" data-start="69.755" data-duration="1.463" data-volume="0.3" data-track-index="51"></audio>
-<audio id="s124" src="assets/sfx/swoosh-court.mp3" data-start="69.755" data-duration="1.28" data-volume="0.28" data-track-index="52"></audio>
-<audio id="s125" src="assets/sfx/pop-sec.mp3" data-start="70.055" data-duration="0.34" data-volume="0.22" data-track-index="53"></audio>
-<audio id="s126" src="assets/sfx/impact-basse.mp3" data-start="71.02" data-duration="1.149" data-volume="0.4" data-track-index="40"></audio>
-<audio id="s127" src="assets/sfx/paillettes.mp3" data-start="71.02" data-duration="1.646" data-volume="0.35" data-track-index="41"></audio>
-<audio id="s128" src="assets/sfx/swoosh-vitesse.mp3" data-start="72.165" data-duration="2.638" data-volume="0.38" data-track-index="42"></audio>
-<audio id="s129" src="assets/sfx/pop-long.mp3" data-start="73.55" data-duration="0.522" data-volume="0.35" data-track-index="43"></audio>
-<audio id="s130" src="assets/sfx/papier-glisse.mp3" data-start="74.695" data-duration="1.123" data-volume="0.38" data-track-index="44"></audio>
-<audio id="s131" src="assets/sfx/feuillette.mp3" data-start="75.447" data-duration="1.437" data-volume="0.35" data-track-index="45"></audio>
-<audio id="s132" src="assets/sfx/scintille-whoosh.mp3" data-start="77.225" data-duration="3.0" data-volume="0.38" data-track-index="46"></audio>
-<audio id="s133" src="assets/sfx/magie.mp3" data-start="77.345" data-duration="3.0" data-volume="0.35" data-track-index="47"></audio>
-<audio id="s134" src="assets/sfx/impact-futur.mp3" data-start="81.14" data-duration="2.795" data-volume="0.45" data-track-index="48"></audio>
-<audio id="s135" src="assets/sfx/clavier-tel-2.mp3" data-start="81.772" data-duration="3.0" data-volume="0.3" data-track-index="49"></audio>
-<audio id="s136" src="assets/sfx/zoom-expand.mp3" data-start="82.917" data-duration="0.679" data-volume="0.38" data-track-index="50"></audio>
-<audio id="s137" src="assets/sfx/swoosh-monte.mp3" data-start="83.037" data-duration="1.071" data-volume="0.35" data-track-index="51"></audio>
-<audio id="s138" src="assets/sfx/impact-basse.mp3" data-start="83.67" data-duration="1.149" data-volume="0.4" data-track-index="52"></audio>
-<audio id="s139" src="assets/sfx/cloche-succes.mp3" data-start="84.302" data-duration="2.429" data-volume="0.4" data-track-index="53"></audio>
+<audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="87.46" data-media-start="12.6" data-volume="0.44" data-track-index="2"></audio>
+<audio id="v00" src="assets/voix/l00.wav" data-start="0.15" data-duration="6.664" data-volume="1" data-track-index="3"></audio>
+<audio id="v01" src="assets/voix/l01.wav" data-start="7.673" data-duration="2.554" data-volume="1" data-track-index="4"></audio>
+<audio id="v02" src="assets/voix/l02.wav" data-start="10.347" data-duration="3.707" data-volume="1" data-track-index="3"></audio>
+<audio id="v03" src="assets/voix/l03.wav" data-start="15.312" data-duration="1.769" data-volume="1" data-track-index="4"></audio>
+<audio id="v04" src="assets/voix/l04-r.wav" data-start="17.542" data-duration="5.326" data-volume="1" data-track-index="3"></audio>
+<audio id="v05" src="assets/voix/l05.wav" data-start="22.988" data-duration="2.521" data-volume="1" data-track-index="4"></audio>
+<audio id="v06" src="assets/voix/l06.wav" data-start="25.629" data-duration="0.547" data-volume="1" data-track-index="3"></audio>
+<audio id="v07" src="assets/voix/l07-r.wav" data-start="27.862" data-duration="4.346" data-volume="1" data-track-index="4"></audio>
+<audio id="v08" src="assets/voix/l08-r.wav" data-start="32.328" data-duration="3.19" data-volume="1" data-track-index="3"></audio>
+<audio id="v09" src="assets/voix/l09.wav" data-start="35.638" data-duration="3.92" data-volume="1" data-track-index="4"></audio>
+<audio id="v10" src="assets/voix/l10.wav" data-start="41.776" data-duration="2.285" data-volume="1" data-track-index="3"></audio>
+<audio id="v11" src="assets/voix/l11.wav" data-start="45.771" data-duration="1.856" data-volume="1" data-track-index="4"></audio>
+<audio id="v12" src="assets/voix/l12.wav" data-start="49.516" data-duration="2.049" data-volume="1" data-track-index="3"></audio>
+<audio id="v13" src="assets/voix/l13.wav" data-start="51.996" data-duration="0.614" data-volume="1" data-track-index="4"></audio>
+<audio id="v14" src="assets/voix/l14.wav" data-start="54.426" data-duration="9.034" data-volume="1" data-track-index="3"></audio>
+<audio id="v15" src="assets/voix/l15.wav" data-start="70.97" data-duration="0.637" data-volume="1" data-track-index="4"></audio>
+<audio id="v16" src="assets/voix/l16-r.wav" data-start="72.185" data-duration="2.787" data-volume="1" data-track-index="3"></audio>
+<audio id="v17" src="assets/voix/l17.wav" data-start="75.092" data-duration="2.063" data-volume="1" data-track-index="4"></audio>
+<audio id="v18" src="assets/voix/l18.wav" data-start="77.275" data-duration="3.231" data-volume="1" data-track-index="3"></audio>
+<audio id="v19" src="assets/voix/l19.wav" data-start="81.04" data-duration="1.244" data-volume="1" data-track-index="4"></audio>
+<audio id="v20" src="assets/voix/l20.wav" data-start="83.187" data-duration="3.343" data-volume="1" data-track-index="3"></audio>
+<audio id="s000" src="assets/sfx/impact-basse.mp3" data-start="0" data-duration="1.149" data-volume="0.336" data-track-index="40"></audio>
+<audio id="s001" src="assets/sfx/swoosh-court.mp3" data-start="0" data-duration="1.28" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s002" src="assets/sfx/flashs-photo.mp3" data-start="0.816" data-duration="1.541" data-volume="0.24" data-track-index="42"></audio>
+<audio id="s003" src="assets/sfx/swoosh-court.mp3" data-start="0.816" data-duration="1.28" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s004" src="assets/sfx/impact-basse.mp3" data-start="1.448" data-duration="1.149" data-volume="0.336" data-track-index="44"></audio>
+<audio id="s005" src="assets/sfx/swoosh-court.mp3" data-start="1.448" data-duration="1.28" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s006" src="assets/sfx/flashs-photo.mp3" data-start="2.081" data-duration="1.541" data-volume="0.24" data-track-index="46"></audio>
+<audio id="s007" src="assets/sfx/swoosh-court.mp3" data-start="2.081" data-duration="1.28" data-volume="0.176" data-track-index="47"></audio>
+<audio id="s008" src="assets/sfx/impact-basse.mp3" data-start="2.713" data-duration="1.149" data-volume="0.336" data-track-index="48"></audio>
+<audio id="s009" src="assets/sfx/swoosh-court.mp3" data-start="2.713" data-duration="1.28" data-volume="0.176" data-track-index="49"></audio>
+<audio id="s010" src="assets/sfx/flashs-photo.mp3" data-start="3.345" data-duration="1.541" data-volume="0.24" data-track-index="50"></audio>
+<audio id="s011" src="assets/sfx/swoosh-court.mp3" data-start="3.345" data-duration="1.28" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s012" src="assets/sfx/impact-basse.mp3" data-start="3.978" data-duration="1.149" data-volume="0.336" data-track-index="52"></audio>
+<audio id="s013" src="assets/sfx/swoosh-court.mp3" data-start="3.978" data-duration="1.28" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s014" src="assets/sfx/flashs-photo.mp3" data-start="4.61" data-duration="1.541" data-volume="0.24" data-track-index="40"></audio>
+<audio id="s015" src="assets/sfx/swoosh-court.mp3" data-start="4.61" data-duration="1.28" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s016" src="assets/sfx/impact-basse.mp3" data-start="5.243" data-duration="1.149" data-volume="0.336" data-track-index="42"></audio>
+<audio id="s017" src="assets/sfx/swoosh-court.mp3" data-start="5.243" data-duration="1.28" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s018" src="assets/sfx/flashs-photo.mp3" data-start="5.875" data-duration="1.541" data-volume="0.24" data-track-index="44"></audio>
+<audio id="s019" src="assets/sfx/swoosh-court.mp3" data-start="5.875" data-duration="1.28" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s020" src="assets/sfx/impact-basse.mp3" data-start="6.508" data-duration="1.149" data-volume="0.336" data-track-index="46"></audio>
+<audio id="s021" src="assets/sfx/riser-trailer.mp3" data-start="6.508" data-duration="2.612" data-volume="0.36" data-track-index="47"></audio>
+<audio id="s022" src="assets/sfx/swoosh-court.mp3" data-start="6.508" data-duration="1.28" data-volume="0.176" data-track-index="48"></audio>
+<audio id="s023" src="assets/sfx/impact-futur.mp3" data-start="7.773" data-duration="2.795" data-volume="0.4" data-track-index="49"></audio>
+<audio id="s024" src="assets/sfx/zoom-impact.mp3" data-start="7.773" data-duration="1.254" data-volume="0.28" data-track-index="50"></audio>
+<audio id="s025" src="assets/sfx/swoosh-accent.mp3" data-start="8.405" data-duration="1.149" data-volume="0.24" data-track-index="51"></audio>
+<audio id="s026" src="assets/sfx/scintille.mp3" data-start="9.038" data-duration="1.332" data-volume="0.24" data-track-index="52"></audio>
+<audio id="s027" src="assets/sfx/swoosh-vitesse.mp3" data-start="10.183" data-duration="2.638" data-volume="0.304" data-track-index="53"></audio>
+<audio id="s028" src="assets/sfx/swoosh-monte.mp3" data-start="10.303" data-duration="1.071" data-volume="0.28" data-track-index="40"></audio>
+<audio id="s029" src="assets/sfx/swoosh-court.mp3" data-start="12.833" data-duration="1.28" data-volume="0.2" data-track-index="41"></audio>
+<audio id="s030" src="assets/sfx/zoom-swipe.mp3" data-start="15.242" data-duration="1.097" data-volume="0.304" data-track-index="42"></audio>
+<audio id="s031" src="assets/sfx/impact-tambour.mp3" data-start="15.995" data-duration="3.0" data-volume="0.32" data-track-index="43"></audio>
+<audio id="s032" src="assets/sfx/pop-click.mp3" data-start="16.112" data-duration="1.202" data-volume="0.32" data-track-index="44"></audio>
+<audio id="s033" src="assets/sfx/balaie-rapide.mp3" data-start="17.892" data-duration="1.959" data-volume="0.256" data-track-index="45"></audio>
+<audio id="s034" src="assets/sfx/tic.mp3" data-start="17.892" data-duration="0.888" data-volume="0.2" data-track-index="46"></audio>
+<audio id="s035" src="assets/sfx/swoosh-vitesse.mp3" data-start="18.525" data-duration="2.638" data-volume="0.256" data-track-index="47"></audio>
+<audio id="s036" src="assets/sfx/tic.mp3" data-start="18.525" data-duration="0.888" data-volume="0.2" data-track-index="48"></audio>
+<audio id="s037" src="assets/sfx/balaie-rapide.mp3" data-start="19.157" data-duration="1.959" data-volume="0.256" data-track-index="49"></audio>
+<audio id="s038" src="assets/sfx/tic.mp3" data-start="19.157" data-duration="0.888" data-volume="0.2" data-track-index="50"></audio>
+<audio id="s039" src="assets/sfx/swoosh-vitesse.mp3" data-start="19.79" data-duration="2.638" data-volume="0.256" data-track-index="51"></audio>
+<audio id="s040" src="assets/sfx/tic.mp3" data-start="19.79" data-duration="0.888" data-volume="0.2" data-track-index="52"></audio>
+<audio id="s041" src="assets/sfx/balaie-rapide.mp3" data-start="20.422" data-duration="1.959" data-volume="0.256" data-track-index="53"></audio>
+<audio id="s042" src="assets/sfx/tic.mp3" data-start="20.422" data-duration="0.888" data-volume="0.2" data-track-index="40"></audio>
+<audio id="s043" src="assets/sfx/swoosh-vitesse.mp3" data-start="21.055" data-duration="2.638" data-volume="0.256" data-track-index="41"></audio>
+<audio id="s044" src="assets/sfx/tic.mp3" data-start="21.055" data-duration="0.888" data-volume="0.2" data-track-index="42"></audio>
+<audio id="s045" src="assets/sfx/balaie-rapide.mp3" data-start="21.687" data-duration="1.959" data-volume="0.256" data-track-index="43"></audio>
+<audio id="s046" src="assets/sfx/tic.mp3" data-start="21.687" data-duration="0.888" data-volume="0.2" data-track-index="44"></audio>
+<audio id="s047" src="assets/sfx/swoosh-vitesse.mp3" data-start="22.32" data-duration="2.638" data-volume="0.256" data-track-index="45"></audio>
+<audio id="s048" src="assets/sfx/tic.mp3" data-start="22.32" data-duration="0.888" data-volume="0.2" data-track-index="46"></audio>
+<audio id="s049" src="assets/sfx/zoom-in.mp3" data-start="22.832" data-duration="0.705" data-volume="0.304" data-track-index="47"></audio>
+<audio id="s050" src="assets/sfx/clavier-tel.mp3" data-start="23.385" data-duration="3.0" data-volume="0.28" data-track-index="48"></audio>
+<audio id="s051" src="assets/sfx/impact-basse.mp3" data-start="26.747" data-duration="1.149" data-volume="0.32" data-track-index="49"></audio>
+<audio id="s052" src="assets/sfx/swoosh-tourbillon.mp3" data-start="27.379" data-duration="3.0" data-volume="0.24" data-track-index="50"></audio>
+<audio id="s053" src="assets/sfx/souffle-cine.mp3" data-start="27.892" data-duration="1.384" data-volume="0.304" data-track-index="51"></audio>
+<audio id="s054" src="assets/sfx/pop-click.mp3" data-start="29.277" data-duration="1.202" data-volume="0.24" data-track-index="52"></audio>
+<audio id="s055" src="assets/sfx/pop-click.mp3" data-start="29.909" data-duration="1.202" data-volume="0.24" data-track-index="53"></audio>
+<audio id="s056" src="assets/sfx/pop-click.mp3" data-start="30.542" data-duration="1.202" data-volume="0.24" data-track-index="40"></audio>
+<audio id="s057" src="assets/sfx/pop-click.mp3" data-start="31.174" data-duration="1.202" data-volume="0.24" data-track-index="41"></audio>
+<audio id="s058" src="assets/sfx/swoosh-vol.mp3" data-start="31.687" data-duration="1.672" data-volume="0.304" data-track-index="42"></audio>
+<audio id="s059" src="assets/sfx/impact-tambour.mp3" data-start="31.807" data-duration="3.0" data-volume="0.256" data-track-index="43"></audio>
+<audio id="s060" src="assets/sfx/impact-tambour.mp3" data-start="33.072" data-duration="3.0" data-volume="0.256" data-track-index="44"></audio>
+<audio id="s061" src="assets/sfx/impact-tambour.mp3" data-start="34.337" data-duration="3.0" data-volume="0.256" data-track-index="45"></audio>
+<audio id="s062" src="assets/sfx/zoom-in-out.mp3" data-start="35.482" data-duration="1.28" data-volume="0.304" data-track-index="46"></audio>
+<audio id="s063" src="assets/sfx/power-up.mp3" data-start="39.396" data-duration="2.038" data-volume="0.28" data-track-index="47"></audio>
+<audio id="s064" src="assets/sfx/balaie-air.mp3" data-start="41.806" data-duration="0.888" data-volume="0.304" data-track-index="48"></audio>
+<audio id="s065" src="assets/sfx/impact-basse.mp3" data-start="41.926" data-duration="1.149" data-volume="0.28" data-track-index="49"></audio>
+<audio id="s066" src="assets/sfx/pop-long.mp3" data-start="43.824" data-duration="0.522" data-volume="0.28" data-track-index="50"></audio>
+<audio id="s067" src="assets/sfx/touche.mp3" data-start="45.821" data-duration="0.313" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s068" src="assets/sfx/touche.mp3" data-start="46.161" data-duration="0.313" data-volume="0.176" data-track-index="52"></audio>
+<audio id="s069" src="assets/sfx/touche.mp3" data-start="46.331" data-duration="0.313" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s070" src="assets/sfx/touche.mp3" data-start="46.501" data-duration="0.313" data-volume="0.176" data-track-index="40"></audio>
+<audio id="s071" src="assets/sfx/touche.mp3" data-start="46.671" data-duration="0.313" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s072" src="assets/sfx/touche.mp3" data-start="46.841" data-duration="0.313" data-volume="0.176" data-track-index="42"></audio>
+<audio id="s073" src="assets/sfx/touche.mp3" data-start="47.181" data-duration="0.313" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s074" src="assets/sfx/touche.mp3" data-start="47.351" data-duration="0.313" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s075" src="assets/sfx/battements.mp3" data-start="47.935" data-duration="2.638" data-volume="0.4" data-track-index="45"></audio>
+<audio id="s076" src="assets/sfx/riser-synth.mp3" data-start="48.567" data-duration="3.0" data-volume="0.32" data-track-index="46"></audio>
+<audio id="s077" src="assets/sfx/impact-futur.mp3" data-start="49.516" data-duration="2.795" data-volume="0.44" data-track-index="47"></audio>
+<audio id="s078" src="assets/sfx/tonnerre-transition.mp3" data-start="49.516" data-duration="3.0" data-volume="0.32" data-track-index="48"></audio>
+<audio id="s079" src="assets/sfx/zoom-impact.mp3" data-start="50.149" data-duration="1.254" data-volume="0.32" data-track-index="49"></audio>
+<audio id="s080" src="assets/sfx/swoosh-court.mp3" data-start="50.465" data-duration="1.28" data-volume="0.24" data-track-index="50"></audio>
+<audio id="s081" src="assets/sfx/swoosh-court.mp3" data-start="50.781" data-duration="1.28" data-volume="0.24" data-track-index="51"></audio>
+<audio id="s082" src="assets/sfx/swoosh-court.mp3" data-start="51.097" data-duration="1.28" data-volume="0.24" data-track-index="52"></audio>
+<audio id="s083" src="assets/sfx/swoosh-court.mp3" data-start="51.413" data-duration="1.28" data-volume="0.24" data-track-index="53"></audio>
+<audio id="s084" src="assets/sfx/swoosh-court.mp3" data-start="51.73" data-duration="1.28" data-volume="0.24" data-track-index="40"></audio>
+<audio id="s085" src="assets/sfx/zoom-swipe.mp3" data-start="51.926" data-duration="1.097" data-volume="0.304" data-track-index="41"></audio>
+<audio id="s086" src="assets/sfx/impact-tambour.mp3" data-start="52.678" data-duration="3.0" data-volume="0.32" data-track-index="42"></audio>
+<audio id="s087" src="assets/sfx/obturateur.mp3" data-start="54.576" data-duration="1.463" data-volume="0.24" data-track-index="43"></audio>
+<audio id="s088" src="assets/sfx/swoosh-court.mp3" data-start="54.576" data-duration="1.28" data-volume="0.224" data-track-index="44"></audio>
+<audio id="s089" src="assets/sfx/pop-sec.mp3" data-start="54.876" data-duration="0.34" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s090" src="assets/sfx/obturateur.mp3" data-start="55.841" data-duration="1.463" data-volume="0.24" data-track-index="46"></audio>
+<audio id="s091" src="assets/sfx/swoosh-court.mp3" data-start="55.841" data-duration="1.28" data-volume="0.224" data-track-index="47"></audio>
+<audio id="s092" src="assets/sfx/pop-sec.mp3" data-start="56.141" data-duration="0.34" data-volume="0.176" data-track-index="48"></audio>
+<audio id="s093" src="assets/sfx/obturateur.mp3" data-start="57.106" data-duration="1.463" data-volume="0.24" data-track-index="49"></audio>
+<audio id="s094" src="assets/sfx/swoosh-court.mp3" data-start="57.106" data-duration="1.28" data-volume="0.224" data-track-index="50"></audio>
+<audio id="s095" src="assets/sfx/pop-sec.mp3" data-start="57.406" data-duration="0.34" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s096" src="assets/sfx/obturateur.mp3" data-start="58.371" data-duration="1.463" data-volume="0.24" data-track-index="52"></audio>
+<audio id="s097" src="assets/sfx/swoosh-court.mp3" data-start="58.371" data-duration="1.28" data-volume="0.224" data-track-index="53"></audio>
+<audio id="s098" src="assets/sfx/pop-sec.mp3" data-start="58.671" data-duration="0.34" data-volume="0.176" data-track-index="40"></audio>
+<audio id="s099" src="assets/sfx/obturateur.mp3" data-start="59.636" data-duration="1.463" data-volume="0.24" data-track-index="41"></audio>
+<audio id="s100" src="assets/sfx/swoosh-court.mp3" data-start="59.636" data-duration="1.28" data-volume="0.224" data-track-index="42"></audio>
+<audio id="s101" src="assets/sfx/pop-sec.mp3" data-start="59.936" data-duration="0.34" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s102" src="assets/sfx/obturateur.mp3" data-start="60.901" data-duration="1.463" data-volume="0.24" data-track-index="44"></audio>
+<audio id="s103" src="assets/sfx/swoosh-court.mp3" data-start="60.901" data-duration="1.28" data-volume="0.224" data-track-index="45"></audio>
+<audio id="s104" src="assets/sfx/pop-sec.mp3" data-start="61.201" data-duration="0.34" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s105" src="assets/sfx/obturateur.mp3" data-start="62.166" data-duration="1.463" data-volume="0.24" data-track-index="47"></audio>
+<audio id="s106" src="assets/sfx/swoosh-court.mp3" data-start="62.166" data-duration="1.28" data-volume="0.224" data-track-index="48"></audio>
+<audio id="s107" src="assets/sfx/pop-sec.mp3" data-start="62.466" data-duration="0.34" data-volume="0.176" data-track-index="49"></audio>
+<audio id="s108" src="assets/sfx/obturateur.mp3" data-start="63.43" data-duration="1.463" data-volume="0.24" data-track-index="50"></audio>
+<audio id="s109" src="assets/sfx/swoosh-court.mp3" data-start="63.43" data-duration="1.28" data-volume="0.224" data-track-index="51"></audio>
+<audio id="s110" src="assets/sfx/pop-sec.mp3" data-start="63.73" data-duration="0.34" data-volume="0.176" data-track-index="52"></audio>
+<audio id="s111" src="assets/sfx/obturateur.mp3" data-start="64.695" data-duration="1.463" data-volume="0.24" data-track-index="53"></audio>
+<audio id="s112" src="assets/sfx/swoosh-court.mp3" data-start="64.695" data-duration="1.28" data-volume="0.224" data-track-index="40"></audio>
+<audio id="s113" src="assets/sfx/pop-sec.mp3" data-start="64.995" data-duration="0.34" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s114" src="assets/sfx/obturateur.mp3" data-start="65.96" data-duration="1.463" data-volume="0.24" data-track-index="42"></audio>
+<audio id="s115" src="assets/sfx/swoosh-court.mp3" data-start="65.96" data-duration="1.28" data-volume="0.224" data-track-index="43"></audio>
+<audio id="s116" src="assets/sfx/pop-sec.mp3" data-start="66.26" data-duration="0.34" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s117" src="assets/sfx/obturateur.mp3" data-start="67.225" data-duration="1.463" data-volume="0.24" data-track-index="45"></audio>
+<audio id="s118" src="assets/sfx/swoosh-court.mp3" data-start="67.225" data-duration="1.28" data-volume="0.224" data-track-index="46"></audio>
+<audio id="s119" src="assets/sfx/pop-sec.mp3" data-start="67.525" data-duration="0.34" data-volume="0.176" data-track-index="47"></audio>
+<audio id="s120" src="assets/sfx/obturateur.mp3" data-start="68.49" data-duration="1.463" data-volume="0.24" data-track-index="48"></audio>
+<audio id="s121" src="assets/sfx/swoosh-court.mp3" data-start="68.49" data-duration="1.28" data-volume="0.224" data-track-index="49"></audio>
+<audio id="s122" src="assets/sfx/pop-sec.mp3" data-start="68.79" data-duration="0.34" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s123" src="assets/sfx/obturateur.mp3" data-start="69.755" data-duration="1.463" data-volume="0.24" data-track-index="51"></audio>
+<audio id="s124" src="assets/sfx/swoosh-court.mp3" data-start="69.755" data-duration="1.28" data-volume="0.224" data-track-index="52"></audio>
+<audio id="s125" src="assets/sfx/pop-sec.mp3" data-start="70.055" data-duration="0.34" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s126" src="assets/sfx/impact-basse.mp3" data-start="71.02" data-duration="1.149" data-volume="0.32" data-track-index="40"></audio>
+<audio id="s127" src="assets/sfx/paillettes.mp3" data-start="71.02" data-duration="1.646" data-volume="0.28" data-track-index="41"></audio>
+<audio id="s128" src="assets/sfx/swoosh-vitesse.mp3" data-start="72.165" data-duration="2.638" data-volume="0.304" data-track-index="42"></audio>
+<audio id="s129" src="assets/sfx/pop-long.mp3" data-start="73.55" data-duration="0.522" data-volume="0.28" data-track-index="43"></audio>
+<audio id="s130" src="assets/sfx/papier-glisse.mp3" data-start="74.695" data-duration="1.123" data-volume="0.304" data-track-index="44"></audio>
+<audio id="s131" src="assets/sfx/feuillette.mp3" data-start="75.447" data-duration="1.437" data-volume="0.28" data-track-index="45"></audio>
+<audio id="s132" src="assets/sfx/scintille-whoosh.mp3" data-start="77.225" data-duration="3.0" data-volume="0.304" data-track-index="46"></audio>
+<audio id="s133" src="assets/sfx/magie.mp3" data-start="77.345" data-duration="3.0" data-volume="0.28" data-track-index="47"></audio>
+<audio id="s134" src="assets/sfx/impact-futur.mp3" data-start="81.14" data-duration="2.795" data-volume="0.36" data-track-index="48"></audio>
+<audio id="s135" src="assets/sfx/clavier-tel-2.mp3" data-start="81.772" data-duration="3.0" data-volume="0.24" data-track-index="49"></audio>
+<audio id="s136" src="assets/sfx/zoom-expand.mp3" data-start="82.917" data-duration="0.679" data-volume="0.304" data-track-index="50"></audio>
+<audio id="s137" src="assets/sfx/swoosh-monte.mp3" data-start="83.037" data-duration="1.071" data-volume="0.28" data-track-index="51"></audio>
+<audio id="s138" src="assets/sfx/impact-basse.mp3" data-start="83.67" data-duration="1.149" data-volume="0.32" data-track-index="52"></audio>
+<audio id="s139" src="assets/sfx/cloche-succes.mp3" data-start="84.302" data-duration="2.429" data-volume="0.32" data-track-index="53"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#grille", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 2400px", duration: 86.83, ease: "none" }, 0);
-tl.fromTo("#h1", { x: 0, y: 0 }, { x: 500, y: 700, duration: 86.83, ease: "sine.inOut" }, 0);
-tl.fromTo("#h2", { x: 0, y: 0 }, { x: -420, y: -900, duration: 86.83, ease: "sine.inOut" }, 0);
+tl.fromTo("#grille", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 2400px", duration: 87.46, ease: "none" }, 0);
+tl.fromTo("#h1", { x: 0, y: 0 }, { x: 500, y: 700, duration: 87.46, ease: "sine.inOut" }, 0);
+tl.fromTo("#h2", { x: 0, y: 0 }, { x: -420, y: -900, duration: 87.46, ease: "sine.inOut" }, 0);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 7.59, ease: "sine.inOut", immediateRender: false }, 0.183);
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 7.773);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 5.059, ease: "sine.inOut", immediateRender: false }, 10.303);
@@ -961,15 +1033,111 @@ tl.fromTo("#pn-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, ro
 tl.fromTo("#pn-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 81.772);
 tl.to("#pn", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 82.877);
 tl.fromTo("#cam", { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }, 83.037);
-tl.fromTo("#rayons2", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 3.793, ease: "none", immediateRender: false }, 83.037);
+tl.fromTo("#rayons2", { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 30, duration: 4.423, ease: "none", immediateRender: false }, 83.037);
 tl.fromTo("#logo2", { opacity: 0, scale: 0.2, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 83.037);
-tl.to("#logo2", { scale: 1.06, duration: 3.293, ease: "sine.inOut" }, 83.537);
+tl.to("#logo2", { scale: 1.06, duration: 3.923, ease: "sine.inOut" }, 83.537);
 tl.fromTo("#fin1", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 83.67);
-tl.to("#fin1", { scale: 1.06, duration: 3.74, ease: "none" }, 83.94);
+tl.to("#fin1", { scale: 1.06, duration: 4.37, ease: "none" }, 83.94);
 tl.fromTo("#url", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 84.302);
 tl.fromTo("#fin2", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 84.935);
-tl.to("#fin2", { opacity: 0, duration: 0.15 }, 87.68);
-tl.fromTo("#barre", { scaleX: 0 }, { scaleX: 1, duration: 2.528, ease: "none", immediateRender: false }, 84.302);
+tl.to("#fin2", { opacity: 0, duration: 0.15 }, 88.31);
+tl.fromTo("#barre", { scaleX: 0 }, { scaleX: 1, duration: 3.158, ease: "none", immediateRender: false }, 84.302);
+tl.fromTo("#st0_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 0.15);
+tl.to("#st0_0", { opacity: 0, duration: 0.06 }, 1.701);
+tl.fromTo("#st0_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 1.771);
+tl.to("#st0_1", { opacity: 0, duration: 0.06 }, 3.142);
+tl.fromTo("#st0_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 3.212);
+tl.to("#st0_2", { opacity: 0, duration: 0.06 }, 4.943);
+tl.fromTo("#st0_3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 5.013);
+tl.to("#st0_3", { opacity: 0, duration: 0.06 }, 6.864);
+tl.fromTo("#st1_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 7.673);
+tl.to("#st1_0", { opacity: 0, duration: 0.06 }, 9.406);
+tl.fromTo("#st1_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 9.476);
+tl.to("#st1_1", { opacity: 0, duration: 0.06 }, 10.277);
+tl.fromTo("#st2_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 10.347);
+tl.to("#st2_0", { opacity: 0, duration: 0.06 }, 12.263);
+tl.fromTo("#st2_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 12.333);
+tl.to("#st2_1", { opacity: 0, duration: 0.06 }, 14.104);
+tl.fromTo("#st3_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 15.312);
+tl.to("#st3_0", { opacity: 0, duration: 0.06 }, 16.772);
+tl.fromTo("#st3_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 16.842);
+tl.to("#st3_1", { opacity: 0, duration: 0.06 }, 17.131);
+tl.fromTo("#st4_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 17.542);
+tl.to("#st4_0", { opacity: 0, duration: 0.06 }, 19.409);
+tl.fromTo("#st4_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 19.479);
+tl.to("#st4_1", { opacity: 0, duration: 0.06 }, 21.285);
+tl.fromTo("#st4_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 21.355);
+tl.to("#st4_2", { opacity: 0, duration: 0.06 }, 22.918);
+tl.fromTo("#st5_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 22.988);
+tl.to("#st5_0", { opacity: 0, duration: 0.06 }, 24.253);
+tl.fromTo("#st5_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 24.323);
+tl.to("#st5_1", { opacity: 0, duration: 0.06 }, 25.559);
+tl.fromTo("#st6_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 25.629);
+tl.to("#st6_0", { opacity: 0, duration: 0.06 }, 26.226);
+tl.fromTo("#st7_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 27.862);
+tl.to("#st7_0", { opacity: 0, duration: 0.06 }, 29.367);
+tl.fromTo("#st7_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 29.437);
+tl.to("#st7_1", { opacity: 0, duration: 0.06 }, 31.32);
+tl.fromTo("#st7_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 31.39);
+tl.to("#st7_2", { opacity: 0, duration: 0.06 }, 32.258);
+tl.fromTo("#st8_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 32.328);
+tl.to("#st8_0", { opacity: 0, duration: 0.06 }, 33.544);
+tl.fromTo("#st8_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 33.614);
+tl.to("#st8_1", { opacity: 0, duration: 0.06 }, 34.925);
+tl.fromTo("#st8_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 34.995);
+tl.to("#st8_2", { opacity: 0, duration: 0.06 }, 35.568);
+tl.fromTo("#st9_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 35.638);
+tl.to("#st9_0", { opacity: 0, duration: 0.06 }, 37.126);
+tl.fromTo("#st9_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 37.196);
+tl.to("#st9_1", { opacity: 0, duration: 0.06 }, 37.83);
+tl.fromTo("#st9_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 37.9);
+tl.to("#st9_2", { opacity: 0, duration: 0.06 }, 39.137);
+tl.fromTo("#st9_3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 39.207);
+tl.to("#st9_3", { opacity: 0, duration: 0.06 }, 39.609);
+tl.fromTo("#st10_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 41.776);
+tl.to("#st10_0", { opacity: 0, duration: 0.06 }, 43.097);
+tl.fromTo("#st10_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 43.167);
+tl.to("#st10_1", { opacity: 0, duration: 0.06 }, 44.111);
+tl.fromTo("#st11_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 45.771);
+tl.to("#st11_0", { opacity: 0, duration: 0.06 }, 46.898);
+tl.fromTo("#st11_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 46.968);
+tl.to("#st11_1", { opacity: 0, duration: 0.06 }, 47.677);
+tl.fromTo("#st12_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 49.516);
+tl.to("#st12_0", { opacity: 0, duration: 0.06 }, 51.615);
+tl.fromTo("#st13_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 51.996);
+tl.to("#st13_0", { opacity: 0, duration: 0.06 }, 52.66);
+tl.fromTo("#st14_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 54.426);
+tl.to("#st14_0", { opacity: 0, duration: 0.06 }, 56.151);
+tl.fromTo("#st14_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 56.221);
+tl.to("#st14_1", { opacity: 0, duration: 0.06 }, 57.835);
+tl.fromTo("#st14_2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 57.905);
+tl.to("#st14_2", { opacity: 0, duration: 0.06 }, 59.574);
+tl.fromTo("#st14_3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 59.644);
+tl.to("#st14_3", { opacity: 0, duration: 0.06 }, 60.528);
+tl.fromTo("#st14_4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 60.598);
+tl.to("#st14_4", { opacity: 0, duration: 0.06 }, 62.211);
+tl.fromTo("#st14_5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 62.281);
+tl.to("#st14_5", { opacity: 0, duration: 0.06 }, 63.51);
+tl.fromTo("#st15_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 70.97);
+tl.to("#st15_0", { opacity: 0, duration: 0.06 }, 71.657);
+tl.fromTo("#st16_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 72.185);
+tl.to("#st16_0", { opacity: 0, duration: 0.06 }, 73.429);
+tl.fromTo("#st16_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 73.499);
+tl.to("#st16_1", { opacity: 0, duration: 0.06 }, 75.022);
+tl.fromTo("#st17_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 75.092);
+tl.to("#st17_0", { opacity: 0, duration: 0.06 }, 76.075);
+tl.fromTo("#st17_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 76.145);
+tl.to("#st17_1", { opacity: 0, duration: 0.06 }, 77.205);
+tl.fromTo("#st18_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 77.275);
+tl.to("#st18_0", { opacity: 0, duration: 0.06 }, 79.085);
+tl.fromTo("#st18_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 79.155);
+tl.to("#st18_1", { opacity: 0, duration: 0.06 }, 80.556);
+tl.fromTo("#st19_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 81.04);
+tl.to("#st19_0", { opacity: 0, duration: 0.06 }, 82.334);
+tl.fromTo("#st20_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 83.187);
+tl.to("#st20_0", { opacity: 0, duration: 0.06 }, 84.904);
+tl.fromTo("#st20_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 84.974);
+tl.to("#st20_1", { opacity: 0, duration: 0.06 }, 86.58);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>
