@@ -3,7 +3,7 @@
 
 Même voix (Nicolas, tools/voix.json), musique de motivation Mixkit « Driving Ambition » (demande : pas de musique « beat »), mêmes temps que tools/construire.py, mais le style
 de la vidéo de la JE-FPA : aplats unis (blanc, nuit, bleu du site), texte aligné à gauche qui se construit ligne par ligne au
-rythme de la voix, étiquettes empilées sur la photo du campus, vraies captures du site en plein écran, portraits en couleur,
+rythme de la voix, étiquettes empilées sur des photos de l'UFHB, vraies captures du site en plein écran, portraits en couleur,
 coupes franches, sous-titres en boîtes bleues seulement sur les images. Aucun flash, aucune secousse, aucun rayon.
 
 Utilisation : python3 tools/construire-sobre.py [dossier de sortie]   (par défaut : le dossier du projet → index.html)"""
@@ -99,8 +99,9 @@ def bloc(i, lignes, t0, t1, y, fond_="nuit", taille=88, x=80, sortie=True):
 
 def plein(i, src, t0, t1, zoom=(1.0, 1.08), pan=(0, 0), ouverture=False, m0=None, pos="50% 50%"):
     """photo (ou capture vidéo si m0 est donné) en plein écran, lent zoom ; ouverture = s'ouvre depuis une ligne horizontale"""
+    glisse = isinstance(pos, tuple)   # pos = (départ, arrivée) : la caméra glisse sur une photo plus large que l'écran
     if m0 is None:
-        media = f'<img src="{src}" style="object-position:{pos}">'
+        media = f'<img src="{src}" style="object-position:{pos[0] if glisse else pos}">'
     else:
         PISTE[0] = 20 + (PISTE[0] - 19) % 6
         media = (f'<video id="{i}-v" src="{src}" data-start="{r(t0)}" data-duration="{r(t1 - t0)}" data-media-start="{r(m0)}" '
@@ -110,6 +111,8 @@ def plein(i, src, t0, t1, zoom=(1.0, 1.08), pan=(0, 0), ouverture=False, m0=None
     if ouverture:
         j(f'tl.fromTo("#{i}", {{ clipPath: "inset(49.8% 0% 49.8% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut", immediateRender: false }}, {r(t0)});')
     j(f'tl.fromTo("#{i}", {{ scale: {zoom[0]}, x: {pan[0]} }}, {{ scale: {zoom[1]}, x: {pan[1]}, duration: {r(t1 - t0)}, ease: "none", immediateRender: false }}, {r(t0)});')
+    if glisse:
+        j(f'tl.fromTo("#{i} img", {{ objectPosition: "{pos[0]}" }}, {{ objectPosition: "{pos[1]}", duration: {r(t1 - t0)}, ease: "sine.inOut", immediateRender: false }}, {r(t0)});')
     cache(f"#{i}", t1)
 
 
@@ -139,10 +142,16 @@ for k in range(len(CAM) - 1):
     j(f'tl.fromTo("#cam", {{ scale: 1 }}, {{ scale: 1.03, duration: {r(z - a)}, ease: "sine.inOut", immediateRender: false }}, {r(a)});')
 
 # ================================================================== 1. campus + étiquettes (0 – 5,24)
-plein("s1", "assets/img/campus.jpg", 0, t("questions") - 0.2, zoom=(1.12, 1.24), pan=(40, -60), pos="62% 50%")
-etiquette("campus", "e1", "Cocody, Abidjan", t("cocody"), 5.04, 230)
-etiquette("campus", "e2", "Université Félix<br>Houphouët-Boigny", t("universite"), 5.04, 330)
-etiquette("campus", "e3", "Filière Professionnalisée<br>Actuariat", t("filiere"), 5.04, 486)
+# photos libres de l'UFHB (Wikimedia Commons, CC0 ; voir assets/img/SOURCES-commons.md) : l'entrée « Abidjan-Cocody »,
+# le grand panneau « UFHB » (la caméra glisse sur les lettres), puis le bâtiment de l'UFR (photo du site)
+plein("s1", "assets/img/ufhb-entree.jpg", 0, t("universite"), zoom=(1.08, 1.14), pos=("55% 50%", "72% 50%"))
+coupe(t("universite"), "balaie-court", 0.2)
+plein("s1b", "assets/img/ufhb-panneau.jpg", t("universite"), t("filiere"), zoom=(1.04, 1.1), pos=("40% 50%", "100% 50%"))
+coupe(t("filiere"), "balaie-court", 0.2)
+plein("s1c", "assets/img/formation-10.jpg", t("filiere"), t("questions") - 0.2, zoom=(1.1, 1.2), pos=("30% 50%", "60% 50%"))
+etiquette("campus", "e1", "Cocody, Abidjan", t("cocody"), 5.04, 650)
+etiquette("campus", "e2", "Université Félix<br>Houphouët-Boigny", t("universite"), 5.04, 750)
+etiquette("campus", "e3", "Filière Professionnalisée<br>Actuariat", t("filiere"), 5.04, 906)
 son(0, "riser-tech", 0.2)
 
 # ================================================================== 2. « à des questions dont personne ne connaît encore la réponse » (nuit)
