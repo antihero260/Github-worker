@@ -260,13 +260,53 @@ son(b(76.5), "riser-synth", 0.4)
 # ================================================================== 5. 2e DROP (b78–b128) : L'ÉQUIPE, les 13 membres, puis le reste du site
 flash(b(78), 1); secousse("#sec", b(78), 34)
 son(b(78), "impact-futur", 0.55); son(b(78), "tonnerre-transition", 0.4)
-# pas de photo de groupe du bureau : l'orbite des 13 portraits, telle qu'elle est sur le site
-H.append('<img class="logo" id="orb" src="assets/img/orbite.jpg" style="top:720px;width:1000px;height:1000px;margin-left:-500px;filter:drop-shadow(0 0 80px rgba(92,194,255,.45))">')
-j(f'tl.fromTo("#orb", {{ opacity: 0, scale: 0.3, rotation: -90 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "power4.out", immediateRender: false }}, {b(78)});')
-j(f'tl.to("#orb", {{ rotation: 12, scale: 1.08, duration: {r(b(82) - b(78) - 0.5)}, ease: "none" }}, {r(b(78) + 0.5)});')
-cache("#orb", b(82))
-slam("eq1", "L'ÉQUIPE.", b(78), b(82), 250, 230, "zoom")
-sous("eq2", "Bureau 2026–2027", b(79), b(82), 520)
+# pas de photo de groupe du bureau : la bande de portraits collés de l'accueil du site, en grand, qui s'ouvre portrait par portrait
+BANDE = [(1, "Vice-président"), (2, "Secrétariat"), (0, "Président"), (4, "Informatique"), (3, "Trésorerie"), (6, "Communication")]
+BX, BY, BW, BH, GAP, OUVERT = 30, 600, 1020, 1240, 8, 540
+FERME = (BW - OUVERT - GAP * 5) / 5
+
+
+def bande_etat(actif):
+    """positions (gauche, largeur) des 6 panneaux ; actif = None : tous égaux"""
+    out, x = [], 0
+    for k in range(6):
+        w = (BW - GAP * 5) / 6 if actif is None else (OUVERT if k == actif else FERME)
+        out.append((x, w)); x += w + GAP
+    return out
+
+
+H.append(f'<div id="bande" style="position:absolute;left:{BX}px;top:{BY}px;width:{BW}px;height:{BH}px;opacity:0">' + "".join(
+    f'<div class="bp" id="bp{k}" style="position:absolute;inset:0;clip-path:inset(0px {BW}px 0px 0px round 26px)">'
+    f'<img id="bpi{k}" src="assets/membres/m{m:02d}.jpg" style="position:absolute;top:0;left:0;width:{OUVERT}px;height:{BH}px;object-fit:cover;object-position:50% 25%">'
+    f'<div id="bpc{k}" style="position:absolute;left:0;width:{OUVERT}px;bottom:34px;text-align:center;opacity:0">'
+    f'<span style="display:inline-block;padding:12px 30px;border-radius:40px;background:#1E6FD9;font-weight:800;font-size:40px;letter-spacing:.06em;text-transform:uppercase">{role}</span></div>'
+    f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,41,0) 60%,rgba(6,22,41,.7) 100%)"></div></div>'
+    for k, (m, role) in enumerate(BANDE)) + '</div>')
+montre("#bande", b(78))
+
+
+def bande_vers(actif, t, d):
+    for k, (x, w) in enumerate(bande_etat(actif)):
+        j(f'tl.to("#bp{k}", {{ clipPath: "inset(0px {r(BW - x - w)}px 0px {r(x)}px round 26px)", duration: {d}, ease: "power3.inOut" }}, {r(t)});')
+        j(f'tl.to("#bpi{k}", {{ x: {r(x + w / 2 - OUVERT / 2)}, duration: {d}, ease: "power3.inOut" }}, {r(t)});')
+        j(f'tl.to("#bpc{k}", {{ x: {r(x + w / 2 - OUVERT / 2)}, opacity: {1 if k == actif else 0}, duration: {d}, ease: "power3.inOut" }}, {r(t)});')
+
+
+# entrée : les panneaux tombent un par un, tous égaux
+for k, (x, w) in enumerate(bande_etat(None)):
+    j(f'tl.set("#bp{k}", {{ clipPath: "inset(0px {r(BW - x - w)}px 0px {r(x)}px round 26px)" }}, {r(b(78) - 0.01)});')
+    j(f'tl.set("#bpi{k}", {{ x: {r(x + w / 2 - OUVERT / 2)} }}, {r(b(78) - 0.01)});')
+    j(f'tl.set("#bpc{k}", {{ x: {r(x + w / 2 - OUVERT / 2)} }}, {r(b(78) - 0.01)});')
+    j(f'tl.fromTo("#bp{k}", {{ y: -1400 }}, {{ y: 0, duration: 0.32, ease: "power4.out", immediateRender: false }}, {r(b(78) + k * 0.06)});')
+# puis le président s'ouvre, et les autres à tour de rôle (un demi-temps chacun)
+ORDRE = [2, 3, 4, 5, 1, 0]
+for n, k in enumerate(ORDRE):
+    t = b(79 + n * 0.5)
+    bande_vers(k, t, 0.3)
+    son(t, "swoosh-court" if n else "zoom-impact", 0.3 if n else 0.4)
+j(f'tl.to("#bande", {{ opacity: 0, scale: 1.15, duration: 0.14 }}, {r(b(82) - 0.14)});')
+slam("eq1", "L'ÉQUIPE.", b(78), b(82), 220, 230, "zoom")
+sous("eq2", "Bureau 2026–2027", b(79), b(82), 480)
 
 transition(b(82), "zoom-swipe")
 telephone("t7", "c07-equipe", b(82), b(86), 3.4, y=720, entree="zoom", rot=(-12, 12))
