@@ -1,0 +1,77 @@
+/* Pub AE-FPA, version sobre « à la JE-FPA » : aplats unis, texte aligné à gauche qui se construit ligne par ligne,
+   étiquettes empilées, vraies captures du site en plein écran, portraits en noir et blanc. Couleurs du site AE-FPA. */
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+:root { --blanc: #F8F8F8; --encre: #0F2D49; --nuit: #0A1A2E; --bleu: #2B78B8; --ciel: #8CCBF5; --jaune: #F3CD4E; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; background: var(--nuit); }
+#cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* aplats de fond */
+.fond { position: absolute; inset: -120px; opacity: 0; }
+.fond.blanc { background: var(--blanc); }
+.fond.nuit { background: var(--nuit); }
+.fond.bleu { background: var(--bleu); }
+.moitie { position: absolute; left: -120px; right: -120px; bottom: -120px; height: 1080px; background: var(--bleu); opacity: 0; }
+
+/* photo ou capture du site en plein écran */
+.plein { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.plein img, .plein video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* texte qui se construit ligne par ligne */
+.bloc { position: absolute; left: 80px; right: 70px; font-weight: 700; font-size: 88px; line-height: 1.13; letter-spacing: -0.025em; opacity: 0; }
+.bloc .l { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.bloc .l > span { display: inline-block; }
+.bloc.sur-blanc { color: var(--encre); }
+.bloc.sur-blanc .a { color: var(--bleu); }
+.bloc.sur-nuit .a { color: var(--ciel); }
+.bloc.sur-bleu .a { color: var(--encre); }
+.bloc .p { font-size: 0.5em; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.bloc .g { font-size: 2.3em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+.bloc .boite { background: var(--bleu); color: #fff; padding: 0 0.18em 0.04em; }
+.bloc .petit { font-size: 0.42em; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bleu); line-height: 2; }
+
+/* étiquettes empilées (la dernière en bleu, les précédentes en encre) */
+.tag { position: absolute; left: 60px; padding: 12px 24px 14px; font-weight: 700; font-size: 40px; line-height: 1.15; color: #fff; background: var(--bleu); opacity: 0; }
+
+/* sous-titres : morceaux de phrase dans une boîte bleue, au centre */
+.cap { position: absolute; left: 70px; right: 70px; top: 1500px; text-align: center; opacity: 0; z-index: 9; }
+.cap span { display: inline; background: var(--bleu); color: #fff; font-weight: 700; font-size: 44px; line-height: 1.45; padding: 6px 18px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* frise verticale (rencontres, supports, transmission) */
+.frise { position: absolute; left: 90px; top: 560px; width: 900px; }
+.frise .trait { position: absolute; left: 10px; top: 30px; width: 4px; height: 760px; background: var(--bleu); transform-origin: 50% 0; transform: scaleY(0); }
+.frise .et { position: absolute; left: 0; opacity: 0; }
+.frise .et i { position: absolute; left: 0; top: 30px; width: 24px; height: 24px; border-radius: 50%; background: var(--ciel); }
+.frise .et b { display: block; margin-left: 64px; font-size: 92px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.frise .et small { display: block; margin-left: 66px; font-size: 34px; font-weight: 600; color: var(--ciel); }
+
+/* grille de portraits noir et blanc */
+.grille { position: absolute; left: 80px; top: 240px; width: 920px; }
+.grille .case { position: absolute; width: 296px; height: 360px; overflow: hidden; opacity: 0; }
+.grille .case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); }
+
+/* grand portrait noir et blanc avec nom et rôle */
+.portrait { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; background: var(--nuit); }
+.portrait .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1380px; overflow: hidden; }
+.portrait .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); }
+.portrait .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,26,46,0) 62%, rgba(10,26,46,0.9) 100%); }
+.portrait .nom { position: absolute; left: 70px; top: 1180px; font-size: 76px; font-weight: 700; letter-spacing: -0.02em; }
+.portrait .role { position: absolute; left: 72px; top: 1282px; font-size: 38px; font-weight: 600; color: var(--ciel); }
+
+/* bande des 13 membres qui défile de droite à gauche, en noir et blanc */
+.defile { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--nuit); }
+.defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
+.carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 20px; overflow: hidden; vertical-align: top; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); }
+.carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 18px 18px; background: linear-gradient(180deg, rgba(10,26,46,0) 0%, rgba(10,26,46,0.92) 55%); }
+.carte .n { display: block; font-size: 34px; font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
+.carte .r { display: block; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ciel); white-space: normal; }
+.defile .voile { position: absolute; inset: 0; background: rgba(10, 26, 46, 0.72); opacity: 0; }
+
+/* vraies captures du site (barre du haut, logo) */
+.capture { position: absolute; opacity: 0; overflow: hidden; border-radius: 30px; box-shadow: 0 20px 50px rgba(15, 45, 73, 0.18); }
+.capture img { display: block; width: 100%; height: auto; }
+.logo { position: absolute; opacity: 0; border-radius: 50%; }
+.url { position: absolute; left: 80px; font-size: 44px; font-weight: 600; color: #5B6B7B; opacity: 0; }
