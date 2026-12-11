@@ -78,3 +78,28 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 /* sous-titres discrets de la voix off, sous le téléphone */
 .st { position: absolute; left: 60px; right: 60px; top: 1790px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.5; color: #fff; opacity: 0; z-index: 5; }
 .st span { background: rgba(4, 14, 28, 0.82); padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* bande des 13 membres qui défile de droite à gauche */
+.defile { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.defile .incl { position: absolute; left: -420px; top: 60px; width: 1920px; height: 1800px; transform: rotate(-8deg); }
+.defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
+.carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 26px; border-radius: 30px; overflow: hidden; vertical-align: top;
+  box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.85), 0 30px 60px rgba(0, 0, 0, 0.5); background: #0A2547; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 14px 18px; text-align: center; background: linear-gradient(180deg, rgba(6,22,41,0) 0%, rgba(6,22,41,0.92) 55%); }
+.carte .n { display: block; font-family: "Anton"; text-transform: uppercase; font-size: 36px; line-height: 1.05; color: #fff; white-space: normal; }
+.carte .r { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 30px; background: var(--bleu); font-weight: 800; font-size: 19px; letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; }
+.defile .voile { position: absolute; inset: 0; background: radial-gradient(60% 22% at 50% 50%, rgba(6,22,41,0.85) 0%, rgba(6,22,41,0) 100%); }
+
+/* motion design : volets de transition, particules, anneaux, gros numéro, reflet */
+.volet { position: absolute; top: -300px; left: 0; width: 760px; height: 2520px; transform: translateX(1600px) skewX(-18deg); pointer-events: none; z-index: 4; }
+#volA { background: var(--ciel); } #volB { background: var(--bleu); }
+.part { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--ciel); box-shadow: 0 0 18px var(--ciel); }
+.anneau { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px dashed rgba(92, 194, 255, 0.28); }
+.membre .grosnum { position: absolute; left: -40px; top: 120px; font-family: "Anton"; font-size: 620px; line-height: 1; color: transparent;
+  -webkit-text-stroke: 4px rgba(92, 194, 255, 0.35); }
+.membre .brille { position: absolute; top: -100px; left: 0; width: 220px; height: 1200px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-400px) rotate(18deg); }
+.compteur { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton"; font-size: 220px; line-height: 1; color: #fff; }
+.compteur b { position: absolute; left: 0; right: 0; opacity: 0; font-weight: 400; }
+.compteur b span { display: inline-block; background: var(--bleu); padding: 0 34px 8px; border-radius: 12px; }

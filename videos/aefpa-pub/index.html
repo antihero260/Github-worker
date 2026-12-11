@@ -82,11 +82,64 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 /* sous-titres discrets de la voix off, sous le téléphone */
 .st { position: absolute; left: 60px; right: 60px; top: 1790px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.5; color: #fff; opacity: 0; z-index: 5; }
 .st span { background: rgba(4, 14, 28, 0.82); padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* bande des 13 membres qui défile de droite à gauche */
+.defile { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.defile .incl { position: absolute; left: -420px; top: 60px; width: 1920px; height: 1800px; transform: rotate(-8deg); }
+.defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
+.carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 26px; border-radius: 30px; overflow: hidden; vertical-align: top;
+  box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.85), 0 30px 60px rgba(0, 0, 0, 0.5); background: #0A2547; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 14px 18px; text-align: center; background: linear-gradient(180deg, rgba(6,22,41,0) 0%, rgba(6,22,41,0.92) 55%); }
+.carte .n { display: block; font-family: "Anton"; text-transform: uppercase; font-size: 36px; line-height: 1.05; color: #fff; white-space: normal; }
+.carte .r { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 30px; background: var(--bleu); font-weight: 800; font-size: 19px; letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; }
+.defile .voile { position: absolute; inset: 0; background: radial-gradient(60% 22% at 50% 50%, rgba(6,22,41,0.85) 0%, rgba(6,22,41,0) 100%); }
+
+/* motion design : volets de transition, particules, anneaux, gros numéro, reflet */
+.volet { position: absolute; top: -300px; left: 0; width: 760px; height: 2520px; transform: translateX(1600px) skewX(-18deg); pointer-events: none; z-index: 4; }
+#volA { background: var(--ciel); } #volB { background: var(--bleu); }
+.part { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--ciel); box-shadow: 0 0 18px var(--ciel); }
+.anneau { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px dashed rgba(92, 194, 255, 0.28); }
+.membre .grosnum { position: absolute; left: -40px; top: 120px; font-family: "Anton"; font-size: 620px; line-height: 1; color: transparent;
+  -webkit-text-stroke: 4px rgba(92, 194, 255, 0.35); }
+.membre .brille { position: absolute; top: -100px; left: 0; width: 220px; height: 1200px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-400px) rotate(18deg); }
+.compteur { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton"; font-size: 220px; line-height: 1; color: #fff; }
+.compteur b { position: absolute; left: 0; right: 0; opacity: 0; font-weight: 400; }
+.compteur b span { display: inline-block; background: var(--bleu); padding: 0 34px 8px; border-radius: 12px; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="87.46" data-width="1080" data-height="1920">
 <div id="cam"><div id="sec">
 <div id="fond"></div><div id="grille"></div><div class="halo" id="h1"></div><div class="halo" id="h2"></div>
+<div class="part" id="pa0" style="left:683px;top:308px;width:18px;height:18px;opacity:0.28"></div>
+<div class="part" id="pa1" style="left:212px;top:748px;width:8px;height:8px;opacity:0.35"></div>
+<div class="part" id="pa2" style="left:196px;top:888px;width:18px;height:18px;opacity:0.29"></div>
+<div class="part" id="pa3" style="left:889px;top:121px;width:8px;height:8px;opacity:0.53"></div>
+<div class="part" id="pa4" style="left:146px;top:1181px;width:18px;height:18px;opacity:0.35"></div>
+<div class="part" id="pa5" style="left:292px;top:593px;width:18px;height:18px;opacity:0.30"></div>
+<div class="part" id="pa6" style="left:651px;top:1147px;width:10px;height:10px;opacity:0.51"></div>
+<div class="part" id="pa7" style="left:404px;top:762px;width:8px;height:8px;opacity:0.28"></div>
+<div class="part" id="pa8" style="left:142px;top:1267px;width:10px;height:10px;opacity:0.49"></div>
+<div class="part" id="pa9" style="left:663px;top:953px;width:18px;height:18px;opacity:0.36"></div>
+<div class="part" id="pa10" style="left:388px;top:1431px;width:10px;height:10px;opacity:0.39"></div>
+<div class="part" id="pa11" style="left:1033px;top:1792px;width:14px;height:14px;opacity:0.38"></div>
+<div class="part" id="pa12" style="left:169px;top:241px;width:18px;height:18px;opacity:0.40"></div>
+<div class="part" id="pa13" style="left:1021px;top:863px;width:8px;height:8px;opacity:0.28"></div>
+<div class="part" id="pa14" style="left:662px;top:696px;width:14px;height:14px;opacity:0.51"></div>
+<div class="part" id="pa15" style="left:954px;top:140px;width:8px;height:8px;opacity:0.46"></div>
+<div class="part" id="pa16" style="left:153px;top:124px;width:14px;height:14px;opacity:0.70"></div>
+<div class="part" id="pa17" style="left:932px;top:582px;width:18px;height:18px;opacity:0.41"></div>
+<div class="part" id="pa18" style="left:965px;top:727px;width:10px;height:10px;opacity:0.47"></div>
+<div class="part" id="pa19" style="left:466px;top:1573px;width:14px;height:14px;opacity:0.36"></div>
+<div class="part" id="pa20" style="left:820px;top:1877px;width:18px;height:18px;opacity:0.45"></div>
+<div class="part" id="pa21" style="left:589px;top:1809px;width:10px;height:10px;opacity:0.64"></div>
+<div class="part" id="pa22" style="left:590px;top:1446px;width:18px;height:18px;opacity:0.56"></div>
+<div class="part" id="pa23" style="left:799px;top:472px;width:10px;height:10px;opacity:0.32"></div>
+<div class="part" id="pa24" style="left:497px;top:24px;width:18px;height:18px;opacity:0.33"></div>
+<div class="part" id="pa25" style="left:597px;top:8px;width:10px;height:10px;opacity:0.42"></div>
+<div class="anneau" id="an0" style="width:1500px;height:1500px;margin:-750px 0 0 -750px"></div>
+<div class="anneau" id="an1" style="width:1050px;height:1050px;margin:-525px 0 0 -525px"></div>
 <div class="plein" id="hk0"><img src="assets/img/accueil-01.jpg"><div class="bleu"></div><div class="teinte"></div></div>
 <div class="mot" id="hm0" style="top:820px;font-size:190px">TOUTE</div>
 <div class="plein" id="hk1"><img src="assets/img/journal-15.jpg"><div class="bleu"></div><div class="teinte"></div></div>
@@ -171,22 +224,24 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="mot" id="eq1" style="top:220px;font-size:230px">L'ÉQUIPE.</div>
 <div class="sous" id="eq2" style="top:480px">Bureau 2026–2027</div>
 <div class="tel" id="t7" style="top:720px"><div class="ecran"><video id="t7-v" class="" src="assets/captures/c07-equipe.mp4" data-start="52.046" data-duration="2.53" data-media-start="3.4" data-track-index="21" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
-<div class="mot " id="a9" style="top:260px;font-size:180px"><span class="w" id="a9-0"><span class='boite'>13</span></span> <span class="w" id="a9-1">MEMBRES.</span></div>
-<div class="membre" id="mb0"><div class="flou" style="background-image:url(assets/membres/m00.jpg)"></div><div class="cadre" id="mbc0"><img src="assets/membres/m00.jpg"></div><div class="num">01/13</div><div class="nom" id="mbn0" style="font-size:96px">BOLOU BLÉ NÉHÉMIE</div><div class="role" id="mbr0" style="top:1560px"><span>Président</span></div></div>
-<div class="membre" id="mb1"><div class="flou" style="background-image:url(assets/membres/m01.jpg)"></div><div class="cadre" id="mbc1"><img src="assets/membres/m01.jpg"></div><div class="num">02/13</div><div class="nom" id="mbn1" style="font-size:96px">YAO KAMA JONATHAN</div><div class="role" id="mbr1" style="top:1560px"><span>Vice-président</span></div></div>
-<div class="membre" id="mb2"><div class="flou" style="background-image:url(assets/membres/m02.jpg)"></div><div class="cadre" id="mbc2"><img src="assets/membres/m02.jpg"></div><div class="num">03/13</div><div class="nom" id="mbn2" style="font-size:96px">TOGBÉ JEAN-BAPTISTE</div><div class="role" id="mbr2" style="top:1560px"><span>Secrétaire général</span></div></div>
-<div class="membre" id="mb3"><div class="flou" style="background-image:url(assets/membres/m03.jpg)"></div><div class="cadre" id="mbc3"><img src="assets/membres/m03.jpg"></div><div class="num">04/13</div><div class="nom" id="mbn3" style="font-size:80px">KONÉ HOTIEN MARIE FLORIANE</div><div class="role" id="mbr3" style="top:1580px"><span>Trésorerie</span></div></div>
-<div class="membre" id="mb4"><div class="flou" style="background-image:url(assets/membres/m04.jpg)"></div><div class="cadre" id="mbc4"><img src="assets/membres/m04.jpg"></div><div class="num">05/13</div><div class="nom" id="mbn4" style="font-size:80px">ATTUOMAN PRINCE JOSIAS KOFFI</div><div class="role" id="mbr4" style="top:1580px"><span>Informatique</span></div></div>
-<div class="membre" id="mb5"><div class="flou" style="background-image:url(assets/membres/m05.jpg)"></div><div class="cadre" id="mbc5"><img src="assets/membres/m05.jpg"></div><div class="num">06/13</div><div class="nom" id="mbn5" style="font-size:80px">KOBENA OUATTARA EMMANUEL</div><div class="role" id="mbr5" style="top:1580px"><span>Organisation</span></div></div>
-<div class="membre" id="mb6"><div class="flou" style="background-image:url(assets/membres/m06.jpg)"></div><div class="cadre" id="mbc6"><img src="assets/membres/m06.jpg"></div><div class="num">07/13</div><div class="nom" id="mbn6" style="font-size:80px">TOURÉ MISSIO MARIE ANGE RITA</div><div class="role" id="mbr6" style="top:1580px"><span>Comité communication</span></div></div>
-<div class="membre" id="mb7"><div class="flou" style="background-image:url(assets/membres/m07.jpg)"></div><div class="cadre" id="mbc7"><img src="assets/membres/m07.jpg"></div><div class="num">08/13</div><div class="nom" id="mbn7" style="font-size:96px">KIPRÉ NAOMI SEPHORA</div><div class="role" id="mbr7" style="top:1560px"><span>Secrétariat adjoint</span></div></div>
-<div class="membre" id="mb8"><div class="flou" style="background-image:url(assets/membres/m08.jpg)"></div><div class="cadre" id="mbc8"><img src="assets/membres/m08.jpg"></div><div class="num">09/13</div><div class="nom" id="mbn8" style="font-size:80px">BRESSOU LEGAH ANNE-ELIE</div><div class="role" id="mbr8" style="top:1580px"><span>Trésorière adjointe</span></div></div>
-<div class="membre" id="mb9"><div class="flou" style="background-image:url(assets/membres/m09.jpg)"></div><div class="cadre" id="mbc9"><img src="assets/membres/m09.jpg"></div><div class="num">10/13</div><div class="nom" id="mbn9" style="font-size:80px">SEKONGO GNENEMA NOURA ÉLITE</div><div class="role" id="mbr9" style="top:1580px"><span>Organisation adjointe</span></div></div>
-<div class="membre" id="mb10"><div class="flou" style="background-image:url(assets/membres/m10.jpg)"></div><div class="cadre" id="mbc10"><img src="assets/membres/m10.jpg"></div><div class="num">11/13</div><div class="nom" id="mbn10" style="font-size:96px">HIEN SIE VICTORIEN</div><div class="role" id="mbr10" style="top:1560px"><span>Informatique adjoint</span></div></div>
-<div class="membre" id="mb11"><div class="flou" style="background-image:url(assets/membres/m11.jpg)"></div><div class="cadre" id="mbc11"><img src="assets/membres/m11.jpg"></div><div class="num">12/13</div><div class="nom" id="mbn11" style="font-size:96px">BONNY SOPIE REBECCA</div><div class="role" id="mbr11" style="top:1560px"><span>Réseaux sociaux</span></div></div>
-<div class="membre" id="mb12"><div class="flou" style="background-image:url(assets/membres/m12.jpg)"></div><div class="cadre" id="mbc12"><img src="assets/membres/m12.jpg"></div><div class="num">13/13</div><div class="nom" id="mbn12" style="font-size:80px">KOUADIO ATCHOUMOUTCHO MARIE EMMANUELLE</div><div class="role" id="mbr12" style="top:1580px"><span>Design et visuels</span></div></div>
-<div class="mosaique" id="mos"><img id="mo0" src="assets/membres/m00.jpg"><img id="mo1" src="assets/membres/m01.jpg"><img id="mo2" src="assets/membres/m02.jpg"><img id="mo3" src="assets/membres/m03.jpg"><img id="mo4" src="assets/membres/m04.jpg"><img id="mo5" src="assets/membres/m05.jpg"><img id="mo6" src="assets/membres/m06.jpg"><img id="mo7" src="assets/membres/m07.jpg"><img id="mo8" src="assets/membres/m08.jpg"><img id="mo9" src="assets/membres/m09.jpg"><img id="mo10" src="assets/membres/m10.jpg"><img id="mo11" src="assets/membres/m11.jpg"><img id="mo12" src="assets/membres/m12.jpg"><div class="logo-case" id="mo13"><img src="assets/img/logo.png"></div><div class="logo-case" id="mo14" style="background:#1E6FD9"></div><div class="logo-case" id="mo15" style="background:#5CC2FF"></div></div>
-<div class="mot" id="mo-t" style="top:1720px;font-size:90px"><span class='boite'>UNE SEULE ÉQUIPE</span></div>
+<div class="compteur" id="cpt" style="top:200px"><b id="cp1"><span>1</span></b><b id="cp2"><span>2</span></b><b id="cp3"><span>3</span></b><b id="cp4"><span>4</span></b><b id="cp5"><span>5</span></b><b id="cp6"><span>6</span></b><b id="cp7"><span>7</span></b><b id="cp8"><span>8</span></b><b id="cp9"><span>9</span></b><b id="cp10"><span>10</span></b><b id="cp11"><span>11</span></b><b id="cp12"><span>12</span></b><b id="cp13"><span>13</span></b></div>
+<div class="mot" id="a9" style="top:440px;font-size:150px">MEMBRES.</div>
+<div class="membre" id="mb0"><div class="flou" style="background-image:url(assets/membres/m00.jpg)"></div><div class="grosnum" id="mbg0">01</div><div class="cadre" id="mbc0"><img src="assets/membres/m00.jpg"><div class="brille" id="mbb0"></div></div><div class="num">01/13</div><div class="nom" id="mbn0" style="font-size:96px">BOLOU BLÉ NÉHÉMIE</div><div class="role" id="mbr0" style="top:1560px"><span>Président</span></div></div>
+<div class="membre" id="mb1"><div class="flou" style="background-image:url(assets/membres/m01.jpg)"></div><div class="grosnum" id="mbg1">02</div><div class="cadre" id="mbc1"><img src="assets/membres/m01.jpg"><div class="brille" id="mbb1"></div></div><div class="num">02/13</div><div class="nom" id="mbn1" style="font-size:96px">YAO KAMA JONATHAN</div><div class="role" id="mbr1" style="top:1560px"><span>Vice-président</span></div></div>
+<div class="membre" id="mb2"><div class="flou" style="background-image:url(assets/membres/m02.jpg)"></div><div class="grosnum" id="mbg2">03</div><div class="cadre" id="mbc2"><img src="assets/membres/m02.jpg"><div class="brille" id="mbb2"></div></div><div class="num">03/13</div><div class="nom" id="mbn2" style="font-size:96px">TOGBÉ JEAN-BAPTISTE</div><div class="role" id="mbr2" style="top:1560px"><span>Secrétaire général</span></div></div>
+<div class="membre" id="mb3"><div class="flou" style="background-image:url(assets/membres/m03.jpg)"></div><div class="grosnum" id="mbg3">04</div><div class="cadre" id="mbc3"><img src="assets/membres/m03.jpg"><div class="brille" id="mbb3"></div></div><div class="num">04/13</div><div class="nom" id="mbn3" style="font-size:80px">KONÉ HOTIEN MARIE FLORIANE</div><div class="role" id="mbr3" style="top:1580px"><span>Trésorerie</span></div></div>
+<div class="membre" id="mb4"><div class="flou" style="background-image:url(assets/membres/m04.jpg)"></div><div class="grosnum" id="mbg4">05</div><div class="cadre" id="mbc4"><img src="assets/membres/m04.jpg"><div class="brille" id="mbb4"></div></div><div class="num">05/13</div><div class="nom" id="mbn4" style="font-size:80px">ATTUOMAN PRINCE JOSIAS KOFFI</div><div class="role" id="mbr4" style="top:1580px"><span>Informatique</span></div></div>
+<div class="membre" id="mb5"><div class="flou" style="background-image:url(assets/membres/m05.jpg)"></div><div class="grosnum" id="mbg5">06</div><div class="cadre" id="mbc5"><img src="assets/membres/m05.jpg"><div class="brille" id="mbb5"></div></div><div class="num">06/13</div><div class="nom" id="mbn5" style="font-size:80px">KOBENA OUATTARA EMMANUEL</div><div class="role" id="mbr5" style="top:1580px"><span>Organisation</span></div></div>
+<div class="membre" id="mb6"><div class="flou" style="background-image:url(assets/membres/m06.jpg)"></div><div class="grosnum" id="mbg6">07</div><div class="cadre" id="mbc6"><img src="assets/membres/m06.jpg"><div class="brille" id="mbb6"></div></div><div class="num">07/13</div><div class="nom" id="mbn6" style="font-size:80px">TOURÉ MISSIO MARIE ANGE RITA</div><div class="role" id="mbr6" style="top:1580px"><span>Comité communication</span></div></div>
+<div class="membre" id="mb7"><div class="flou" style="background-image:url(assets/membres/m07.jpg)"></div><div class="grosnum" id="mbg7">08</div><div class="cadre" id="mbc7"><img src="assets/membres/m07.jpg"><div class="brille" id="mbb7"></div></div><div class="num">08/13</div><div class="nom" id="mbn7" style="font-size:96px">KIPRÉ NAOMI SEPHORA</div><div class="role" id="mbr7" style="top:1560px"><span>Secrétariat adjoint</span></div></div>
+<div class="membre" id="mb8"><div class="flou" style="background-image:url(assets/membres/m08.jpg)"></div><div class="grosnum" id="mbg8">09</div><div class="cadre" id="mbc8"><img src="assets/membres/m08.jpg"><div class="brille" id="mbb8"></div></div><div class="num">09/13</div><div class="nom" id="mbn8" style="font-size:80px">BRESSOU LEGAH ANNE-ELIE</div><div class="role" id="mbr8" style="top:1580px"><span>Trésorière adjointe</span></div></div>
+<div class="membre" id="mb9"><div class="flou" style="background-image:url(assets/membres/m09.jpg)"></div><div class="grosnum" id="mbg9">10</div><div class="cadre" id="mbc9"><img src="assets/membres/m09.jpg"><div class="brille" id="mbb9"></div></div><div class="num">10/13</div><div class="nom" id="mbn9" style="font-size:80px">SEKONGO GNENEMA NOURA ÉLITE</div><div class="role" id="mbr9" style="top:1580px"><span>Organisation adjointe</span></div></div>
+<div class="membre" id="mb10"><div class="flou" style="background-image:url(assets/membres/m10.jpg)"></div><div class="grosnum" id="mbg10">11</div><div class="cadre" id="mbc10"><img src="assets/membres/m10.jpg"><div class="brille" id="mbb10"></div></div><div class="num">11/13</div><div class="nom" id="mbn10" style="font-size:96px">HIEN SIE VICTORIEN</div><div class="role" id="mbr10" style="top:1560px"><span>Informatique adjoint</span></div></div>
+<div class="membre" id="mb11"><div class="flou" style="background-image:url(assets/membres/m11.jpg)"></div><div class="grosnum" id="mbg11">12</div><div class="cadre" id="mbc11"><img src="assets/membres/m11.jpg"><div class="brille" id="mbb11"></div></div><div class="num">12/13</div><div class="nom" id="mbn11" style="font-size:96px">BONNY SOPIE REBECCA</div><div class="role" id="mbr11" style="top:1560px"><span>Réseaux sociaux</span></div></div>
+<div class="membre" id="mb12"><div class="flou" style="background-image:url(assets/membres/m12.jpg)"></div><div class="grosnum" id="mbg12">13</div><div class="cadre" id="mbc12"><img src="assets/membres/m12.jpg"><div class="brille" id="mbb12"></div></div><div class="num">13/13</div><div class="nom" id="mbn12" style="font-size:80px">KOUADIO ATCHOUMOUTCHO MARIE EMMANUELLE</div><div class="role" id="mbr12" style="top:1580px"><span>Design et visuels</span></div></div>
+<div class="defile" id="dfl"><div class="incl"><div class="rang" id="rg0" style="top:120px"><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div></div><div class="rang" id="rg1" style="top:640px"><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div></div><div class="rang" id="rg2" style="top:1160px"><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ Jean-Baptiste</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div></div></div><div class="voile" id="dfv"></div></div>
+<div class="mot" id="df1" style="top:880px;font-size:120px"><span class='boite'>TOUT LE BUREAU.</span></div>
+<div class="mot" id="mo-t" style="top:880px;font-size:118px">UNE SEULE <span class='c'>ÉQUIPE.</span></div>
 <div class="tel" id="t8" style="top:720px"><div class="ecran"><video id="t8-v" class="" src="assets/captures/c08-journal.mp4" data-start="72.285" data-duration="2.53" data-media-start="0.8" data-track-index="22" muted playsinline></video><div class="reflet"></div></div><div class="encoche"></div></div>
 <div class="mot" id="j1" style="top:240px;font-size:160px">LE <span class='c'>JOURNAL.</span></div>
 <img class="logo" id="aff" src="assets/img/journal-14.jpg" style="top:820px;left:auto;right:40px;width:420px;height:525px;margin:0;border-radius:24px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))">
@@ -252,6 +307,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <div class="st" id="st19_0"><span>Une idée ? Parle-nous !</span></div>
 <div class="st" id="st20_0"><span>Le nouveau site de l&#x27;AE-FPA est</span></div>
 <div class="st" id="st20_1"><span>en ligne. Va le découvrir !</span></div>
+<div class="volet" id="volB"></div><div class="volet" id="volA"></div>
 <div class="flash" id="flash"></div>
 </div></div>
 <audio id="musique" src="assets/music/thunder.mp3" data-start="0" data-duration="87.46" data-media-start="12.6" data-volume="0.44" data-track-index="2"></audio>
@@ -362,66 +418,99 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 <audio id="s083" src="assets/sfx/swoosh-court.mp3" data-start="51.413" data-duration="1.28" data-volume="0.24" data-track-index="53"></audio>
 <audio id="s084" src="assets/sfx/swoosh-court.mp3" data-start="51.73" data-duration="1.28" data-volume="0.24" data-track-index="40"></audio>
 <audio id="s085" src="assets/sfx/zoom-swipe.mp3" data-start="51.926" data-duration="1.097" data-volume="0.304" data-track-index="41"></audio>
-<audio id="s086" src="assets/sfx/impact-tambour.mp3" data-start="52.678" data-duration="3.0" data-volume="0.32" data-track-index="42"></audio>
-<audio id="s087" src="assets/sfx/obturateur.mp3" data-start="54.576" data-duration="1.463" data-volume="0.24" data-track-index="43"></audio>
-<audio id="s088" src="assets/sfx/swoosh-court.mp3" data-start="54.576" data-duration="1.28" data-volume="0.224" data-track-index="44"></audio>
-<audio id="s089" src="assets/sfx/pop-sec.mp3" data-start="54.876" data-duration="0.34" data-volume="0.176" data-track-index="45"></audio>
-<audio id="s090" src="assets/sfx/obturateur.mp3" data-start="55.841" data-duration="1.463" data-volume="0.24" data-track-index="46"></audio>
-<audio id="s091" src="assets/sfx/swoosh-court.mp3" data-start="55.841" data-duration="1.28" data-volume="0.224" data-track-index="47"></audio>
-<audio id="s092" src="assets/sfx/pop-sec.mp3" data-start="56.141" data-duration="0.34" data-volume="0.176" data-track-index="48"></audio>
-<audio id="s093" src="assets/sfx/obturateur.mp3" data-start="57.106" data-duration="1.463" data-volume="0.24" data-track-index="49"></audio>
-<audio id="s094" src="assets/sfx/swoosh-court.mp3" data-start="57.106" data-duration="1.28" data-volume="0.224" data-track-index="50"></audio>
-<audio id="s095" src="assets/sfx/pop-sec.mp3" data-start="57.406" data-duration="0.34" data-volume="0.176" data-track-index="51"></audio>
-<audio id="s096" src="assets/sfx/obturateur.mp3" data-start="58.371" data-duration="1.463" data-volume="0.24" data-track-index="52"></audio>
-<audio id="s097" src="assets/sfx/swoosh-court.mp3" data-start="58.371" data-duration="1.28" data-volume="0.224" data-track-index="53"></audio>
-<audio id="s098" src="assets/sfx/pop-sec.mp3" data-start="58.671" data-duration="0.34" data-volume="0.176" data-track-index="40"></audio>
-<audio id="s099" src="assets/sfx/obturateur.mp3" data-start="59.636" data-duration="1.463" data-volume="0.24" data-track-index="41"></audio>
-<audio id="s100" src="assets/sfx/swoosh-court.mp3" data-start="59.636" data-duration="1.28" data-volume="0.224" data-track-index="42"></audio>
-<audio id="s101" src="assets/sfx/pop-sec.mp3" data-start="59.936" data-duration="0.34" data-volume="0.176" data-track-index="43"></audio>
-<audio id="s102" src="assets/sfx/obturateur.mp3" data-start="60.901" data-duration="1.463" data-volume="0.24" data-track-index="44"></audio>
-<audio id="s103" src="assets/sfx/swoosh-court.mp3" data-start="60.901" data-duration="1.28" data-volume="0.224" data-track-index="45"></audio>
-<audio id="s104" src="assets/sfx/pop-sec.mp3" data-start="61.201" data-duration="0.34" data-volume="0.176" data-track-index="46"></audio>
-<audio id="s105" src="assets/sfx/obturateur.mp3" data-start="62.166" data-duration="1.463" data-volume="0.24" data-track-index="47"></audio>
-<audio id="s106" src="assets/sfx/swoosh-court.mp3" data-start="62.166" data-duration="1.28" data-volume="0.224" data-track-index="48"></audio>
-<audio id="s107" src="assets/sfx/pop-sec.mp3" data-start="62.466" data-duration="0.34" data-volume="0.176" data-track-index="49"></audio>
-<audio id="s108" src="assets/sfx/obturateur.mp3" data-start="63.43" data-duration="1.463" data-volume="0.24" data-track-index="50"></audio>
-<audio id="s109" src="assets/sfx/swoosh-court.mp3" data-start="63.43" data-duration="1.28" data-volume="0.224" data-track-index="51"></audio>
-<audio id="s110" src="assets/sfx/pop-sec.mp3" data-start="63.73" data-duration="0.34" data-volume="0.176" data-track-index="52"></audio>
-<audio id="s111" src="assets/sfx/obturateur.mp3" data-start="64.695" data-duration="1.463" data-volume="0.24" data-track-index="53"></audio>
-<audio id="s112" src="assets/sfx/swoosh-court.mp3" data-start="64.695" data-duration="1.28" data-volume="0.224" data-track-index="40"></audio>
-<audio id="s113" src="assets/sfx/pop-sec.mp3" data-start="64.995" data-duration="0.34" data-volume="0.176" data-track-index="41"></audio>
-<audio id="s114" src="assets/sfx/obturateur.mp3" data-start="65.96" data-duration="1.463" data-volume="0.24" data-track-index="42"></audio>
-<audio id="s115" src="assets/sfx/swoosh-court.mp3" data-start="65.96" data-duration="1.28" data-volume="0.224" data-track-index="43"></audio>
-<audio id="s116" src="assets/sfx/pop-sec.mp3" data-start="66.26" data-duration="0.34" data-volume="0.176" data-track-index="44"></audio>
-<audio id="s117" src="assets/sfx/obturateur.mp3" data-start="67.225" data-duration="1.463" data-volume="0.24" data-track-index="45"></audio>
-<audio id="s118" src="assets/sfx/swoosh-court.mp3" data-start="67.225" data-duration="1.28" data-volume="0.224" data-track-index="46"></audio>
-<audio id="s119" src="assets/sfx/pop-sec.mp3" data-start="67.525" data-duration="0.34" data-volume="0.176" data-track-index="47"></audio>
-<audio id="s120" src="assets/sfx/obturateur.mp3" data-start="68.49" data-duration="1.463" data-volume="0.24" data-track-index="48"></audio>
-<audio id="s121" src="assets/sfx/swoosh-court.mp3" data-start="68.49" data-duration="1.28" data-volume="0.224" data-track-index="49"></audio>
-<audio id="s122" src="assets/sfx/pop-sec.mp3" data-start="68.79" data-duration="0.34" data-volume="0.176" data-track-index="50"></audio>
-<audio id="s123" src="assets/sfx/obturateur.mp3" data-start="69.755" data-duration="1.463" data-volume="0.24" data-track-index="51"></audio>
-<audio id="s124" src="assets/sfx/swoosh-court.mp3" data-start="69.755" data-duration="1.28" data-volume="0.224" data-track-index="52"></audio>
-<audio id="s125" src="assets/sfx/pop-sec.mp3" data-start="70.055" data-duration="0.34" data-volume="0.176" data-track-index="53"></audio>
-<audio id="s126" src="assets/sfx/impact-basse.mp3" data-start="71.02" data-duration="1.149" data-volume="0.32" data-track-index="40"></audio>
-<audio id="s127" src="assets/sfx/paillettes.mp3" data-start="71.02" data-duration="1.646" data-volume="0.28" data-track-index="41"></audio>
-<audio id="s128" src="assets/sfx/swoosh-vitesse.mp3" data-start="72.165" data-duration="2.638" data-volume="0.304" data-track-index="42"></audio>
-<audio id="s129" src="assets/sfx/pop-long.mp3" data-start="73.55" data-duration="0.522" data-volume="0.28" data-track-index="43"></audio>
-<audio id="s130" src="assets/sfx/papier-glisse.mp3" data-start="74.695" data-duration="1.123" data-volume="0.304" data-track-index="44"></audio>
-<audio id="s131" src="assets/sfx/feuillette.mp3" data-start="75.447" data-duration="1.437" data-volume="0.28" data-track-index="45"></audio>
-<audio id="s132" src="assets/sfx/scintille-whoosh.mp3" data-start="77.225" data-duration="3.0" data-volume="0.304" data-track-index="46"></audio>
-<audio id="s133" src="assets/sfx/magie.mp3" data-start="77.345" data-duration="3.0" data-volume="0.28" data-track-index="47"></audio>
-<audio id="s134" src="assets/sfx/impact-futur.mp3" data-start="81.14" data-duration="2.795" data-volume="0.36" data-track-index="48"></audio>
-<audio id="s135" src="assets/sfx/clavier-tel-2.mp3" data-start="81.772" data-duration="3.0" data-volume="0.24" data-track-index="49"></audio>
-<audio id="s136" src="assets/sfx/zoom-expand.mp3" data-start="82.917" data-duration="0.679" data-volume="0.304" data-track-index="50"></audio>
-<audio id="s137" src="assets/sfx/swoosh-monte.mp3" data-start="83.037" data-duration="1.071" data-volume="0.28" data-track-index="51"></audio>
-<audio id="s138" src="assets/sfx/impact-basse.mp3" data-start="83.67" data-duration="1.149" data-volume="0.32" data-track-index="52"></audio>
-<audio id="s139" src="assets/sfx/cloche-succes.mp3" data-start="84.302" data-duration="2.429" data-volume="0.32" data-track-index="53"></audio>
+<audio id="s086" src="assets/sfx/tic.mp3" data-start="52.146" data-duration="0.888" data-volume="0.24" data-track-index="42"></audio>
+<audio id="s087" src="assets/sfx/impact-tambour.mp3" data-start="52.678" data-duration="3.0" data-volume="0.32" data-track-index="43"></audio>
+<audio id="s088" src="assets/sfx/obturateur.mp3" data-start="54.576" data-duration="1.463" data-volume="0.24" data-track-index="44"></audio>
+<audio id="s089" src="assets/sfx/swoosh-court.mp3" data-start="54.576" data-duration="1.28" data-volume="0.224" data-track-index="45"></audio>
+<audio id="s090" src="assets/sfx/pop-sec.mp3" data-start="54.876" data-duration="0.34" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s091" src="assets/sfx/obturateur.mp3" data-start="55.525" data-duration="1.463" data-volume="0.24" data-track-index="47"></audio>
+<audio id="s092" src="assets/sfx/swoosh-court.mp3" data-start="55.525" data-duration="1.28" data-volume="0.224" data-track-index="48"></audio>
+<audio id="s093" src="assets/sfx/pop-sec.mp3" data-start="55.825" data-duration="0.34" data-volume="0.176" data-track-index="49"></audio>
+<audio id="s094" src="assets/sfx/obturateur.mp3" data-start="56.473" data-duration="1.463" data-volume="0.24" data-track-index="50"></audio>
+<audio id="s095" src="assets/sfx/swoosh-court.mp3" data-start="56.473" data-duration="1.28" data-volume="0.224" data-track-index="51"></audio>
+<audio id="s096" src="assets/sfx/pop-sec.mp3" data-start="56.773" data-duration="0.34" data-volume="0.176" data-track-index="52"></audio>
+<audio id="s097" src="assets/sfx/obturateur.mp3" data-start="57.422" data-duration="1.463" data-volume="0.24" data-track-index="53"></audio>
+<audio id="s098" src="assets/sfx/swoosh-court.mp3" data-start="57.422" data-duration="1.28" data-volume="0.224" data-track-index="40"></audio>
+<audio id="s099" src="assets/sfx/pop-sec.mp3" data-start="57.722" data-duration="0.34" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s100" src="assets/sfx/obturateur.mp3" data-start="58.371" data-duration="1.463" data-volume="0.24" data-track-index="42"></audio>
+<audio id="s101" src="assets/sfx/swoosh-court.mp3" data-start="58.371" data-duration="1.28" data-volume="0.224" data-track-index="43"></audio>
+<audio id="s102" src="assets/sfx/pop-sec.mp3" data-start="58.671" data-duration="0.34" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s103" src="assets/sfx/obturateur.mp3" data-start="59.319" data-duration="1.463" data-volume="0.24" data-track-index="45"></audio>
+<audio id="s104" src="assets/sfx/swoosh-court.mp3" data-start="59.319" data-duration="1.28" data-volume="0.224" data-track-index="46"></audio>
+<audio id="s105" src="assets/sfx/pop-sec.mp3" data-start="59.619" data-duration="0.34" data-volume="0.176" data-track-index="47"></audio>
+<audio id="s106" src="assets/sfx/obturateur.mp3" data-start="60.268" data-duration="1.463" data-volume="0.24" data-track-index="48"></audio>
+<audio id="s107" src="assets/sfx/swoosh-court.mp3" data-start="60.268" data-duration="1.28" data-volume="0.224" data-track-index="49"></audio>
+<audio id="s108" src="assets/sfx/pop-sec.mp3" data-start="60.568" data-duration="0.34" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s109" src="assets/sfx/obturateur.mp3" data-start="61.217" data-duration="1.463" data-volume="0.24" data-track-index="51"></audio>
+<audio id="s110" src="assets/sfx/swoosh-court.mp3" data-start="61.217" data-duration="1.28" data-volume="0.224" data-track-index="52"></audio>
+<audio id="s111" src="assets/sfx/pop-sec.mp3" data-start="61.517" data-duration="0.34" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s112" src="assets/sfx/obturateur.mp3" data-start="62.166" data-duration="1.463" data-volume="0.24" data-track-index="40"></audio>
+<audio id="s113" src="assets/sfx/swoosh-court.mp3" data-start="62.166" data-duration="1.28" data-volume="0.224" data-track-index="41"></audio>
+<audio id="s114" src="assets/sfx/pop-sec.mp3" data-start="62.466" data-duration="0.34" data-volume="0.176" data-track-index="42"></audio>
+<audio id="s115" src="assets/sfx/obturateur.mp3" data-start="63.114" data-duration="1.463" data-volume="0.24" data-track-index="43"></audio>
+<audio id="s116" src="assets/sfx/swoosh-court.mp3" data-start="63.114" data-duration="1.28" data-volume="0.224" data-track-index="44"></audio>
+<audio id="s117" src="assets/sfx/pop-sec.mp3" data-start="63.414" data-duration="0.34" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s118" src="assets/sfx/obturateur.mp3" data-start="64.063" data-duration="1.463" data-volume="0.24" data-track-index="46"></audio>
+<audio id="s119" src="assets/sfx/swoosh-court.mp3" data-start="64.063" data-duration="1.28" data-volume="0.224" data-track-index="47"></audio>
+<audio id="s120" src="assets/sfx/pop-sec.mp3" data-start="64.363" data-duration="0.34" data-volume="0.176" data-track-index="48"></audio>
+<audio id="s121" src="assets/sfx/obturateur.mp3" data-start="65.012" data-duration="1.463" data-volume="0.24" data-track-index="49"></audio>
+<audio id="s122" src="assets/sfx/swoosh-court.mp3" data-start="65.012" data-duration="1.28" data-volume="0.224" data-track-index="50"></audio>
+<audio id="s123" src="assets/sfx/pop-sec.mp3" data-start="65.312" data-duration="0.34" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s124" src="assets/sfx/obturateur.mp3" data-start="65.96" data-duration="1.463" data-volume="0.24" data-track-index="52"></audio>
+<audio id="s125" src="assets/sfx/swoosh-court.mp3" data-start="65.96" data-duration="1.28" data-volume="0.224" data-track-index="53"></audio>
+<audio id="s126" src="assets/sfx/pop-sec.mp3" data-start="66.26" data-duration="0.34" data-volume="0.176" data-track-index="40"></audio>
+<audio id="s127" src="assets/sfx/balaie-rapide.mp3" data-start="67.225" data-duration="1.959" data-volume="0.24" data-track-index="41"></audio>
+<audio id="s128" src="assets/sfx/swoosh-vitesse.mp3" data-start="67.305" data-duration="2.638" data-volume="0.24" data-track-index="42"></audio>
+<audio id="s129" src="assets/sfx/balaie-rapide.mp3" data-start="67.385" data-duration="1.959" data-volume="0.24" data-track-index="43"></audio>
+<audio id="s130" src="assets/sfx/impact-tambour.mp3" data-start="67.858" data-duration="3.0" data-volume="0.304" data-track-index="44"></audio>
+<audio id="s131" src="assets/sfx/impact-basse.mp3" data-start="71.02" data-duration="1.149" data-volume="0.336" data-track-index="45"></audio>
+<audio id="s132" src="assets/sfx/paillettes.mp3" data-start="71.02" data-duration="1.646" data-volume="0.28" data-track-index="46"></audio>
+<audio id="s133" src="assets/sfx/swoosh-vitesse.mp3" data-start="72.165" data-duration="2.638" data-volume="0.304" data-track-index="47"></audio>
+<audio id="s134" src="assets/sfx/pop-long.mp3" data-start="73.55" data-duration="0.522" data-volume="0.28" data-track-index="48"></audio>
+<audio id="s135" src="assets/sfx/papier-glisse.mp3" data-start="74.695" data-duration="1.123" data-volume="0.304" data-track-index="49"></audio>
+<audio id="s136" src="assets/sfx/feuillette.mp3" data-start="75.447" data-duration="1.437" data-volume="0.28" data-track-index="50"></audio>
+<audio id="s137" src="assets/sfx/scintille-whoosh.mp3" data-start="77.225" data-duration="3.0" data-volume="0.304" data-track-index="51"></audio>
+<audio id="s138" src="assets/sfx/magie.mp3" data-start="77.345" data-duration="3.0" data-volume="0.28" data-track-index="52"></audio>
+<audio id="s139" src="assets/sfx/impact-futur.mp3" data-start="81.14" data-duration="2.795" data-volume="0.36" data-track-index="53"></audio>
+<audio id="s140" src="assets/sfx/clavier-tel-2.mp3" data-start="81.772" data-duration="3.0" data-volume="0.24" data-track-index="40"></audio>
+<audio id="s141" src="assets/sfx/zoom-expand.mp3" data-start="82.917" data-duration="0.679" data-volume="0.304" data-track-index="41"></audio>
+<audio id="s142" src="assets/sfx/swoosh-monte.mp3" data-start="83.037" data-duration="1.071" data-volume="0.28" data-track-index="42"></audio>
+<audio id="s143" src="assets/sfx/impact-basse.mp3" data-start="83.67" data-duration="1.149" data-volume="0.32" data-track-index="43"></audio>
+<audio id="s144" src="assets/sfx/cloche-succes.mp3" data-start="84.302" data-duration="2.429" data-volume="0.32" data-track-index="44"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#grille", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 2400px", duration: 87.46, ease: "none" }, 0);
 tl.fromTo("#h1", { x: 0, y: 0 }, { x: 500, y: 700, duration: 87.46, ease: "sine.inOut" }, 0);
 tl.fromTo("#h2", { x: 0, y: 0 }, { x: -420, y: -900, duration: 87.46, ease: "sine.inOut" }, 0);
+tl.fromTo("#pa0", { y: 0 }, { y: -2100, duration: 10.906, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa1", { y: 0 }, { y: -2100, duration: 12.458, ease: "none", repeat: 8, immediateRender: false }, 0);
+tl.fromTo("#pa2", { y: 0 }, { y: -2100, duration: 7.419, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa3", { y: 0 }, { y: -2100, duration: 12.685, ease: "none", repeat: 7, immediateRender: false }, 0);
+tl.fromTo("#pa4", { y: 0 }, { y: -2100, duration: 7.298, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa5", { y: 0 }, { y: -2100, duration: 7.866, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa6", { y: 0 }, { y: -2100, duration: 7.618, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa7", { y: 0 }, { y: -2100, duration: 10.286, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa8", { y: 0 }, { y: -2100, duration: 9.978, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa9", { y: 0 }, { y: -2100, duration: 9.169, ease: "none", repeat: 10, immediateRender: false }, 0);
+tl.fromTo("#pa10", { y: 0 }, { y: -2100, duration: 7.491, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa11", { y: 0 }, { y: -2100, duration: 11.377, ease: "none", repeat: 8, immediateRender: false }, 0);
+tl.fromTo("#pa12", { y: 0 }, { y: -2100, duration: 7.99, ease: "none", repeat: 11, immediateRender: false }, 0);
+tl.fromTo("#pa13", { y: 0 }, { y: -2100, duration: 12.772, ease: "none", repeat: 7, immediateRender: false }, 0);
+tl.fromTo("#pa14", { y: 0 }, { y: -2100, duration: 10.566, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa15", { y: 0 }, { y: -2100, duration: 12.668, ease: "none", repeat: 7, immediateRender: false }, 0);
+tl.fromTo("#pa16", { y: 0 }, { y: -2100, duration: 10.883, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa17", { y: 0 }, { y: -2100, duration: 12.322, ease: "none", repeat: 8, immediateRender: false }, 0);
+tl.fromTo("#pa18", { y: 0 }, { y: -2100, duration: 10.666, ease: "none", repeat: 9, immediateRender: false }, 0);
+tl.fromTo("#pa19", { y: 0 }, { y: -2100, duration: 7.776, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa20", { y: 0 }, { y: -2100, duration: 7.483, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa21", { y: 0 }, { y: -2100, duration: 11.916, ease: "none", repeat: 8, immediateRender: false }, 0);
+tl.fromTo("#pa22", { y: 0 }, { y: -2100, duration: 12.919, ease: "none", repeat: 7, immediateRender: false }, 0);
+tl.fromTo("#pa23", { y: 0 }, { y: -2100, duration: 7.498, ease: "none", repeat: 12, immediateRender: false }, 0);
+tl.fromTo("#pa24", { y: 0 }, { y: -2100, duration: 11.987, ease: "none", repeat: 8, immediateRender: false }, 0);
+tl.fromTo("#pa25", { y: 0 }, { y: -2100, duration: 9.514, ease: "none", repeat: 10, immediateRender: false }, 0);
+tl.fromTo("#an0", { rotation: 0 }, { rotation: 200, duration: 87.46, ease: "none" }, 0);
+tl.fromTo("#an1", { rotation: 0 }, { rotation: -200, duration: 87.46, ease: "none" }, 0);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 7.59, ease: "sine.inOut", immediateRender: false }, 0.183);
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 7.773);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 5.059, ease: "sine.inOut", immediateRender: false }, 10.303);
@@ -436,8 +525,8 @@ tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 3.795, ease: "sine.inOut", immediateRender: false }, 45.721);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 49.516);
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 52.046);
-tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 16.444, ease: "sine.inOut", immediateRender: false }, 54.576);
-tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 1.265, ease: "sine.inOut", immediateRender: false }, 71.02);
+tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 12.649, ease: "sine.inOut", immediateRender: false }, 54.576);
+tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 5.06, ease: "sine.inOut", immediateRender: false }, 67.225);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 72.285);
 tl.fromTo("#cam", { scale: 1, rotation: 0.6, x: -30 }, { scale: 1.07, rotation: -0.6, x: 30, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 74.815);
 tl.fromTo("#cam", { scale: 1, rotation: -0.6, x: 30 }, { scale: 1.07, rotation: 0.6, x: -30, duration: 3.795, ease: "sine.inOut", immediateRender: false }, 77.345);
@@ -888,107 +977,154 @@ tl.fromTo("#t7", { opacity: 1, scale: 0.3, rotationZ: -25 }, { x: 0, y: 0, rotat
 tl.fromTo("#t7", { rotationY: -12 }, { rotationY: 12, duration: 2.53, ease: "sine.inOut", immediateRender: false }, 52.046);
 tl.to("#t7", { scale: 1.08, duration: 2.07, ease: "sine.inOut" }, 52.506);
 tl.to("#t7", { opacity: 0, duration: 0.01 }, 54.576);
-tl.set("#a9", { opacity: 1 }, 52.146);
-tl.fromTo("#a9-0", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 52.146);
-tl.fromTo("#a9-1", { opacity: 0, y: 90, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 52.678);
-tl.to("#a9", { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" }, 54.416);
+tl.set("#cp1", { opacity: 1 }, 52.146);
+tl.set("#cp1", { opacity: 0 }, 52.196);
+tl.set("#cp2", { opacity: 1 }, 52.196);
+tl.set("#cp2", { opacity: 0 }, 52.246);
+tl.set("#cp3", { opacity: 1 }, 52.246);
+tl.set("#cp3", { opacity: 0 }, 52.296);
+tl.set("#cp4", { opacity: 1 }, 52.296);
+tl.set("#cp4", { opacity: 0 }, 52.346);
+tl.set("#cp5", { opacity: 1 }, 52.346);
+tl.set("#cp5", { opacity: 0 }, 52.396);
+tl.set("#cp6", { opacity: 1 }, 52.396);
+tl.set("#cp6", { opacity: 0 }, 52.446);
+tl.set("#cp7", { opacity: 1 }, 52.446);
+tl.set("#cp7", { opacity: 0 }, 52.496);
+tl.set("#cp8", { opacity: 1 }, 52.496);
+tl.set("#cp8", { opacity: 0 }, 52.546);
+tl.set("#cp9", { opacity: 1 }, 52.546);
+tl.set("#cp9", { opacity: 0 }, 52.596);
+tl.set("#cp10", { opacity: 1 }, 52.596);
+tl.set("#cp10", { opacity: 0 }, 52.646);
+tl.set("#cp11", { opacity: 1 }, 52.646);
+tl.set("#cp11", { opacity: 0 }, 52.696);
+tl.set("#cp12", { opacity: 1 }, 52.696);
+tl.set("#cp12", { opacity: 0 }, 52.746);
+tl.set("#cp13", { opacity: 1 }, 52.746);
+tl.fromTo("#cp13", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 52.746);
+tl.to("#cp13", { opacity: 0, duration: 0.15 }, 54.426);
+tl.fromTo("#a9", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 52.678);
+tl.to("#a9", { scale: 1.06, duration: 1.478, ease: "none" }, 52.948);
+tl.to("#a9", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 54.436);
 tl.set("#mb0", { opacity: 1 }, 54.576);
 tl.fromTo("#mbc0", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 54.576);
-tl.to("#mbc0", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 54.896);
+tl.to("#mbc0", { scale: 1.05, rotation: -1.5, duration: 0.629, ease: "none" }, 54.896);
 tl.fromTo("#mbn0", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 54.696);
 tl.fromTo("#mbr0", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 54.876);
-tl.set("#mb0", { opacity: 0 }, 55.841);
-tl.set("#mb1", { opacity: 1 }, 55.841);
-tl.fromTo("#mbc1", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 55.841);
-tl.to("#mbc1", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 56.161);
-tl.fromTo("#mbn1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 55.961);
-tl.fromTo("#mbr1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 56.141);
-tl.set("#mb1", { opacity: 0 }, 57.106);
-tl.set("#mb2", { opacity: 1 }, 57.106);
-tl.fromTo("#mbc2", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 57.106);
-tl.to("#mbc2", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 57.426);
-tl.fromTo("#mbn2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 57.226);
-tl.fromTo("#mbr2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 57.406);
-tl.set("#mb2", { opacity: 0 }, 58.371);
-tl.set("#mb3", { opacity: 1 }, 58.371);
-tl.fromTo("#mbc3", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 58.371);
-tl.to("#mbc3", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 58.691);
-tl.fromTo("#mbn3", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 58.491);
-tl.fromTo("#mbr3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 58.671);
-tl.set("#mb3", { opacity: 0 }, 59.636);
-tl.set("#mb4", { opacity: 1 }, 59.636);
-tl.fromTo("#mbc4", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 59.636);
-tl.to("#mbc4", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 59.956);
-tl.fromTo("#mbn4", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 59.756);
-tl.fromTo("#mbr4", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 59.936);
-tl.set("#mb4", { opacity: 0 }, 60.901);
-tl.set("#mb5", { opacity: 1 }, 60.901);
-tl.fromTo("#mbc5", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 60.901);
-tl.to("#mbc5", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 61.221);
-tl.fromTo("#mbn5", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 61.021);
-tl.fromTo("#mbr5", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 61.201);
-tl.set("#mb5", { opacity: 0 }, 62.166);
-tl.set("#mb6", { opacity: 1 }, 62.166);
-tl.fromTo("#mbc6", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 62.166);
-tl.to("#mbc6", { scale: 1.05, rotation: -1.5, duration: 0.944, ease: "none" }, 62.486);
-tl.fromTo("#mbn6", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 62.286);
-tl.fromTo("#mbr6", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 62.466);
-tl.set("#mb6", { opacity: 0 }, 63.43);
-tl.set("#mb7", { opacity: 1 }, 63.43);
-tl.fromTo("#mbc7", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 63.43);
-tl.to("#mbc7", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 63.75);
-tl.fromTo("#mbn7", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 63.55);
-tl.fromTo("#mbr7", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 63.73);
-tl.set("#mb7", { opacity: 0 }, 64.695);
-tl.set("#mb8", { opacity: 1 }, 64.695);
-tl.fromTo("#mbc8", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 64.695);
-tl.to("#mbc8", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 65.015);
-tl.fromTo("#mbn8", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 64.815);
-tl.fromTo("#mbr8", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 64.995);
-tl.set("#mb8", { opacity: 0 }, 65.96);
-tl.set("#mb9", { opacity: 1 }, 65.96);
-tl.fromTo("#mbc9", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 65.96);
-tl.to("#mbc9", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 66.28);
-tl.fromTo("#mbn9", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 66.08);
-tl.fromTo("#mbr9", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 66.26);
-tl.set("#mb9", { opacity: 0 }, 67.225);
-tl.set("#mb10", { opacity: 1 }, 67.225);
-tl.fromTo("#mbc10", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 67.225);
-tl.to("#mbc10", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 67.545);
-tl.fromTo("#mbn10", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 67.345);
-tl.fromTo("#mbr10", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 67.525);
-tl.set("#mb10", { opacity: 0 }, 68.49);
-tl.set("#mb11", { opacity: 1 }, 68.49);
-tl.fromTo("#mbc11", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 68.49);
-tl.to("#mbc11", { scale: 1.05, rotation: 1.5, duration: 0.945, ease: "none" }, 68.81);
-tl.fromTo("#mbn11", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 68.61);
-tl.fromTo("#mbr11", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 68.79);
-tl.set("#mb11", { opacity: 0 }, 69.755);
-tl.set("#mb12", { opacity: 1 }, 69.755);
-tl.fromTo("#mbc12", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 69.755);
-tl.to("#mbc12", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 70.075);
-tl.fromTo("#mbn12", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 69.875);
-tl.fromTo("#mbr12", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 70.055);
-tl.set("#mb12", { opacity: 0 }, 71.02);
-tl.fromTo("#mo0", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.02);
-tl.fromTo("#mo1", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.07);
-tl.fromTo("#mo2", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.12);
-tl.fromTo("#mo3", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.17);
-tl.fromTo("#mo4", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.22);
-tl.fromTo("#mo5", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.27);
-tl.fromTo("#mo6", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.32);
-tl.fromTo("#mo7", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.37);
-tl.fromTo("#mo8", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.42);
-tl.fromTo("#mo9", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.47);
-tl.fromTo("#mo10", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.52);
-tl.fromTo("#mo11", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.57);
-tl.fromTo("#mo12", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.62);
-tl.fromTo("#mo13", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.67);
-tl.fromTo("#mo14", { opacity: 0, scale: 0.3, rotation: 15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.72);
-tl.fromTo("#mo15", { opacity: 0, scale: 0.3, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 71.77);
-tl.to("#mos", { opacity: 0, scale: 1.3, duration: 0.15 }, 72.135);
-tl.fromTo("#mo-t", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 71.32);
-tl.to("#mo-t", { scale: 1.06, duration: 0.545, ease: "none" }, 71.59);
+tl.fromTo("#mbg0", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 54.576);
+tl.fromTo("#mbb0", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 54.876);
+tl.set("#mb0", { opacity: 0 }, 55.525);
+tl.set("#mb1", { opacity: 1 }, 55.525);
+tl.fromTo("#mbc1", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 55.525);
+tl.to("#mbc1", { scale: 1.05, rotation: 1.5, duration: 0.628, ease: "none" }, 55.845);
+tl.fromTo("#mbn1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 55.645);
+tl.fromTo("#mbr1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 55.825);
+tl.fromTo("#mbg1", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.948, ease: "power2.out", immediateRender: false }, 55.525);
+tl.fromTo("#mbb1", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 55.825);
+tl.set("#mb1", { opacity: 0 }, 56.473);
+tl.set("#mb2", { opacity: 1 }, 56.473);
+tl.fromTo("#mbc2", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 56.473);
+tl.to("#mbc2", { scale: 1.05, rotation: -1.5, duration: 0.629, ease: "none" }, 56.793);
+tl.fromTo("#mbn2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 56.593);
+tl.fromTo("#mbr2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 56.773);
+tl.fromTo("#mbg2", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 56.473);
+tl.fromTo("#mbb2", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 56.773);
+tl.set("#mb2", { opacity: 0 }, 57.422);
+tl.set("#mb3", { opacity: 1 }, 57.422);
+tl.fromTo("#mbc3", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 57.422);
+tl.to("#mbc3", { scale: 1.05, rotation: 1.5, duration: 0.629, ease: "none" }, 57.742);
+tl.fromTo("#mbn3", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 57.542);
+tl.fromTo("#mbr3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 57.722);
+tl.fromTo("#mbg3", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 57.422);
+tl.fromTo("#mbb3", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 57.722);
+tl.set("#mb3", { opacity: 0 }, 58.371);
+tl.set("#mb4", { opacity: 1 }, 58.371);
+tl.fromTo("#mbc4", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 58.371);
+tl.to("#mbc4", { scale: 1.05, rotation: -1.5, duration: 0.628, ease: "none" }, 58.691);
+tl.fromTo("#mbn4", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 58.491);
+tl.fromTo("#mbr4", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 58.671);
+tl.fromTo("#mbg4", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.948, ease: "power2.out", immediateRender: false }, 58.371);
+tl.fromTo("#mbb4", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 58.671);
+tl.set("#mb4", { opacity: 0 }, 59.319);
+tl.set("#mb5", { opacity: 1 }, 59.319);
+tl.fromTo("#mbc5", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 59.319);
+tl.to("#mbc5", { scale: 1.05, rotation: 1.5, duration: 0.629, ease: "none" }, 59.639);
+tl.fromTo("#mbn5", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 59.439);
+tl.fromTo("#mbr5", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 59.619);
+tl.fromTo("#mbg5", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 59.319);
+tl.fromTo("#mbb5", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 59.619);
+tl.set("#mb5", { opacity: 0 }, 60.268);
+tl.set("#mb6", { opacity: 1 }, 60.268);
+tl.fromTo("#mbc6", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 60.268);
+tl.to("#mbc6", { scale: 1.05, rotation: -1.5, duration: 0.629, ease: "none" }, 60.588);
+tl.fromTo("#mbn6", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 60.388);
+tl.fromTo("#mbr6", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 60.568);
+tl.fromTo("#mbg6", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 60.268);
+tl.fromTo("#mbb6", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 60.568);
+tl.set("#mb6", { opacity: 0 }, 61.217);
+tl.set("#mb7", { opacity: 1 }, 61.217);
+tl.fromTo("#mbc7", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 61.217);
+tl.to("#mbc7", { scale: 1.05, rotation: 1.5, duration: 0.629, ease: "none" }, 61.537);
+tl.fromTo("#mbn7", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 61.337);
+tl.fromTo("#mbr7", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 61.517);
+tl.fromTo("#mbg7", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 61.217);
+tl.fromTo("#mbb7", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 61.517);
+tl.set("#mb7", { opacity: 0 }, 62.166);
+tl.set("#mb8", { opacity: 1 }, 62.166);
+tl.fromTo("#mbc8", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 62.166);
+tl.to("#mbc8", { scale: 1.05, rotation: -1.5, duration: 0.628, ease: "none" }, 62.486);
+tl.fromTo("#mbn8", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 62.286);
+tl.fromTo("#mbr8", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 62.466);
+tl.fromTo("#mbg8", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.948, ease: "power2.out", immediateRender: false }, 62.166);
+tl.fromTo("#mbb8", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 62.466);
+tl.set("#mb8", { opacity: 0 }, 63.114);
+tl.set("#mb9", { opacity: 1 }, 63.114);
+tl.fromTo("#mbc9", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 63.114);
+tl.to("#mbc9", { scale: 1.05, rotation: 1.5, duration: 0.629, ease: "none" }, 63.434);
+tl.fromTo("#mbn9", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 63.234);
+tl.fromTo("#mbr9", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 63.414);
+tl.fromTo("#mbg9", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 63.114);
+tl.fromTo("#mbb9", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 63.414);
+tl.set("#mb9", { opacity: 0 }, 64.063);
+tl.set("#mb10", { opacity: 1 }, 64.063);
+tl.fromTo("#mbc10", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 64.063);
+tl.to("#mbc10", { scale: 1.05, rotation: -1.5, duration: 0.629, ease: "none" }, 64.383);
+tl.fromTo("#mbn10", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 64.183);
+tl.fromTo("#mbr10", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 64.363);
+tl.fromTo("#mbg10", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 0.949, ease: "power2.out", immediateRender: false }, 64.063);
+tl.fromTo("#mbb10", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 64.363);
+tl.set("#mb10", { opacity: 0 }, 65.012);
+tl.set("#mb11", { opacity: 1 }, 65.012);
+tl.fromTo("#mbc11", { x: -900, rotation: -12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 65.012);
+tl.to("#mbc11", { scale: 1.05, rotation: 1.5, duration: 0.628, ease: "none" }, 65.332);
+tl.fromTo("#mbn11", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 65.132);
+tl.fromTo("#mbr11", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 65.312);
+tl.fromTo("#mbg11", { x: 300, opacity: 0 }, { x: -120, opacity: 1, duration: 0.948, ease: "power2.out", immediateRender: false }, 65.012);
+tl.fromTo("#mbb11", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 65.312);
+tl.set("#mb11", { opacity: 0 }, 65.96);
+tl.set("#mb12", { opacity: 1 }, 65.96);
+tl.fromTo("#mbc12", { x: 900, rotation: 12, scale: 0.8 }, { x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 65.96);
+tl.to("#mbc12", { scale: 1.05, rotation: -1.5, duration: 0.945, ease: "none" }, 66.28);
+tl.fromTo("#mbn12", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 66.08);
+tl.fromTo("#mbr12", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 66.26);
+tl.fromTo("#mbg12", { x: -300, opacity: 0 }, { x: 120, opacity: 1, duration: 1.265, ease: "power2.out", immediateRender: false }, 65.96);
+tl.fromTo("#mbb12", { x: -400 }, { x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 66.26);
+tl.set("#mb12", { opacity: 0 }, 67.225);
+tl.fromTo("#rg0", { x: 1900 }, { x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 67.225);
+tl.fromTo("#rg0", { x: 0 }, { x: -1500, duration: 4.51, ease: "none", immediateRender: false }, 67.775);
+tl.fromTo("#rg1", { x: 1900 }, { x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 67.305);
+tl.fromTo("#rg1", { x: 0 }, { x: -2100, duration: 4.43, ease: "none", immediateRender: false }, 67.855);
+tl.fromTo("#rg2", { x: 1900 }, { x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 67.385);
+tl.fromTo("#rg2", { x: 0 }, { x: -1750, duration: 4.35, ease: "none", immediateRender: false }, 67.935);
+tl.set("#dfl", { opacity: 1 }, 67.225);
+tl.fromTo("#dfv", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 67.858);
+tl.to("#dfl", { opacity: 0, scale: 1.25, duration: 0.15 }, 72.135);
+tl.fromTo("#df1", { opacity: 0, scale: 2.6, filter: 'blur(18px)' }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 67.858);
+tl.to("#df1", { scale: 1.06, duration: 2.426, ease: "none" }, 68.128);
+tl.to("#df1", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 70.564);
+tl.fromTo("#mo-t", { opacity: 0, y: 200, rotationX: -80 }, { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, rotationX: 0, filter: "blur(0px)", duration: 0.26, ease: "power4.out", immediateRender: false }, 71.02);
+tl.to("#mo-t", { scale: 1.06, duration: 0.845, ease: "none" }, 71.29);
 tl.to("#mo-t", { opacity: 0, scale: 1.25, filter: "blur(12px)", duration: 0.14, ease: "power2.in" }, 72.145);
 tl.fromTo("#cam", { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }, 72.285);
 tl.fromTo("#t8", { opacity: 1, x: -1100, rotationY: 60 }, { x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 72.285);
@@ -1138,6 +1274,30 @@ tl.fromTo("#st20_0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, 
 tl.to("#st20_0", { opacity: 0, duration: 0.06 }, 84.904);
 tl.fromTo("#st20_1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 84.974);
 tl.to("#st20_1", { opacity: 0, duration: 0.06 }, 86.58);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 10.063);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 10.113);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 15.122);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 15.172);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 22.712);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 22.762);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 27.772);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 27.822);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 31.567);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 31.617);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 35.362);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 35.412);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 41.686);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 41.736);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 51.806);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 51.856);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 72.045);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 72.095);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 74.575);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 74.625);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 77.105);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 77.155);
+tl.fromTo("#volB", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 82.797);
+tl.fromTo("#volA", { x: 1600, skewX: -18 }, { x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 82.847);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>

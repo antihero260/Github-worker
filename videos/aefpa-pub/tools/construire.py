@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pub verticale (1080×1920, ≈ 86 s) du nouveau site de l'AE-FPA : https://aefpa-site.pages.dev/
-Pas de voix : musique Mixkit « Thunder » (prise à 12,6 s), textes qui claquent sur les temps, vraies captures du site
+Voix off ElevenLabs « Gabriel » + musique Mixkit « Thunder » (prise à 12,6 s), textes qui claquent sur les temps, vraies captures du site
 filmées en version téléphone (tools/capture.cjs), les 13 membres du bureau 2026–2027.
 Grille : b(n) = temps n de la musique dans la vidéo. Hook b0–b12, 1er drop b12, cassure b44–b72, silence b72–b78, 2e drop b78, fin b128."""
 import json, subprocess, html
@@ -17,7 +17,7 @@ def b(n):
 
 DUREE = round(b(138), 2)
 MEMBRES = json.loads((ICI / "assets/membres.json").read_text())
-H, J, SONS, MEDIAS = [], [], [], []
+H, J, SONS, MEDIAS, VOLETS = [], [], [], [], []
 PISTE = [20]
 
 
@@ -123,6 +123,7 @@ def puces(i, liste, temps, t1, y):
 
 def transition(t, nom="swoosh-vitesse", vol=0.38):
     son(t - 0.12, nom, vol)
+    VOLETS.append(t)
     j(f'tl.fromTo("#cam", {{ filter: "blur(14px)" }}, {{ filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }}, {r(t)});')
 
 
@@ -131,8 +132,19 @@ H.append('<div id="fond"></div><div id="grille"></div><div class="halo" id="h1">
 j(f'tl.fromTo("#grille", {{ backgroundPosition: "0px 0px" }}, {{ backgroundPosition: "0px 2400px", duration: {DUREE}, ease: "none" }}, 0);')
 j(f'tl.fromTo("#h1", {{ x: 0, y: 0 }}, {{ x: 500, y: 700, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
 j(f'tl.fromTo("#h2", {{ x: 0, y: 0 }}, {{ x: -420, y: -900, duration: {DUREE}, ease: "sine.inOut" }}, 0);')
+# particules qui montent et anneaux qui tournent, tout le long
+import random
+random.seed(7)
+for k in range(26):
+    x, y0, taille = random.randint(20, 1060), random.randint(0, 1920), random.choice([8, 10, 14, 18])
+    per = random.uniform(7, 13)
+    H.append(f'<div class="part" id="pa{k}" style="left:{x}px;top:{y0}px;width:{taille}px;height:{taille}px;opacity:{random.uniform(.25, .7):.2f}"></div>')
+    j(f'tl.fromTo("#pa{k}", {{ y: 0 }}, {{ y: -2100, duration: {r(per)}, ease: "none", repeat: {int(DUREE / per) + 1}, immediateRender: false }}, {r(-random.uniform(0, per) if False else 0)});')
+for k, (d, sens) in enumerate([(1500, 1), (1050, -1)]):
+    H.append(f'<div class="anneau" id="an{k}" style="width:{d}px;height:{d}px;margin:-{d // 2}px 0 0 -{d // 2}px"></div>')
+    j(f'tl.fromTo("#an{k}", {{ rotation: 0 }}, {{ rotation: {sens * 200}, duration: {DUREE}, ease: "none" }}, 0);')
 # respiration caméra : zoom 6–8 % et légère rotation, plan par plan
-CAM = [0, 12, 16, 24, 28, 36, 40, 44, 50, 56, 66, 72, 78, 82, 86, 112, 114, 118, 122, 128, 131, 137]
+CAM = [0, 12, 16, 24, 28, 36, 40, 44, 50, 56, 66, 72, 78, 82, 86, 106, 114, 118, 122, 128, 131, 137]
 for k in range(len(CAM) - 1):
     a, z = b(CAM[k]), b(CAM[k + 1])
     sgn = 1 if k % 2 else -1
@@ -310,15 +322,25 @@ sous("eq2", "Bureau 2026–2027", b(79), b(82), 480)
 
 transition(b(82), "zoom-swipe")
 telephone("t7", "c07-equipe", b(82), b(86), 3.4, y=720, entree="zoom", rot=(-12, 12))
-mots("a9", ["<span class='boite'>13</span>", "MEMBRES."], [b(82) + 0.1, b(83)], b(86), 260, 180)
+H.append('<div class="compteur" id="cpt" style="top:200px">' + "".join(f'<b id="cp{n}"><span>{n}</span></b>' for n in range(1, 14)) + '</div>')
+for n in range(1, 14):
+    tn = b(82) + 0.1 + (n - 1) * 0.05
+    j(f'tl.set("#cp{n}", {{ opacity: 1 }}, {r(tn)});')
+    if n < 13:
+        j(f'tl.set("#cp{n}", {{ opacity: 0 }}, {r(tn + 0.05)});')
+    else:
+        j(f'tl.fromTo("#cp13", {{ scale: 1.5 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }}, {r(tn)});')
+        j(f'tl.to("#cp13", {{ opacity: 0, duration: 0.15 }}, {r(b(86) - 0.15)});')
+son(b(82) + 0.1, "tic", 0.3)
+slam("a9", "MEMBRES.", b(83), b(86), 440, 150, "bas")
 son(b(83), "impact-tambour", 0.4)
 
 # les 13 membres : 2 temps chacun ; le président s'ouvre aussi sur sa fiche du site
 for k, mb in enumerate(MEMBRES):
-    t0, t1 = b(86 + 2 * k), b(88 + 2 * k)
+    t0, t1 = b(86 + 1.5 * k), (b(86 + 1.5 * (k + 1)) if k < 12 else b(106))
     nom = html.escape(mb["nom"]).upper()
-    H.append(f'<div class="membre" id="mb{k}"><div class="flou" style="background-image:url({mb["photo"]})"></div>'
-             f'<div class="cadre" id="mbc{k}"><img src="{mb["photo"]}"></div><div class="num">{k + 1:02d}/13</div>'
+    H.append(f'<div class="membre" id="mb{k}"><div class="flou" style="background-image:url({mb["photo"]})"></div><div class="grosnum" id="mbg{k}">{k + 1:02d}</div>'
+             f'<div class="cadre" id="mbc{k}"><img src="{mb["photo"]}"><div class="brille" id="mbb{k}"></div></div><div class="num">{k + 1:02d}/13</div>'
              f'<div class="nom" id="mbn{k}" style="font-size:{96 if len(nom) < 22 else 80}px">{nom}</div>'
              f'<div class="role" id="mbr{k}" style="top:{1560 if len(nom) < 22 else 1580}px"><span>{html.escape(mb["role"])}</span></div></div>')
     montre(f"#mb{k}", t0)
@@ -327,18 +349,32 @@ for k, mb in enumerate(MEMBRES):
     j(f'tl.to("#mbc{k}", {{ scale: 1.05, rotation: {-1.5 * sens}, duration: {r(t1 - t0 - 0.32)}, ease: "none" }}, {r(t0 + 0.32)});')
     j(f'tl.fromTo("#mbn{k}", {{ opacity: 0, y: 80 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }}, {r(t0 + 0.12)});')
     j(f'tl.fromTo("#mbr{k}", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }}, {r(t0 + 0.3)});')
+    j(f'tl.fromTo("#mbg{k}", {{ x: {-300 * sens}, opacity: 0 }}, {{ x: {120 * sens}, opacity: 1, duration: {r(t1 - t0)}, ease: "power2.out", immediateRender: false }}, {r(t0)});')
+    j(f'tl.fromTo("#mbb{k}", {{ x: -400 }}, {{ x: 1100, duration: 0.5, ease: "power2.inOut", immediateRender: false }}, {r(t0 + 0.3)});')
     cache(f"#mb{k}", t1)
     son(t0, "obturateur", 0.3); son(t0, "swoosh-court", 0.28); son(t0 + 0.3, "pop-sec", 0.22)
 
-# mosaïque des 13
-H.append('<div class="mosaique" id="mos">' + "".join(f'<img id="mo{k}" src="{m["photo"]}">' for k, m in enumerate(MEMBRES))
-         + '<div class="logo-case" id="mo13"><img src="assets/img/logo.png"></div><div class="logo-case" id="mo14" style="background:#1E6FD9"></div>'
-         + '<div class="logo-case" id="mo15" style="background:#5CC2FF"></div></div>')
-for k in range(16):
-    j(f'tl.fromTo("#mo{k}", {{ opacity: 0, scale: 0.3, rotation: {(-1) ** k * 15} }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }}, {r(b(112) + k * 0.05)});')
-j(f'tl.to("#mos", {{ opacity: 0, scale: 1.3, duration: 0.15 }}, {r(b(114) - 0.15)});')
-slam("mo-t", "<span class='boite'>UNE SEULE ÉQUIPE</span>", b(112) + 0.3, b(114), 1720, 90, "bas")
-son(b(112), "paillettes", 0.35); son(b(112), "impact-basse", 0.4)
+# bande des 13 qui défile de droite à gauche (3 rangées, vitesses différentes), puis « UNE SEULE ÉQUIPE »
+T0, T1 = b(106), b(114)
+def carte(mb):
+    mots_nom = mb["nom"].split()
+    court = " ".join(mots_nom[:2]) if len(" ".join(mots_nom[:2])) < 20 else mots_nom[0]
+    return (f'<div class="carte"><img src="{mb["photo"]}"><div class="bas"><span class="n">{html.escape(court)}</span>'
+            f'<span class="r">{html.escape(mb["role"])}</span></div></div>')
+RANGS = []
+for q, (decal, vitesse, top) in enumerate([(0, 1500, 120), (5, 2100, 640), (9, 1750, 1160)]):
+    ordre = MEMBRES[decal:] + MEMBRES[:decal]
+    RANGS.append(f'<div class="rang" id="rg{q}" style="top:{top}px">' + "".join(carte(m) for m in ordre * 2) + '</div>')
+    j(f'tl.fromTo("#rg{q}", {{ x: 1900 }}, {{ x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }}, {r(T0 + q * 0.08)});')
+    j(f'tl.fromTo("#rg{q}", {{ x: 0 }}, {{ x: -{vitesse}, duration: {r(T1 - T0 - 0.55 - q * 0.08)}, ease: "none", immediateRender: false }}, {r(T0 + 0.55 + q * 0.08)});')
+    son(T0 + q * 0.08, "swoosh-vitesse" if q % 2 else "balaie-rapide", 0.3)
+H.append('<div class="defile" id="dfl"><div class="incl">' + "".join(RANGS) + '</div><div class="voile" id="dfv"></div></div>')
+montre("#dfl", T0)
+j(f'tl.fromTo("#dfv", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {r(b(107))});')
+j(f'tl.to("#dfl", {{ opacity: 0, scale: 1.25, duration: 0.15 }}, {r(T1 - 0.15)});')
+slam("df1", "<span class='boite'>TOUT LE BUREAU.</span>", b(107), b(111.5), 880, 120, "zoom")
+slam("mo-t", "UNE SEULE <span class='c'>ÉQUIPE.</span>", b(112), T1, 880, 118, "bas")
+son(b(107), "impact-tambour", 0.38); son(b(112), "paillettes", 0.35); son(b(112), "impact-basse", 0.42)
 
 # journal
 transition(b(114), "swoosh-vitesse")
@@ -427,6 +463,10 @@ for k, (cible, txt) in enumerate(zip(CIBLES, PHRASES)):
 assert fin_prec < DUREE, (fin_prec, DUREE)
 print("voix : fin", r(fin_prec), "/", DUREE, "· retards", {k: r(v[0] - c) for k, (v, c) in enumerate(zip(VOIX, CIBLES)) if v[0] - c > 0.05}, "· resserrées", [v[2] for v in VOIX if v[2].endswith("-r")])
 
+H.append('<div class="volet" id="volB"></div><div class="volet" id="volA"></div>')
+for t in VOLETS:
+    for q, v in enumerate(["#volB", "#volA"]):
+        j(f'tl.fromTo("{v}", {{ x: 1600, skewX: -18 }}, {{ x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }}, {r(t - 0.24 + q * 0.05)});')
 H.append('<div class="flash" id="flash"></div>')
 
 # ------------------------------------------------------------------ audio
