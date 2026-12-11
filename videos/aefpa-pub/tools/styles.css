@@ -1,0 +1,77 @@
+@font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+:root { --nuit: #061629; --marine: #0F2F55; --ciel: #5CC2FF; --bleu: #1E6FD9; --blanc: #FFFFFF; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* décor vivant : dégradé, grille qui dérive, halos */
+#fond { position: absolute; inset: -200px; background: radial-gradient(120% 80% at 50% 20%, #12407A 0%, #0A2547 45%, #061629 100%); }
+#grille { position: absolute; inset: -400px; opacity: 0.16;
+  background-image: linear-gradient(rgba(92, 194, 255, 0.5) 2px, transparent 2px), linear-gradient(90deg, rgba(92, 194, 255, 0.5) 2px, transparent 2px);
+  background-size: 120px 120px; transform: perspective(900px) rotateX(55deg) translateY(300px); transform-origin: 50% 100%; }
+.halo { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: 0.45; }
+#h1 { background: #1E6FD9; left: -300px; top: 100px; } #h2 { background: #5CC2FF; right: -380px; top: 1000px; opacity: 0.28; }
+
+/* médias plein cadre */
+.plein { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.plein img, .plein video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plein .teinte { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 22, 41, 0.15) 0%, rgba(6, 22, 41, 0.55) 100%); }
+.plein .bleu { position: absolute; inset: 0; background: #0B3A75; mix-blend-mode: multiply; opacity: 0.35; }
+
+/* téléphone */
+.tel { position: absolute; left: 50%; width: 600px; height: 1067px; margin-left: -300px; border-radius: 74px; background: #05080F; padding: 18px;
+  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6), 0 0 120px rgba(92, 194, 255, 0.25); opacity: 0; transform-style: preserve-3d; }
+.tel .ecran { position: relative; width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #F7F7F7; }
+.tel video, .tel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tel .encoche { position: absolute; top: 18px; left: 50%; width: 150px; height: 40px; margin-left: -75px; border-radius: 22px; background: #05080F; z-index: 3; }
+.tel .reflet { position: absolute; inset: 0; border-radius: 58px; background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 35%); z-index: 2; pointer-events: none; }
+
+/* textes qui claquent */
+.mot { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 0.92;
+  color: #fff; opacity: 0; letter-spacing: 0.005em; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); }
+.mot .c { color: var(--ciel); }
+.mot .vide { color: transparent; -webkit-text-stroke: 4px #fff; text-shadow: none; }
+.mot .boite { display: inline-block; background: var(--bleu); padding: 0 26px 6px; border-radius: 10px; }
+.mot .w { display: inline-block; opacity: 0; }
+.sous { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ciel); opacity: 0; }
+.puce { display: inline-block; margin: 0 8px; padding: 14px 30px; border-radius: 60px; border: 3px solid var(--ciel); background: rgba(6, 22, 41, 0.75);
+  font-weight: 800; font-size: 40px; color: #fff; opacity: 0; }
+.puces { position: absolute; left: 40px; right: 40px; text-align: center; line-height: 2.2; }
+
+/* logo */
+.logo { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; opacity: 0;
+  filter: drop-shadow(0 0 60px rgba(92, 194, 255, 0.6)); border-radius: 50%; }
+.rayons { position: absolute; left: 50%; top: 50%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(92, 194, 255, 0.16) 0deg 6deg, transparent 6deg 18deg); border-radius: 50%; }
+
+/* membres */
+.membre { position: absolute; inset: 0; opacity: 0; }
+.membre .flou { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) brightness(0.45) saturate(1.2); }
+.membre .cadre { position: absolute; left: 140px; top: 330px; width: 800px; height: 960px; border-radius: 46px; overflow: hidden;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(92, 194, 255, 0.85); }
+.membre .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.membre .num { position: absolute; right: 150px; top: 250px; font-family: "Anton"; font-size: 64px; color: var(--ciel); }
+.membre .nom { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; font-family: "Anton"; text-transform: uppercase;
+  font-size: 96px; line-height: 0.98; color: #fff; text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
+.membre .role { position: absolute; left: 0; right: 0; text-align: center; }
+.membre .role span { display: inline-block; padding: 14px 38px; border-radius: 60px; background: var(--bleu); font-weight: 800; font-size: 44px;
+  letter-spacing: 0.06em; text-transform: uppercase; }
+.mosaique { position: absolute; left: 60px; right: 60px; top: 330px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mosaique img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 22px; opacity: 0;
+  box-shadow: 0 0 0 3px rgba(92, 194, 255, 0.7); }
+.mosaique .logo-case { display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #fff; opacity: 0; }
+.mosaique .logo-case img { box-shadow: none; aspect-ratio: 1; width: 86%; opacity: 1; object-fit: contain; }
+
+/* divers */
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.noir { position: absolute; inset: 0; background: #02060D; opacity: 0; }
+.barre { position: absolute; left: 0; height: 26px; background: var(--ciel); transform-origin: 0 50%; transform: scaleX(0); }
+.url { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.url span { display: inline-block; padding: 22px 44px; border-radius: 80px; background: #fff; color: #0A2547; font-weight: 900; font-size: 50px; }
+.machine { position: absolute; left: 0; right: 0; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 70px; color: #fff; }
+.machine b { opacity: 0; font-weight: 800; }
+.curseur { display: inline-block; width: 8px; height: 70px; background: var(--ciel); vertical-align: -8px; margin-left: 6px; opacity: 0; }
+#sec { position: absolute; inset: 0; perspective: 2000px; }
