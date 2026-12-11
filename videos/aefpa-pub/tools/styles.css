@@ -115,8 +115,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .msg.g { background: #1B3A63; border-bottom-left-radius: 6px; }
 .msg.d { background: #1E6FD9; margin-left: auto; border-bottom-right-radius: 6px; }
 .msg.d b { color: #CFEAFF; }
-.bulle-compte { position: absolute; right: 70px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
+.bulle-compte { position: absolute; right: 120px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
 /* courbe du risque */
 .courbe { position: absolute; left: 0; top: 760px; width: 1080px; height: 700px; opacity: 0; }
 .courbe path { fill: none; stroke: var(--ciel); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 18px rgba(92, 194, 255, 0.8)); }
 .courbe .zone { fill: rgba(92, 194, 255, 0.12); stroke: none; filter: none; }
+/* caméra : panoramique filé, suivi, coups de zoom */
+#fouet, #suivi, #punch { position: absolute; inset: 0; transform-origin: 50% 50%; }

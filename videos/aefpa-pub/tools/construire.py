@@ -94,14 +94,14 @@ def sous(i, texte, t0, t1, y):
     j(f'tl.to("#{i}", {{ opacity: 0, duration: 0.15 }}, {r(t1 - 0.15)});')
 
 
-def plein_img(i, src, t0, t1, zoom=(1.28, 1.05), pan=(0, 0), filtre=True):
-    H.append(f'<div class="plein" id="{i}"><img src="{src}">' + ('<div class="bleu"></div><div class="teinte"></div>' if filtre else '') + '</div>')
+def plein_img(i, src, t0, t1, zoom=(1.28, 1.05), pan=(0, 0), filtre=True, pos="50% 50%"):
+    H.append(f'<div class="plein" id="{i}"><img src="{src}" style="object-position:{pos}">' + ('<div class="bleu"></div><div class="teinte"></div>' if filtre else '') + '</div>')
     montre(f"#{i}", t0)
     j(f'tl.fromTo("#{i} img", {{ scale: {zoom[0]}, x: {pan[0]} }}, {{ scale: {zoom[1]}, x: {pan[1]}, duration: {r(t1 - t0)}, ease: "power2.out", immediateRender: false }}, {r(t0)});')
     cache(f"#{i}", t1)
 
 
-def telephone(i, clip, t0, t1, m0, y=700, entree="bas", rot=(-14, 10), echelle=(1, 1.08)):
+def telephone(i, clip, t0, t1, m0, y=700, entree="bas", rot=(-14, 10), echelle=(1, 1.2), monte=-70):
     """le site dans un téléphone qui bouge en 3D (jamais immobile)"""
     H.append(f'<div class="tel" id="{i}" style="top:{y}px"><div class="ecran">{video(i + "-v", clip, t0, t1, m0)}'
              f'<div class="reflet"></div></div><div class="encoche"></div></div>')
@@ -109,7 +109,7 @@ def telephone(i, clip, t0, t1, m0, y=700, entree="bas", rot=(-14, 10), echelle=(
            "zoom": "scale: 0.3, rotationZ: -25", "face": "scale: 1.8"}[entree]
     j(f'tl.fromTo("#{i}", {{ opacity: 1, {dep} }}, {{ x: 0, y: 0, rotationX: 0, rotationZ: 0, scale: {echelle[0]}, duration: 0.45, ease: "power4.out", immediateRender: false }}, {r(t0)});')
     j(f'tl.fromTo("#{i}", {{ rotationY: {rot[0]} }}, {{ rotationY: {rot[1]}, duration: {r(t1 - t0)}, ease: "sine.inOut", immediateRender: false }}, {r(t0)});')
-    j(f'tl.to("#{i}", {{ scale: {echelle[1]}, duration: {r(t1 - t0 - 0.46)}, ease: "sine.inOut" }}, {r(t0 + 0.46)});')
+    j(f'tl.to("#{i}", {{ scale: {echelle[1]}, y: {monte}, duration: {r(t1 - t0 - 0.46)}, ease: "power2.inOut" }}, {r(t0 + 0.46)});')
     j(f'tl.to("#{i}", {{ opacity: 0, duration: 0.01 }}, {r(t1)});')
 
 
@@ -123,9 +123,30 @@ def puces(i, liste, temps, t1, y):
 
 
 def transition(t, nom="swoosh-vitesse", vol=0.38):
+    """panoramique filé : la caméra part vite d'un côté avec flou de bougé, l'image suivante arrive de l'autre côté"""
     son(t - 0.12, nom, vol)
     VOLETS.append(t)
-    j(f'tl.fromTo("#cam", {{ filter: "blur(14px)" }}, {{ filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }}, {r(t)});')
+    sens = 1 if len(VOLETS) % 2 else -1
+    j(f'tl.fromTo("#fouet", {{ x: 0 }}, {{ x: {-380 * sens}, duration: 0.13, ease: "power2.in", immediateRender: false }}, {r(t - 0.13)});')
+    j(f'tl.fromTo("#fouet", {{ x: {380 * sens} }}, {{ x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }}, {r(t)});')
+    j(f'tl.fromTo("#cam", {{ filter: "blur(0px)" }}, {{ filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }}, {r(t - 0.13)});')
+    j(f'tl.fromTo("#cam", {{ filter: "blur(16px)" }}, {{ filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }}, {r(t)});')
+
+
+PUNCHS = []
+
+
+def punch(t, force=1.1):
+    """coup de zoom sur un mot fort"""
+    PUNCHS.append((r(t), force))
+
+
+SUIVI = []
+
+
+def suivi(t0, t1, de, a, ease="sine.inOut"):
+    """mouvement de caméra qui suit l'action : (échelle, x, y, rotation) de -> a"""
+    SUIVI.append((r(t0), r(t1), de, a, ease))
 
 
 # ------------------------------------------------------------------ décor + caméra qui respire tout le temps
@@ -152,11 +173,13 @@ for k in range(len(CAM) - 1):
     j(f'tl.fromTo("#cam", {{ scale: 1, rotation: {0.6 * sgn}, x: {-30 * sgn} }}, {{ scale: 1.07, rotation: {-0.6 * sgn}, x: {30 * sgn}, duration: {r(z - a)}, ease: "sine.inOut", immediateRender: false }}, {r(a)});')
 
 # ================================================================== A. HOOK (0–7,77) : « À Cocody … dont personne ne connaît encore la réponse. »
-PHOTOS = [(0, "img/accueil-01.jpg"), (1.28, "img/accueil-04.jpg"), (2.5, "img/accueil-02.jpg"), (3.6, "img/journal-19.jpg"),
-          (4.4, "img/formation-09.jpg"), (5.42, "img/formation-10.jpg"), (6.06, "img/parcours-12.jpg")]
+PHOTOS = [(0, "img/formation-10.jpg"), (1.28, "img/campus.jpg"), (3.6, "img/journal-19.jpg"),
+          (4.4, "img/formation-09.jpg"), (5.42, "img/accueil-07.jpg"), (6.06, "img/accueil-06.jpg")]
 for k, (t0, src) in enumerate(PHOTOS):
     t1 = PHOTOS[k + 1][0] if k + 1 < len(PHOTOS) else b(12)
-    plein_img(f"hk{k}", f"assets/{src}", t0, t1, zoom=(1.35, 1.08), pan=(-40 if k % 2 else 40, 0))
+    plein_img(f"hk{k}", f"assets/{src}", t0, t1, zoom=(1.35, 1.08) if k != 1 else (1.0, 1.32), pan=(-40 if k % 2 else 40, 0) if k != 1 else (0, -150),
+              pos="62% 50%" if k == 1 else "50% 50%")
+    punch(t0, 1.12)
     son(t0, "impact-basse" if k % 2 == 0 else "flashs-photo", 0.4 if k % 2 == 0 else 0.3); son(t0, "swoosh-court", 0.22)
     if k:
         flash(t0, 0.35)
@@ -429,6 +452,27 @@ son(74.54, "impact-futur", 0.45); son(75.2, "cloche-succes", 0.4); son(75.62, "i
 H.append('<div class="barre" id="barre" style="top:1700px;width:1080px"></div>')
 j(f'tl.fromTo("#barre", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {r(DUREE - 75.2)}, ease: "none", immediateRender: false }}, 75.2);')
 
+# ------------------------------------------------------------------ plan de caméra : elle suit l'action (échelle, x, y, rotation)
+N = (1, 0, 0, 0)
+for seg in [(0, 1.28, N, (1.08, 0, 0, 0)), (1.28, 3.6, N, (1.1, -40, 0, 0)), (3.6, 7.77, (1, -30, 0, 0), (1.08, 40, 0, 0)),
+            (7.77, 13.4, (1.02, 30, 0, 0), (1.1, -60, 40, -1)),          # suit la courbe qui monte vers la droite
+            (13.4, 14.94, N, (1.1, 0, 0, 0)), (14.94, 18.9, (1, 0, 40, 0), (1.08, 0, -20, 0)),
+            (18.9, 21.36, (1.03, 60, 20, 0), (1.09, -40, 0, 0)), (21.36, 23.92, (1.14, 0, -40, 0), N),
+            (23.92, 27.94, (1.06, -90, 0, 0), (1.06, 90, 0, 0)),                # travelling sur les trois photos
+            (27.94, 29.8, N, (1.06, 0, 20, 0)), (29.8, 33.0, (1, 0, 40, 0), (1.09, 0, -40, 0)),   # suit les messages qui arrivent
+            (33.0, 35.14, (1.09, 0, -40, 0), (1.13, 0, -10, 1.5)), (35.14, 36.76, N, (1.1, 0, 0, 0)),
+            (36.76, 38.84, (1.3, 0, 0, 0), N, "power3.out"),                    # recul sur le logo
+            (38.84, 42.62, (1.06, 0, -10, 0), (1.08, 0, 50, 0)), (42.62, b(72), N, N),
+            (b(72), b(78), N, (1.18, 0, 0, 0), "power1.in"), (b(78), b(82), (1.2, 0, 0, 0), N, "expo.out"),
+            (b(82), b(84), N, (1.08, 0, -10, 0)), (b(84), b(92), (1.06, 60, 0, -1.5), (1.12, -60, 0, 1.5)),   # suit la bande
+            (b(92), 61.72, N, (1.09, -70, 20, 0)),                               # va vers la photo du Lundi au bureau
+            (61.72, 65.94, (1.06, 0, 50, 0), (1.08, 0, -10, 0)), (65.94, 71.1, (1, 0, 20, 0), (1.09, 0, -20, 0)),
+            (71.1, 74.54, (1.05, 60, 0, 0), (1.15, -60, 0, 0)), (74.54, DUREE, (1.25, 0, 0, 0), N, "power3.out")]:
+    suivi(*seg)
+for t in [8.74, 12.1, 12.64, 14.18, 16.74, 22.92, 24.5, 25.5, 26.6, 28.7, 33.06, 36.76, 37.3, b(78), b(82) + 0.75,
+          b(85), b(89), 59.72, 61.06, 63.0, 64.9, 68.8, 72.62, 75.2] + [42.62 + k * PD for k in range(8)]:
+    punch(t, 1.12)
+
 # ------------------------------------------------------------------ voix off (ElevenLabs, « Nicolas – Audiobook Narrator »), en 3 parties, sous-titres discrets
 def decoupe_st(txt, maxi=32):
     """Coupe une phrase en morceaux d'une ligne (≤ maxi caractères), de préférence après la ponctuation."""
@@ -458,10 +502,18 @@ for k, (t0, t1, txt) in enumerate(VX["phrases"]):
         tc += dq
 print("voix :", [(r(t), r(t + d)) for t, d, _ in VOIX], "/", DUREE)
 
-H.append('<div class="volet" id="volB"></div><div class="volet" id="volA"></div>')
-for t in VOLETS:
-    for q, v in enumerate(["#volB", "#volA"]):
-        j(f'tl.fromTo("{v}", {{ x: 1600, skewX: -18 }}, {{ x: -1700, skewX: -18, duration: 0.42, ease: "power2.inOut", immediateRender: false }}, {r(t - 0.24 + q * 0.05)});')
+# caméra : suivi (cadrages qui accompagnent l'action) et coups de zoom
+SUIVI.sort()
+for k, (t0, t1, de, a, ease) in enumerate(SUIVI):
+    assert k == 0 or t0 >= SUIVI[k - 1][1] - 1e-6, ("suivi qui se chevauche", SUIVI[k - 1], SUIVI[k])
+    j(f'tl.fromTo("#suivi", {{ scale: {de[0]}, x: {de[1]}, y: {de[2]}, rotation: {de[3]} }}, {{ scale: {a[0]}, x: {a[1]}, y: {a[2]}, rotation: {a[3]}, duration: {r(t1 - t0)}, ease: "{ease}", immediateRender: false }}, {t0});')
+PUNCHS.sort()
+dernier = -9
+for t, force in PUNCHS:
+    if t - dernier < 0.36:
+        continue
+    j(f'tl.fromTo("#punch", {{ scale: {force} }}, {{ scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }}, {t});')
+    dernier = t
 H.append('<div class="flash" id="flash"></div>')
 
 # ------------------------------------------------------------------ audio
@@ -483,9 +535,9 @@ page = f'''<!doctype html>
 <style>{CSS}</style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUREE}" data-width="1080" data-height="1920">
-<div id="cam"><div id="sec">
+<div id="cam"><div id="fouet"><div id="suivi"><div id="punch"><div id="sec">
 {chr(10).join(H)}
-</div></div>
+</div></div></div></div></div>
 {chr(10).join(AUDIO)}
 </div>
 <script>
