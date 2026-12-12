@@ -98,47 +98,36 @@ J.append(f'tl.fromTo("#cam", {{ x: -18, scale: 1.12, rotation: -3 }}, {{ x: 0, s
 son("trailer-impact", TA - 0.02, 0.55)
 son("revelation", TA, 0.3)
 
-# ------------------------------------------------------------------ partie 2 : moi parmi les actuaires
+# ------------------------------------------------------------------ partie 2 : le groupe d'actuaires (l'utilisateur sur le côté gauche)
 T9, T10, T11, T12, T13 = b(9), b(10), b(11), b(12), b(13)
 H.append('<div id="p2" class="scene p2"><div class="vignette"></div><div class="rayons r2" id="rayons2" data-layout-allow-overflow></div>'
-         '<div class="sigma" id="sig"><span>Σ</span></div>'
-         '<img class="hom g" id="hg" src="assets/img/homme-g.png"><img class="hom d" id="hd" src="assets/img/homme-d.png">'
-         '<img class="moi" id="moi" src="assets/img/moi-or.png">'
-         '<div class="gros" id="gv"><img src="assets/img/moi-visage.jpg"></div>'
-         '<div class="gros" id="gm"><img src="assets/img/moi-montre.jpg"></div></div>')
-H.append('<div class="mot" id="mprec">PRECISION</div>')
+         '<div class="sigma" id="sig"><span>Σ</span></div><div id="grp">'
+         '<img class="moi-cote" id="hg" src="assets/img/moi-buste.png"><img class="hom d" id="hd" src="assets/img/homme-d.png">'
+         '<img class="hom c" id="hc" src="assets/img/homme-or.png"></div></div>')
 J.append(f'tl.to("#pa", {{ opacity: 0, scale: 1.4, filter: "blur(20px)", duration: 0.1 }}, {r(T9 - 0.06)});')
 J.append(f'tl.fromTo("#p2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.06 }}, {T9});')
 J.append(f'tl.fromTo("#fl1", {{ opacity: 0.85 }}, {{ opacity: 0, duration: 0.25, immediateRender: false }}, {T9});')
-J.append(f'tl.fromTo("#moi", {{ scale: 1.35, y: 120, rotation: 4, filter: "blur(16px)" }}, {{ scale: 1, y: 0, rotation: 0, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }}, {T9});')
-J.append(f'tl.fromTo("#moi", {{ scale: 1 }}, {{ scale: 1.05, rotation: -1.5, duration: {r(T11 - T9 - 0.35)}, ease: "sine.inOut", immediateRender: false }}, {r(T9 + 0.35)});')
+J.append(f'tl.fromTo("#hc", {{ scale: 1.35, y: 120, rotation: 4, filter: "blur(16px)" }}, {{ scale: 1, y: 0, rotation: 0, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }}, {T9});')
 J.append(f'tl.fromTo("#rayons2", {{ rotation: 0 }}, {{ rotation: -60, duration: {r(b(14) - T9)}, ease: "none" }}, {T9});')
 J.append(f'tl.to("#metier", {{ y: 10, duration: 0.3, ease: "power3.out" }}, {T9});')
 son("impact-basse", T9, 0.5)
 punch(T9, rot=3, sc=1.1, d=0.3)
-# le groupe
-J.append(f'tl.fromTo("#hg", {{ x: -300, opacity: 0, rotation: -6 }}, {{ x: 0, opacity: 1, rotation: 0, duration: 0.3, ease: "power3.out" }}, {T10});')
-J.append(f'tl.fromTo("#hd", {{ x: 300, opacity: 0, rotation: 6 }}, {{ x: 0, opacity: 1, rotation: 0, duration: 0.3, ease: "power3.out" }}, {r(T10 + 0.06)});')
+# les deux autres arrivent sur les côtés
+J.append(f'tl.fromTo("#hg", {{ x: -320, opacity: 0, rotation: -6 }}, {{ x: 0, opacity: 1, rotation: 0, duration: 0.3, ease: "power3.out" }}, {T10});')
+J.append(f'tl.fromTo("#hd", {{ x: 320, opacity: 0, rotation: 6 }}, {{ x: 0, opacity: 1, rotation: 0, duration: 0.3, ease: "power3.out" }}, {r(T10 + 0.06)});')
 J.append(f'tl.fromTo("#sig", {{ opacity: 0, scale: 0.2, rotationY: -120 }}, {{ opacity: 0.95, scale: 1, rotationY: 0, duration: 0.5, ease: "back.out(1.4)" }}, {T10});')
 son("whoosh-cine", T10 - 0.08, 0.35)
 punch(T10, rot=-2.5, sc=1.08)
-# gros plan visage
-J.append(f'tl.set(["#gv"], {{ opacity: 1 }}, {T11}); tl.set(["#gv"], {{ opacity: 0 }}, {T12});')
-J.append(f'tl.fromTo("#gv", {{ scale: 1.4, rotation: -8, x: 120, filter: "blur(14px)" }}, {{ scale: 1.08, rotation: 0, x: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }}, {T11});')
-J.append(f'tl.fromTo("#gv", {{ scale: 1.08 }}, {{ scale: 1.16, rotation: 2, duration: 0.34, ease: "none", immediateRender: false }}, {r(T11 + 0.2)});')
-J.append(f'tl.set(["#moi", "#hg", "#hd", "#sig", "#metier"], {{ opacity: 0 }}, {T11});')
+# mouvements de caméra sur le groupe : poussée sur le centre, panoramique, retour large
+J.append(f'tl.fromTo("#grp", {{ scale: 1, x: 0, y: 0, rotation: 0 }}, {{ scale: 1.32, y: 170, rotation: -2, duration: 0.2, ease: "power3.out", immediateRender: false }}, {T11});')
+J.append(f'tl.to("#grp", {{ x: -230, scale: 1.26, y: 150, rotation: 2.5, duration: 0.2, ease: "power3.out" }}, {T12});')
+J.append(f'tl.to("#grp", {{ x: 0, scale: 1, y: 0, rotation: 0, duration: 0.18, ease: "power3.out" }}, {T13});')
 son("swoosh-court", T11 - 0.05, 0.3)
-punch(T11, rot=4, sc=1.12)
-# gros plan montre
-J.append(f'tl.set("#gm", {{ opacity: 1 }}, {T12}); tl.set("#gm", {{ opacity: 0 }}, {T13});')
-J.append(f'tl.fromTo("#gm", {{ scale: 1.5, rotation: 10, x: -140, filter: "blur(14px)" }}, {{ scale: 1.08, rotation: 0, x: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }}, {T12});')
-J.append(f'tl.fromTo("#gm", {{ scale: 1.08 }}, {{ scale: 1.18, rotation: -3, duration: 0.34, ease: "none", immediateRender: false }}, {r(T12 + 0.2)});')
-J.append(f'tl.fromTo("#mprec", {{ opacity: 0, scale: 1.6, filter: "blur(10px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.15 }}, {r(T12 + 0.03)}); tl.set("#mprec", {{ opacity: 0 }}, {r(T13 - 0.02)});')
 son("swoosh-court", T12 - 0.05, 0.3)
-punch(T12, rot=-4, sc=1.12)
-# retour au groupe, le Σ fonce vers la caméra
-J.append(f'tl.set(["#moi", "#hg", "#hd", "#sig", "#metier"], {{ opacity: 1 }}, {T13});')
-J.append(f'tl.fromTo("#moi", {{ scale: 1.05 }}, {{ scale: 1.3, filter: "blur(10px)", duration: 0.52, ease: "power3.in", immediateRender: false }}, {T13});')
+punch(T11, rot=3, sc=1.08)
+punch(T12, rot=-3, sc=1.08)
+# le Σ fonce vers la caméra
+J.append(f'tl.to("#hc", {{ scale: 1.3, filter: "blur(10px)", duration: 0.5, ease: "power3.in" }}, {r(T13 + 0.03)});')
 J.append(f'tl.to("#sig", {{ scale: 8, rotation: 30, filter: "blur(16px)", duration: 0.5, ease: "power3.in" }}, {r(T13 + 0.03)});')
 J.append(f'tl.set("#sig", {{ zIndex: 9 }}, {T13});')
 J.append(f'tl.to(["#hg", "#hd", "#metier", "#titre-or"], {{ opacity: 0, duration: 0.3 }}, {r(T13 + 0.15)});')
@@ -160,13 +149,11 @@ PLANS = [(b(14), "m4616", "PROBABILITY"), (b(15), "m47792", "DATA"), (b(16), "m4
          (b(23), "m4832", "STRATEGY"), (b(24), "m50812", "SIMULATION"),
          (b(25), "m47793", "INVESTMENTS"), (b(25) + 0.272, "m3672", "="),
          (b(26), "m26518", "FORECASTS"), (b(26) + 0.272, "m307", "="),
-         (b(27), "moi:moi-or proche", ""), (b(28), "m8846", ""), (b(29), "m15795", "TRUST")]
+         (b(27), "m16109", "DECISIONS"), (b(28), "m8846", ""), (b(29), "m15795", "TRUST")]
 # plans Higgsfield « cameo » (l'utilisateur à la place de l'acteur) quand ils existent
 if (ICI / "assets/video/mx4623.mp4").exists():
     PLANS[6] = (b(18) + 0.272, "mx4623b", "=")
     PLANS[7] = (b(19), "mx4623", "")
-if (ICI / "assets/video/mx8846.mp4").exists():
-    PLANS[18] = (b(28), "mx8846", "")
 FIN = b(30)  # 16.365
 H.append('<div id="p3" class="scene p3">')
 MOTS = []
@@ -206,14 +193,17 @@ for k, (t0, f, mot, *ms) in enumerate(PLANS):
 H.append('<div class="grade"></div><div class="vignette sombre"></div></div>')
 H.extend(MOTS)
 
-# ------------------------------------------------------------------ fin : moi, ACTUARY
+# ------------------------------------------------------------------ fin : le groupe, ACTUARY
 H.append('<div class="scene fin" id="fin"><div class="rayons r3" id="rayons3" data-layout-allow-overflow></div><div class="sigma geant"><span>Σ</span></div>'
-         '<img class="moi fin-moi" id="finmoi" src="assets/img/moi-or.png">'
+         '<img class="moi-cote fin-g" id="fing" src="assets/img/moi-buste.png"><img class="hom d fin-d" id="find" src="assets/img/homme-d.png">'
+         '<img class="hom c" id="finc" src="assets/img/homme-or.png">'
          '<div class="metier final" id="finm">ACTUARY</div><div class="slogan" id="slog">They calculate the future.</div></div>')
 J.append(f'tl.fromTo("#fin", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12 }}, {FIN});')
 J.append(f'tl.fromTo("#fl2", {{ opacity: 0.8 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {FIN});')
-J.append(f'tl.fromTo("#finmoi", {{ y: 200, scale: 1.2, filter: "blur(14px)" }}, {{ y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }}, {FIN});')
-J.append(f'tl.fromTo("#finmoi", {{ scale: 1 }}, {{ scale: 1.05, duration: {r(DUREE - FIN - 0.4)}, ease: "sine.out", immediateRender: false }}, {r(FIN + 0.4)});')
+J.append(f'tl.fromTo("#finc", {{ y: 200, scale: 1.2, filter: "blur(14px)" }}, {{ y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }}, {FIN});')
+J.append(f'tl.fromTo("#fing", {{ x: -260, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {r(FIN + 0.08)});')
+J.append(f'tl.fromTo("#find", {{ x: 260, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {r(FIN + 0.12)});')
+J.append(f'tl.fromTo("#fin", {{ scale: 1 }}, {{ scale: 1.05, duration: {r(DUREE - FIN - 0.4)}, ease: "sine.out", immediateRender: false }}, {r(FIN + 0.4)});')
 J.append(f'tl.fromTo("#finm", {{ opacity: 0, scale: 2, rotation: -5 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.28, ease: "back.out(1.6)" }}, {r(FIN + 0.1)});')
 J.append(f'tl.fromTo("#slog", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.3 }}, {r(FIN + 0.45)});')
 J.append(f'tl.fromTo("#rayons3", {{ rotation: 0 }}, {{ rotation: 50, duration: {r(DUREE - FIN)}, ease: "none" }}, {FIN});')

@@ -79,3 +79,14 @@ html, body { width: 1080px; height: 1080px; overflow: hidden; background: #000; 
 .fin .slogan { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 3; font-size: 50px; color: #FFF3D0;
   text-shadow: 0 3px 10px #000, 0 0 30px #000; }
 .fin .slogan { bottom: 0; padding: 90px 0 34px; font-size: 54px; background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0) 100%); }
+#grp { position: absolute; inset: 0; transform-origin: 50% 30%; }
+.hom.c { left: 50%; margin-left: -330px; height: 860px; z-index: 4; transform-origin: 50% 100%; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.45)); }
+.moi-cote { position: absolute; bottom: 0; left: -150px; height: 560px; z-index: 3; filter: brightness(0.8) blur(1px); }
+.hom.d { right: -120px; height: 600px; z-index: 3; }
+.fin .hom.c { height: 760px; margin-left: -290px; z-index: 2; }
+.fin .moi-cote { left: -140px; height: 500px; z-index: 1; }
+.fin .hom.d.fin-d { right: -110px; height: 540px; z-index: 1; }
+.moi-cote { left: -50px; height: 650px; filter: brightness(0.88) blur(0.6px); }
+.hom.d { right: -90px; height: 620px; }
+.fin .moi-cote { left: -70px; height: 570px; }
+.fin .hom.d.fin-d { right: -90px; height: 570px; }

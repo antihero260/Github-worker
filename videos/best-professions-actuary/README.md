@@ -29,3 +29,11 @@ meilleurs détourages, rotations et mouvements de caméra, vidéos Higgsfield. G
   l'utilisateur remplace l'acteur : devant le tableau d'équations et en retirant ses lunettes (détouré, contour doré).
 - Bruitages discrets (fouets, impacts, buzz de rejet) ; fin avec l'utilisateur, « ACTUARY », « They calculate the future. ».
 - Les médias avec le visage de l'utilisateur (`assets/img/moi*`, `assets/video/mx*`, `assets/cut/cx*`) ne sont pas commités.
+
+### Version 3 (retour du 12 déc. 2026 : « pas le centre de l'attention, ne montre pas ma montre »)
+
+- Au centre du groupe et de la fin : un autre actuaire (`homme-or.png`, contour doré). L'utilisateur est à gauche,
+  sans contour, recadré au-dessus des mains (`moi-buste.png`) : la montre n'apparaît plus.
+- Supprimés : gros plans visage et montre (« PRECISION »), plan de l'utilisateur sur la ville, plan Higgsfield des lunettes
+  (on voyait la montre). Remplacés par des mouvements de caméra sur le groupe et un plan Mixkit (DECISIONS).
+- Les deux plans au tableau sont recadrés serrés (visage et épaules) pour ne pas montrer les poignets.
