@@ -33,3 +33,15 @@ PC
 20. « Ton PC met 5 minutes à démarrer » → Gestionnaire des tâches > Démarrage : désactiver les applis inutiles.
 21. « Tu as fermé un onglet par erreur ? » → Ctrl + Maj + T.
 22. « Traduire un texte en photo » → Google Lens (appareil photo ou Google).
+
+L'IA AU QUOTIDIEN (12 déc. 2026 ; format : personnages + vraies vidéos)
+23. « Ta mère peut recevoir un appel avec TA voix » → voix clonées par IA ; astuce : un mot de code secret en famille.
+24. « L'IA t'a menti et tu n'as rien vu » → elle invente sources et chiffres ; astuce : exiger le lien de la source et cliquer dessus.
+25. « Ne colle jamais ça dans ChatGPT » → mots de passe, pièces d'identité, documents du travail ; désactiver l'utilisation des conversations pour l'entraînement.
+26. « Tu poses mal tes questions à l'IA » → la formule : qui elle est + ton contexte + ce que tu veux + la forme de la réponse (avant / après).
+27. « Cette photo est fausse » → indices + recherche inversée avec Google Lens pour retrouver l'origine.
+28. « Attention à la fausse appli ChatGPT » → vérifier l'éditeur dans le store avant d'installer ou de payer.
+29. « Les devoirs avec l'IA, sans tricher » → lui demander de t'expliquer et de te poser des questions au lieu de donner la réponse.
+30. « Une vidéo de 2 heures résumée en 30 secondes » → coller le lien YouTube dans une IA qui sait lire les vidéos.
+31. « Comprends n'importe quel courrier compliqué » → photo du document (infos perso cachées) + « explique simplement, quels pièges ? ».
+32. « Ton CV en 5 minutes, sans que ça sente l'IA » → tes vraies expériences + l'offre d'emploi + relire et enlever les phrases toutes faites.
