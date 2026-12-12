@@ -1,0 +1,44 @@
+<!-- Retiens ça : l'IA résume ce qui est dit, pas ce qui est montré. (41.6 → 45.76 s). Écrit par tools/construire-scenes.py. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s09-retenir" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div id="s09-retenir-cam" class="sc-cam">
+        <div id="s09-retenir-cadre" class="sc-cadre">
+        <div class="decor"><div class="ciel" style="background: radial-gradient(ellipse 90% 60% at 50% 45%, #16346a 0%, #0b1220 78%)"></div><i id="s09-retenir-ray" class="rayons"></i></div>
+        <div id="f-ec" class="ecran ecran-panneau" style="left: 60px; top: 380px; width: 960px; height: 400px; opacity: 0"><div class="ecran-in"><div id="f-ec-v-0" class="vplein" style="opacity: 0"><video id="f-ec-v-0-v" class="clip" src="assets/video/revise-biblio.mp4" data-start="0.0" data-duration="2.2" data-track-index="5" muted playsinline></video></div><div id="f-ec-v-1" class="vplein" style="opacity: 0"><video id="f-ec-v-1-v" class="clip" src="assets/video/etudiant-nuit.mp4" data-start="2.1" data-duration="2.16" data-track-index="6" muted playsinline></video></div></div></div>
+        <div id="f-carte" class="regle" style="left: 60px; top: 820px; opacity: 0"><h3>À RETENIR</h3><p id="f-1" style="opacity: 0"><span class="txt">L’IA RÉSUME CE QUI EST </span><span style="position: relative; display: inline-block"><span id="f-sur" class="surl"></span><span class="txt">DIT,</span></span></p><p id="f-2" class="gris" style="opacity: 0; font-size: 76px">PAS CE QUI EST MONTRÉ.</p></div>
+        </div>
+      </div>
+      <div id="f-ic1" class="ico-rond" style="left: 880px; top: 760px; opacity: 0"><svg viewBox="0 0 100 100" width="80" height="80"><path d="M14 20 H86 Q94 20 94 28 V62 Q94 70 86 70 H44 L24 88 L28 70 H14 Q6 70 6 62 V28 Q6 20 14 20 Z" fill="#38BDF8" stroke="#0B1220" stroke-width="7" stroke-linejoin="round" /><path d="M26 38 H74 M26 52 H60" stroke="#0B1220" stroke-width="7" stroke-linecap="round" /></svg></div>
+      <div id="f-ic2" class="ico-rond" style="left: 880px; top: 1250px; opacity: 0"><svg id="f-oeil" class="oeil" viewBox="0 0 200 100" style="left: 8px; top: 33px; width: 100px; height: 50px; opacity: 1"><path d="M8 50 Q100 -26 192 50 Q100 126 8 50 Z" fill="#F1F5F9" stroke="#0B1220" stroke-width="9" /><circle cx="100" cy="50" r="24" fill="#0284C7" stroke="#0B1220" stroke-width="8" /><circle cx="100" cy="50" r="9" fill="#0B1220" /><line id="f-oeil-b" x1="18" y1="92" x2="182" y2="8" stroke="#FF6B6B" stroke-width="16" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" /></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-retenir-cam", { filter: "blur(14px)", scale: 1.12 }, { filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power2.out" }, 0);
+    tl.to("#s09-retenir-cam", { scale: 1.04, duration: 3.76, ease: "none" }, 0.18);
+    tl.fromTo("#s09-retenir-ray", { rotation: 0 }, { rotation: 60, duration: 4.16, ease: "none" }, 0);
+    tl.set("#f-ec-v-0", { opacity: 1 }, 0.0);
+    tl.fromTo("#f-ec-v-0", { scale: 1.18 }, { scale: 1.02, duration: 2.1, ease: "power2.out", immediateRender: false }, 0.0);
+    tl.set("#f-ec-v-0", { opacity: 0 }, 2.12);
+    tl.set("#f-ec-v-1", { opacity: 1 }, 2.1);
+    tl.fromTo("#f-ec-v-1", { scale: 1.18 }, { scale: 1.02, duration: 2.06, ease: "power2.out", immediateRender: false }, 2.1);
+    tl.fromTo("#f-ec", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.8)", immediateRender: false }, 0.0);
+    tl.fromTo("#f-carte", { opacity: 0, y: 120, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 0.12);
+    tl.to("#s09-retenir-cadre", { x: 0, y: -43, scale: 1.08, duration: 0.3, ease: "power3.inOut" }, 0.66);
+    tl.to("#s09-retenir-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.15 }, { filter: "blur(0px)", duration: 0.15 }] }, 0.66);
+    tl.fromTo("#f-1", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.8)", immediateRender: false }, 1.0);
+    tl.fromTo("#f-sur", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 2.32);
+    tl.fromTo("#f-ic1", { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in", immediateRender: false }, 2.32);
+    tl.fromTo("#f-2", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.8)", immediateRender: false }, 2.69);
+    tl.fromTo("#f-ic2", { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in", immediateRender: false }, 3.45);
+    tl.to("#f-oeil-b", { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, 3.6);
+    tl.to("#s09-retenir-cadre", { x: 0, y: -132, scale: 1.1, duration: 0.4, ease: "power3.inOut" }, 2.64);
+    tl.to("#s09-retenir-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.2 }, { filter: "blur(0px)", duration: 0.2 }] }, 2.64);
+    tl.to("#s09-retenir-cam", { scale: 1.25, filter: "blur(14px)", duration: 0.2, ease: "power3.in" }, 3.96);
+    window.__timelines["s09-retenir"] = tl;
+  </script>
+</template>

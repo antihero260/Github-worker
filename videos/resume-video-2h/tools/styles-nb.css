@@ -1,0 +1,82 @@
+
+      /* ---- propre à la vidéo « résumer une vidéo de 2 h » : bureau, ordinateur, appli Gemini Notebook dessinée, transcription */
+      .bureau { position: absolute; height: 36px; background: #2c4675; border-radius: 10px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+      .bureau::before, .bureau::after { content: ""; position: absolute; top: 36px; width: 26px; height: 254px; background: #22385e; }
+      .bureau::before { left: 30px; }
+      .bureau::after { right: 30px; }
+      .lampe-b { position: absolute; width: 150px; height: 70px; background: #F2B705; border-radius: 80px 80px 10px 10px; box-shadow: 0 30px 120px 40px rgba(242, 183, 5, 0.25); }
+      .lap { position: absolute; }
+      .lap-ecran { position: absolute; left: 0; top: 0; right: 0; bottom: 26px; border: 16px solid #1f2b44; border-radius: 22px; overflow: hidden; background: #000; }
+      .lap-base { position: absolute; left: -40px; right: -40px; bottom: 0; height: 30px; background: #475569; border-radius: 0 0 30px 30px; }
+      .lecteur { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.9)); z-index: 3; }
+      .lec-barre { position: absolute; left: 22px; right: 22px; bottom: 56px; height: 9px; background: rgba(255, 255, 255, 0.35); border-radius: 5px; }
+      .lec-barre i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #FF0033; transform-origin: 0 50%; transform: scaleX(0); border-radius: 5px; }
+      .lec-temps { position: absolute; left: 22px; bottom: 12px; font-family: "Inter Lf", sans-serif; font-weight: 800; font-size: 30px; color: #fff; }
+      .lec-temps b { font-weight: 800; color: #fff; }
+      .lec-play { position: absolute; right: 22px; bottom: 10px; width: 0; height: 0; border-left: 30px solid #fff; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+      .zz { position: absolute; font-family: "Anton", sans-serif; color: #7DD3FC; -webkit-text-stroke: 4px #0B1220; }
+      .chrono { position: absolute; font-family: "Anton", sans-serif; font-size: 230px; line-height: 1; color: #fff; background: #13203A; border: 10px solid #38BDF8;
+        border-radius: 46px; padding: 30px 60px 10px; box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7); }
+      .gcarte { position: absolute; width: 900px; display: flex; align-items: center; gap: 30px; background: #F1F5F9; border: 8px solid #0B1220; border-radius: 40px;
+        padding: 34px 40px; box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7); }
+      .gcarte svg { width: 160px; height: 160px; flex: none; }
+      .gcarte b { display: block; font-family: "Inter Lf", sans-serif; font-weight: 800; font-size: 82px; line-height: 1; color: #0B1220; }
+      .gcarte span { display: block; font-family: "Inter Lf", sans-serif; font-weight: 700; font-size: 34px; color: #475569; margin-top: 10px; }
+      .ancien { position: absolute; font-family: "Inter Lf", sans-serif; font-weight: 800; font-size: 76px; color: #94A3B8; white-space: nowrap; }
+      .ancien i { position: absolute; left: -10px; right: -10px; top: 48%; height: 12px; background: #FF6B6B; border-radius: 6px; transform-origin: 0 50%; transform: scaleX(0); }
+
+      /* téléphone et appli */
+      .nb { position: absolute; inset: 0; background: #0f172a; font-family: "Inter Lf", sans-serif; color: #F1F5F9; padding: 74px 30px 30px; }
+      .nb-tete { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 34px; margin-bottom: 28px; }
+      .nb-tete svg { width: 50px; height: 50px; }
+      .nb-h { font-size: 46px; font-weight: 800; margin: 6px 0 24px; }
+      .nb-gris { font-size: 30px; font-weight: 700; color: #94A3B8; margin-bottom: 24px; }
+      .nb-btn { display: flex; align-items: center; justify-content: center; gap: 14px; height: 116px; border-radius: 30px; background: #38BDF8; color: #0B1220; font-weight: 800; font-size: 38px; }
+      .nb-carte { height: 150px; border-radius: 26px; background: #1e293b; margin-top: 22px; padding: 26px; font-size: 30px; font-weight: 700; color: #94A3B8; }
+      .nb-feuille { position: absolute; left: 0; right: 0; bottom: 0; background: #1e293b; border-radius: 40px 40px 0 0; padding: 34px 26px 40px; box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.6); }
+      .nb-feuille h4 { font-size: 34px; font-weight: 800; margin-bottom: 22px; }
+      .nb-opt { display: flex; align-items: center; gap: 24px; height: 104px; border-radius: 24px; background: #0f172a; margin-bottom: 16px; padding: 0 26px; font-size: 38px; font-weight: 800; }
+      .nb-opt i { width: 64px; height: 46px; border-radius: 12px; background: #475569; position: relative; flex: none; }
+      .nb-opt i.yt { background: #FF0033; }
+      .nb-opt i.yt::after { content: ""; position: absolute; left: 25px; top: 12px; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+      .nb-champ { border: 4px solid #38BDF8; border-radius: 22px; padding: 26px 22px; font-size: 30px; font-weight: 700; color: #F1F5F9; min-height: 96px; white-space: nowrap; overflow: hidden; }
+      .nb-champ em { font-style: normal; color: #64748b; }
+      .nb-apercu { margin-top: 24px; border-radius: 22px; overflow: hidden; background: #1e293b; }
+      .nb-apercu .v { position: relative; height: 270px; overflow: hidden; }
+      .nb-apercu p { padding: 18px 22px; font-size: 30px; font-weight: 800; }
+      .nb-apercu p span { color: #94A3B8; font-weight: 700; }
+      .nb-ok { margin-top: 22px; font-size: 34px; font-weight: 800; color: #4ADE80; }
+      .nb-chip { display: inline-block; font-size: 26px; font-weight: 800; color: #7DD3FC; background: #13203A; border: 3px solid #1e3a5f; border-radius: 30px; padding: 10px 20px; margin-bottom: 26px; }
+      .nb-saisie { position: absolute; left: 24px; right: 24px; bottom: 30px; min-height: 104px; border-radius: 52px; background: #1e293b; border: 3px solid #334155;
+        padding: 30px 110px 26px 32px; font-size: 30px; font-weight: 700; line-height: 1.25; color: #F1F5F9; }
+      .nb-saisie em { font-style: normal; color: #64748b; }
+      .nb-env { position: absolute; right: 14px; bottom: 14px; width: 76px; height: 76px; border-radius: 50%; background: #38BDF8; }
+      .nb-env::after { content: ""; position: absolute; left: 30px; top: 22px; border-left: 24px solid #0B1220; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+      .nb-moi { margin-left: auto; width: fit-content; max-width: 430px; background: #38BDF8; color: #0B1220; border-radius: 30px 30px 8px 30px; padding: 20px 26px; font-size: 30px; font-weight: 800; line-height: 1.2; margin-bottom: 22px; }
+      .nb-rep { font-size: 27px; font-weight: 700; line-height: 1.22; }
+      .nb-rep h5 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+      .nb-pt { display: flex; align-items: center; gap: 10px; margin: 0 0 9px; }
+      .nb-pt b { color: #38BDF8; width: 38px; flex: none; }
+      .nb-cite { display: inline-block; flex: none; width: 40px; height: 40px; border-radius: 20px; background: #334155; color: #7DD3FC; font-size: 22px; font-weight: 800; text-align: center; line-height: 40px; }
+      .nb-pop { position: absolute; left: 18px; right: 18px; bottom: 26px; background: #F1F5F9; color: #0B1220; border-radius: 30px; padding: 22px; box-shadow: 0 -20px 80px rgba(0, 0, 0, 0.7); }
+      .nb-pop .v { position: relative; height: 230px; border-radius: 18px; overflow: hidden; }
+      .nb-pop .t { position: absolute; left: 14px; bottom: 12px; z-index: 3; font-size: 28px; font-weight: 800; color: #fff; background: #FF0033; border-radius: 10px; padding: 4px 12px; }
+      .nb-pop p { position: relative; font-size: 30px; font-weight: 800; line-height: 1.25; margin-top: 16px; }
+      .nb-pop p i { position: absolute; left: -6px; right: -6px; top: 0; bottom: 0; background: #FDE68A; z-index: -1; transform-origin: 0 50%; transform: scaleX(0); border-radius: 8px; }
+
+      /* retournement : transcription, œil barré, sous-titres absents */
+      .transcr { position: absolute; inset: 0; background: rgba(11, 18, 32, 0.86); padding: 34px 40px; overflow: hidden; z-index: 4; }
+      .transcr-in { font-family: "Inter Lf", sans-serif; font-weight: 700; font-size: 36px; line-height: 1.55; color: #F1F5F9; }
+      .transcr-in span { color: #38BDF8; font-weight: 800; margin-right: 14px; }
+      .transcr-in mark { background: #38BDF8; color: #0B1220; padding: 0 8px; border-radius: 8px; }
+      .oeil { position: absolute; z-index: 6; overflow: visible; }
+      .cc { position: absolute; right: 26px; bottom: 26px; z-index: 5; font-family: "Inter Lf", sans-serif; font-weight: 800; font-size: 44px; color: #fff; background: rgba(0, 0, 0, 0.6);
+        border: 5px solid #fff; border-radius: 12px; padding: 4px 16px; }
+      .cc i { position: absolute; left: -14px; right: -14px; top: 44%; height: 10px; background: #FF6B6B; transform: rotate(-24deg) scaleX(0); transform-origin: 0 50%; border-radius: 5px; }
+      .panneau-t { position: absolute; width: 960px; background: #13203A; border: 6px solid #334155; border-radius: 30px; padding: 26px 34px; font-family: "Inter Lf", sans-serif; }
+      .panneau-t h4 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 46px; letter-spacing: 2px; color: #94A3B8; }
+      .panneau-t p { font-weight: 800; font-size: 40px; color: #64748b; margin-top: 8px; }
+      .flou-tab { position: absolute; z-index: 4; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(11, 18, 32, 0.35); border-radius: 20px; }
+      .ico-rond { position: absolute; width: 130px; height: 130px; border-radius: 50%; background: #F1F5F9; border: 7px solid #0B1220; display: flex; align-items: center; justify-content: center; z-index: 31; }
+      .abo { position: absolute; font-family: "Anton", sans-serif; font-size: 66px; color: #fff; background: #FF0033; border: 6px solid #0B1220; border-radius: 22px; padding: 10px 46px 2px; }
+      .abo.ok { background: #F1F5F9; color: #0B1220; }
