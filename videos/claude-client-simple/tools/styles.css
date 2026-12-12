@@ -83,7 +83,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A123
 .titre-haut { position: absolute; left: 60px; right: 60px; top: 150px; text-align: center; color: #fff; font-size: 64px; font-weight: 800;
   line-height: 1.1; text-shadow: 0 4px 18px rgba(0,0,0,0.8); opacity: 0; }
 .titre-haut span { color: #FFD24A; }
-.compteur { position: absolute; right: 40px; top: 470px; padding: 16px 24px; border-radius: 22px; background: rgba(11,15,36,0.88);
+.compteur { position: absolute; right: 40px; top: 1480px; padding: 16px 24px; border-radius: 22px; background: rgba(11,15,36,0.88);
   border: 3px solid #FFD24A; color: #FFE9A8; font-size: 30px; font-weight: 700; text-align: center; opacity: 0; width: 290px; }
 .compteur b { display: block; font-size: 76px; color: #FFD24A; line-height: 1; margin-top: 6px; position: relative; height: 78px; }
 .compteur #cpt2 { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; }
