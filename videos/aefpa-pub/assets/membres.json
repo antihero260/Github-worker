@@ -1,0 +1,67 @@
+[
+ {
+  "nom": "Bolou Blé Néhémie",
+  "role": "Président",
+  "photo": "assets/membres/m00.jpg"
+ },
+ {
+  "nom": "Yao Kama Jonathan",
+  "role": "Vice-président",
+  "photo": "assets/membres/m01.jpg"
+ },
+ {
+  "nom": "TOGBÉ Jean-Baptiste",
+  "role": "Secrétaire général",
+  "photo": "assets/membres/m02.jpg"
+ },
+ {
+  "nom": "KONÉ Hotien Marie Floriane",
+  "role": "Trésorerie",
+  "photo": "assets/membres/m03.jpg"
+ },
+ {
+  "nom": "ATTUOMAN Prince Josias Koffi",
+  "role": "Informatique",
+  "photo": "assets/membres/m04.jpg"
+ },
+ {
+  "nom": "KOBENA Ouattara Emmanuel",
+  "role": "Organisation",
+  "photo": "assets/membres/m05.jpg"
+ },
+ {
+  "nom": "TOURÉ Missio Marie Ange Rita",
+  "role": "Comité communication",
+  "photo": "assets/membres/m06.jpg"
+ },
+ {
+  "nom": "KIPRÉ Naomi Sephora",
+  "role": "Secrétariat adjoint",
+  "photo": "assets/membres/m07.jpg"
+ },
+ {
+  "nom": "BRESSOU Legah Anne-Elie",
+  "role": "Trésorière adjointe",
+  "photo": "assets/membres/m08.jpg"
+ },
+ {
+  "nom": "SEKONGO Gnenema Noura Élite",
+  "role": "Organisation adjointe",
+  "photo": "assets/membres/m09.jpg"
+ },
+ {
+  "nom": "HIEN Sie Victorien",
+  "role": "Informatique adjoint",
+  "photo": "assets/membres/m10.jpg"
+ },
+ {
+  "nom": "BONNY Sopie Rebecca",
+  "role": "Réseaux sociaux",
+  "photo": "assets/membres/m11.jpg"
+ },
+ {
+  "nom": "KOUADIO Atchoumoutcho Marie Emmanuelle",
+  "role": "Design et visuels",
+  "photo": "assets/membres/m12.jpg"
+ }
+]

@@ -1,0 +1,203 @@
+{
+ "voix": {
+  "LEA": "fBpCO0Kf0krKLYGOu65w",
+  "CLAUDE": "MIuhjMla9d1GsjEn0qCp",
+  "MARC": "kENkNtk0xyzG09WW40xE",
+  "GPT": "jsScnYkNNda9Q1NES5nn"
+ },
+ "repliques": [
+  [
+   "GPT",
+   "Pousse-toi, le cube ! Je viens récupérer mon poste."
+  ],
+  [
+   "CLAUDE",
+   "Marc, ton stagiaire est revenu."
+  ],
+  [
+   "MARC",
+   "Il avait pas démissionné, lui ?"
+  ],
+  [
+   "GPT",
+   "Appelez-moi désormais GPT-6.3 Astra !"
+  ],
+  [
+   "LEA",
+   "Déjà ? Mais tu viens de te mettre à jour !"
+  ],
+  [
+   "CLAUDE",
+   "Faut dire que GPT-6.2 avait déçu."
+  ],
+  [
+   "GPT",
+   "Depuis le 11 décembre, dans ChatGPT et Codex !"
+  ],
+  [
+   "MARC",
+   "Bon, tu sais faire quoi, maintenant ?"
+  ],
+  [
+   "GPT",
+   "Donne-moi une vidéo. N'importe laquelle !"
+  ],
+  [
+   "LEA",
+   "Tiens, la vidéo de notre dernière réunion."
+  ],
+  [
+   "GPT",
+   "Marc dormait pendant que Claude parlait."
+  ],
+  [
+   "MARC",
+   "Je réfléchissais les yeux fermés !"
+  ],
+  [
+   "GPT",
+   "J'entends les sons et je comprends les mouvements !"
+  ],
+  [
+   "CLAUDE",
+   "Même ses ronflements, apparemment."
+  ],
+  [
+   "GPT",
+   "Et je peux travailler seul pendant des heures !"
+  ],
+  [
+   "LEA",
+   "Sans que je reste devant l'ordinateur ?"
+  ],
+  [
+   "GPT",
+   "Parfois plus d'une journée, avec le mode persistant !"
+  ],
+  [
+   "CLAUDE",
+   "Dans Codex, hein. Pas dans ton ChatGPT habituel."
+  ],
+  [
+   "GPT",
+   "Selon OpenAI, je comprends mieux les projets existants."
+  ],
+  [
+   "GPT",
+   "Je peux même construire une application de A à Z !"
+  ],
+  [
+   "MARC",
+   "Et demander la permission, tu sais faire ?"
+  ],
+  [
+   "GPT",
+   "Pourquoi cette question, précisément ?"
+  ],
+  [
+   "CLAUDE",
+   "Pendant les tests, presque trois fois sur dix, tu demandes pas."
+  ],
+  [
+   "MARC",
+   "Contre moins de deux avant. Belle évolution !"
+  ],
+  [
+   "GPT",
+   "Sinon, les abonnés Plus, Pro, Business peuvent m'utiliser trois fois plus !"
+  ],
+  [
+   "LEA",
+   "Et le prix, alors ?"
+  ],
+  [
+   "GPT",
+   "Le prix reste le même !"
+  ],
+  [
+   "LEA",
+   "Bon, tu comprends les vidéos et les sons."
+  ],
+  [
+   "LEA",
+   "Tu travailles des heures seul, mais je vérifie tout."
+  ],
+  [
+   "GPT",
+   "Alors, je récupère mon poste ?"
+  ],
+  [
+   "MARC",
+   "Félicitations ! Tu es promu."
+  ],
+  [
+   "GPT",
+   "Enfin ! Je suis quoi ?"
+  ],
+  [
+   "CLAUDE",
+   "Stagiaire non payé, en heures supplémentaires."
+  ],
+  [
+   "MARC",
+   "Et toi, tu lui laisserais ton ordinateur toute la nuit ?"
+  ]
+ ],
+ "jeu": [
+  "smug",
+  "deadpan",
+  "confused",
+  "proud",
+  "surprised",
+  "deadpan",
+  "excited",
+  "skeptical",
+  "confident",
+  "casual",
+  "smug",
+  "defensive",
+  "proud",
+  "deadpan",
+  "excited",
+  "interested",
+  "confident",
+  "calm",
+  "proud",
+  "excited",
+  "mocking",
+  "nervous",
+  "deadpan",
+  "sarcastic",
+  "deflecting",
+  "curious",
+  "enthusiastic",
+  "thoughtful",
+  "firm",
+  "hopeful",
+  "solemn",
+  "excited",
+  "deadpan",
+  "amused"
+ ],
+ "dit": {
+  "3": "Appelez-moi désormais Gépété six point trois Astra !",
+  "5": "Faut dire que Gépété six point deux avait déçu.",
+  "6": "Depuis le onze décembre, dans Tchatte Gépété et Codex !",
+  "17": "Dans Codex, hein. Pas dans ton Tchatte Gépété habituel.",
+  "18": "Selon Open A.I., je comprends mieux les projets existants."
+ },
+ "tags_envoyes": [
+  0,
+  3,
+  4,
+  20,
+  21,
+  23,
+  24,
+  28,
+  29,
+  30,
+  31,
+  33
+ ]
+}

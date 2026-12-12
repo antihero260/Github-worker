@@ -1,0 +1,47 @@
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-600.woff2") format("woff2"); font-weight: 400 600; }
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-800.woff2") format("woff2"); font-weight: 700 900; }
+@font-face { font-family: "JB Mono"; src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A1238; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+#c3d { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#calques { position: absolute; inset: 0; }
+/* sous-titres sobres, en haut, une réplique à la fois */
+.st { position: absolute; left: 90px; right: 90px; top: 300px; text-align: center; color: #FFFFFF; font-size: 44px; font-weight: 500;
+  line-height: 1.25; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); opacity: 0; }
+.st span { background: rgba(6, 9, 26, 0.78); padding: 6px 20px; border-radius: 16px; line-height: 1.55;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* cartes d'interface en verre sombre, liseré bleu lumineux */
+.carte { position: absolute; left: 130px; width: 820px; padding: 34px 40px; border-radius: 30px; color: #F2F5FF;
+  background: rgba(11, 15, 36, 0.9); border: 3px solid #4F7BFF; box-shadow: 0 0 34px rgba(79, 123, 255, 0.55), 0 30px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0; font-size: 40px; font-weight: 600; }
+.carte.sans-cadre { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); background: rgba(28, 32, 52, 0.92); }
+.carte .titre { font-size: 36px; font-weight: 800; color: #9DB4FF; margin-bottom: 18px; letter-spacing: 0.01em; }
+.carte .titre.gros { font-size: 58px; color: #FFFFFF; }
+.carte .ligne { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.carte .ligne:first-of-type { border-top: 0; }
+.carte .ligne i { margin-left: auto; font-style: normal; color: #2FD07A; font-weight: 800; }
+.carte .ligne.gris { color: #9AA3C2; }
+.carte .ligne.petit { font-size: 32px; color: #C8D2F5; }
+.carte .ligne.mono { font-family: "JB Mono", monospace; letter-spacing: 0.08em; }
+.carte .ligne.gros { font-size: 92px; justify-content: center; }
+.pastille { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #4F7BFF; color: #fff; font-weight: 800; }
+.pastille.rouge { background: #FF4D5E; }
+.notif { display: flex; gap: 26px; align-items: center; }
+.notif .ico { width: 92px; height: 92px; border-radius: 22px; background: #D97757; color: #fff; font-size: 60px; display: flex; align-items: center; justify-content: center; flex: none; }
+.notif .n1 { font-size: 36px; font-weight: 800; } .notif .n1 span { color: #9AA3C2; font-weight: 500; }
+.notif .n2 { font-size: 38px; font-weight: 500; margin-top: 6px; }
+.msg { font-size: 36px; font-weight: 500; background: rgba(255, 255, 255, 0.07); border-radius: 18px; padding: 20px 24px; margin-bottom: 10px; }
+.msg em { display: block; margin-top: 10px; font-style: normal; font-size: 28px; color: #FF8A95; }
+.bouton { margin-left: auto; display: inline-block; padding: 12px 30px; border-radius: 40px; background: #4F7BFF; color: #fff; font-size: 34px; font-weight: 800; }
+.bouton.gris { background: rgba(255, 255, 255, 0.12); color: #C8D2F5; margin-left: 0; }
+.boutons { display: flex; gap: 20px; justify-content: flex-end; margin-top: 14px; }
+.etat { margin-left: auto; padding: 6px 20px; border-radius: 30px; font-size: 30px; font-weight: 800; }
+.etat.off { background: rgba(255, 255, 255, 0.1); color: #9AA3C2; }
+.etat.on { background: #1F8F55; color: #fff; }
+.etat.att { display: inline-block; margin-top: 10px; margin-left: 0; background: #B8862A; color: #fff; }
+.puces { display: flex; gap: 16px; margin-bottom: 18px; }
+.puces b { padding: 12px 28px; border-radius: 40px; background: rgba(79, 123, 255, 0.22); border: 2px solid #4F7BFF; font-size: 36px; }
+.jauge { height: 22px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 12px; }
+.jauge i { display: block; height: 100%; background: linear-gradient(90deg, #4F7BFF, #D97757); transform-origin: 0 50%; }

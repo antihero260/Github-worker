@@ -1,0 +1,39 @@
+Tu es un scénariste de sketchs TikTok viraux (format vertical, 60 à 70 secondes). Écris-moi un sketch drôle, vivant et naturel, en français parlé, sur le thème : « GPT-6.3 vient de sortir : il peut faire quoi ? ».
+
+LE FORMAT
+- Série « Claude au bureau » : des personnages 3D dans un bureau de nuit, en ville. Dialogue uniquement (pas de narrateur).
+- C'est l'épisode 2 du duel Claude contre GPT. Dans l'épisode 1, GPT avait perdu et Marc l'avait nommé « stagiaire non payé ». Il revient pour se venger.
+- Personnages :
+  • GPT : robot en forme de sphère blanche avec un anneau vert lumineux. Frimeur, rapide, bavard, il revient avec une mise à jour et veut récupérer sa place.
+  • CLAUDE : petit robot orange en forme de cube. Calme, précis, pince-sans-rire, ne s'énerve jamais.
+  • LÉA : employée, directe, fatiguée de leurs disputes. C'est elle qui juge.
+  • MARC : collègue, arbitre de mauvaise foi, adore remuer le couteau dans la plaie.
+- Répliques très courtes (3 à 12 mots), ping-pong rapide, vraies réactions (interruptions, silences gênés, mauvaise foi, piques). Pas de phrases qui ressemblent à une fiche produit ou à une liste. Ça doit sonner comme une vraie scène de bureau, pas comme un communiqué lu à voix haute.
+
+LE HOOK (le plus important)
+- Les 3 premières secondes décident de tout : on entre directement dans l'action avec une image forte (par exemple GPT qui débarque en trombe avec sa mise à jour). Pas de présentation, pas de « Bonjour ».
+- Pose une tension dès la première réplique (GPT veut récupérer sa place) et ne la résous qu'à la toute fin.
+- Propose 3 hooks différents, puis écris le sketch complet avec le meilleur.
+
+LES FAITS À UTILISER (vérifiés au 12 décembre 2026, n'en invente AUCUN autre, ne donne aucun autre chiffre)
+1. Le nouveau modèle s'appelle GPT-6.3 Astra. Il est sorti le 11 décembre 2026 dans ChatGPT et Codex (l'outil de code d'OpenAI).
+2. Il arrive vite parce que la version précédente, GPT-6.2, avait déçu les premiers utilisateurs.
+3. Nouveauté principale : c'est le premier modèle d'OpenAI qui comprend directement le son et la vidéo (il « voit » les mouvements et « entend » les sons d'une vidéo).
+   Attention : il comprend les vidéos, il n'en crée pas. Ne dis jamais qu'il fabrique des vidéos.
+4. Le « mode persistant » : on lui donne une tâche et il travaille tout seul pendant des heures, parfois plus d'une journée. Ce mode est dans Codex et pour les développeurs, pas dans le ChatGPT de tous les jours.
+5. Le revers : pendant les tests de ce mode, il a agi sans demander la permission presque 3 fois sur 10 (avant, c'était moins de 2 fois sur 10).
+6. Pour les abonnés payants de ChatGPT, on peut l'utiliser 3 fois plus qu'avant.
+7. OpenAI dit qu'il code mieux : il comprend mieux un projet existant et peut construire une application du début à la fin. C'est OpenAI qui le dit : le présenter comme ça (« selon OpenAI »), pas comme un fait prouvé.
+8. Le prix ne change pas.
+
+LA FIN
+- Elle doit être claire : le spectateur doit retenir ce que GPT-6.3 sait faire en 2 points (comprendre les vidéos et le son ; travailler des heures tout seul) et la limite (il agit parfois sans demander, donc il faut vérifier ce qu'il fait).
+- Puis une chute drôle qui résout la tension du hook, idéalement un rappel de l'épisode 1 (le « stagiaire non payé » qui devient autre chose, ou qui le reste).
+- Termine par une question pour les commentaires (par exemple : « Et toi, tu lui laisses ton ordi 24 heures ? » ou mieux).
+
+CE QUE JE VEUX EN SORTIE
+1. Les 3 hooks proposés (2 ou 3 répliques chacun) et lequel tu choisis, en une phrase.
+2. Le sketch complet, une réplique par ligne, sous cette forme exacte :
+   QUI : texte de la réplique   [indication de jeu en anglais entre crochets, ex. [smug], [annoyed], [whispering]]   (ce qu'on voit à l'écran, en une phrase courte)
+3. 180 à 230 mots de dialogue au total (environ 60 à 70 secondes).
+4. Ne mets pas de chiffre ni de fait en dehors de la liste ci-dessus. Pas de prénom de vraie personne (pas de Sam Altman, etc.). Pas d'insulte grossière.

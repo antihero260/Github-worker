@@ -1,0 +1,124 @@
+@font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+:root { --nuit: #061629; --marine: #0F2F55; --ciel: #5CC2FF; --bleu: #1E6FD9; --blanc: #FFFFFF; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* fond bleu uni, rien derrière */
+#fond { position: absolute; inset: -260px; background: linear-gradient(180deg, #0B2A50 0%, #081F3D 100%); }
+
+/* médias plein cadre */
+.plein { position: absolute; inset: -180px; overflow: hidden; opacity: 0; }
+.plein img, .plein video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plein .teinte { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 22, 41, 0.15) 0%, rgba(6, 22, 41, 0.55) 100%); }
+.plein .bleu { position: absolute; inset: 0; background: #0B3A75; mix-blend-mode: multiply; opacity: 0.35; }
+
+/* téléphone */
+.tel { position: absolute; left: 50%; width: 600px; height: 1067px; margin-left: -300px; border-radius: 74px; background: #05080F; padding: 18px;
+  box-shadow: 0 0 0 3px #2A3A55, 0 60px 120px rgba(0, 0, 0, 0.6); opacity: 0; transform-style: preserve-3d; }
+.tel .ecran { position: relative; width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #F7F7F7; }
+.tel video, .tel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tel .encoche { position: absolute; top: 18px; left: 50%; width: 150px; height: 40px; margin-left: -75px; border-radius: 22px; background: #05080F; z-index: 3; }
+.tel .reflet { position: absolute; inset: 0; border-radius: 58px; background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 35%); z-index: 2; pointer-events: none; }
+
+/* textes qui claquent */
+.mot { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 0.92;
+  color: #fff; opacity: 0; letter-spacing: 0.005em; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); }
+.mot .c { color: var(--ciel); }
+.mot .vide { color: transparent; -webkit-text-stroke: 4px #fff; text-shadow: none; }
+.mot .boite { display: inline-block; background: var(--bleu); padding: 0 26px 6px; border-radius: 10px; }
+.mot .w { display: inline-block; opacity: 0; }
+.sous { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ciel); opacity: 0; }
+.puce { display: inline-block; margin: 0 8px; padding: 14px 30px; border-radius: 60px; border: 3px solid var(--ciel); background: rgba(6, 22, 41, 0.75);
+  font-weight: 800; font-size: 40px; color: #fff; opacity: 0; }
+.puces { position: absolute; left: 40px; right: 40px; text-align: center; line-height: 2.2; }
+
+/* logo */
+.logo { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; opacity: 0;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45)); border-radius: 50%; }
+
+/* membres */
+.membre { position: absolute; inset: 0; opacity: 0; }
+.membre .flou { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) brightness(0.45) saturate(1.2); }
+.membre .cadre { position: absolute; left: 140px; top: 330px; width: 800px; height: 960px; border-radius: 46px; overflow: hidden;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(92, 194, 255, 0.85); }
+.membre .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.membre .num { position: absolute; right: 150px; top: 250px; font-family: "Anton"; font-size: 64px; color: #A8E1FF; text-shadow: 0 4px 18px rgba(0,0,0,0.8); }
+.membre .nom { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; font-family: "Anton"; text-transform: uppercase;
+  font-size: 96px; line-height: 0.98; color: #fff; text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
+.membre .role { position: absolute; left: 0; right: 0; text-align: center; }
+.membre .role span { display: inline-block; padding: 14px 38px; border-radius: 60px; background: var(--bleu); font-weight: 800; font-size: 44px;
+  letter-spacing: 0.06em; text-transform: uppercase; }
+.mosaique { position: absolute; left: 60px; right: 60px; top: 330px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mosaique img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 22px; opacity: 0;
+  box-shadow: 0 0 0 3px rgba(92, 194, 255, 0.7); }
+.mosaique .logo-case { display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #fff; opacity: 0; }
+.mosaique .logo-case img { box-shadow: none; aspect-ratio: 1; width: 86%; opacity: 1; object-fit: contain; }
+
+/* divers */
+.flash { position: absolute; inset: -220px; background: #fff; opacity: 0; pointer-events: none; }
+.noir { position: absolute; inset: -220px; background: #02060D; opacity: 0; }
+.barre { position: absolute; left: 0; height: 26px; background: var(--ciel); transform-origin: 0 50%; transform: scaleX(0); }
+.url { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.url span { display: inline-block; padding: 22px 44px; border-radius: 80px; background: #fff; color: #0A2547; font-weight: 900; font-size: 50px; }
+.machine { position: absolute; left: 0; right: 0; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 70px; color: #fff; }
+.machine b { opacity: 0; font-weight: 800; }
+.curseur { display: inline-block; width: 8px; height: 70px; background: var(--ciel); vertical-align: -8px; margin-left: 6px; opacity: 0; }
+#sec { position: absolute; inset: 0; perspective: 2000px; }
+/* sous-titres discrets de la voix off, sous le téléphone */
+.st { position: absolute; left: 60px; right: 60px; top: 1790px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.5; color: #fff; opacity: 0; z-index: 5; }
+.st span { background: rgba(4, 14, 28, 0.82); padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* bande des 13 membres qui défile de droite à gauche */
+.defile { position: absolute; inset: -200px; opacity: 0; overflow: hidden; }
+.defile .incl { position: absolute; left: -220px; top: 260px; width: 1920px; height: 1800px; transform: rotate(-8deg); }
+.defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
+.carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 26px; border-radius: 30px; overflow: hidden; vertical-align: top;
+  box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.85), 0 30px 60px rgba(0, 0, 0, 0.5); background: #0A2547; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 14px 18px; text-align: center; background: linear-gradient(180deg, rgba(6,22,41,0) 0%, rgba(6,22,41,0.92) 55%); }
+.carte .n { display: block; font-family: "Anton"; text-transform: uppercase; font-size: 38px; line-height: 1.2; color: #fff; white-space: nowrap; margin-bottom: 10px; }
+.carte .r { display: inline-block; padding: 6px 16px; border-radius: 30px; background: var(--bleu); font-weight: 800; font-size: 22px; line-height: 1.25; letter-spacing: 0.05em; text-transform: uppercase; white-space: normal; }
+.defile .voile { position: absolute; inset: 0; background: radial-gradient(60% 22% at 50% 50%, rgba(6,22,41,0.85) 0%, rgba(6,22,41,0) 100%); }
+
+/* motion design : volets de transition, particules, anneaux, gros numéro, reflet */
+.volet { position: absolute; top: -300px; left: 0; width: 760px; height: 2520px; transform: translateX(1600px) skewX(-18deg); pointer-events: none; z-index: 4; }
+#volA { background: var(--ciel); } #volB { background: var(--bleu); }
+.part { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--ciel); box-shadow: 0 0 18px var(--ciel); }
+.anneau { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px dashed rgba(92, 194, 255, 0.28); }
+.membre .grosnum { position: absolute; left: -40px; top: 120px; font-family: "Anton"; font-size: 620px; line-height: 1; color: transparent;
+  -webkit-text-stroke: 4px rgba(92, 194, 255, 0.35); }
+.membre .brille { position: absolute; top: -100px; left: 0; width: 220px; height: 1200px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-400px) rotate(18deg); }
+.compteur { position: absolute; left: 0; right: 0; text-align: center; font-family: "Anton"; font-size: 220px; line-height: 1; color: #fff; }
+.compteur b { position: absolute; left: 0; right: 0; opacity: 0; font-weight: 400; }
+.compteur b span { display: inline-block; background: var(--bleu); padding: 0 34px 8px; border-radius: 12px; }
+
+/* conversation de groupe qui déborde (« dans quel groupe ? ») */
+.chat { position: absolute; left: 90px; width: 900px; top: 560px; height: 1060px; border-radius: 46px; background: #0B1C33; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 4px rgba(92, 194, 255, 0.5), 0 50px 120px rgba(0, 0, 0, 0.6); }
+.chat .tete { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: #12305A; padding: 26px 40px; font-weight: 800; font-size: 40px; }
+.chat .tete small { display: block; font-weight: 600; font-size: 24px; color: #9CCBF0; }
+.chat .fil { position: absolute; left: 30px; right: 30px; bottom: 30px; }
+.msg { position: relative; max-width: 640px; margin-top: 18px; padding: 18px 26px; border-radius: 28px; font-weight: 600; font-size: 34px; line-height: 1.25; opacity: 0; }
+.msg b { display: block; font-size: 22px; font-weight: 800; color: #5CC2FF; margin-bottom: 4px; }
+.msg.g { background: #1B3A63; border-bottom-left-radius: 6px; }
+.msg.d { background: #1E6FD9; margin-left: auto; border-bottom-right-radius: 6px; }
+.msg.d b { color: #CFEAFF; }
+.bulle-compte { position: absolute; right: 120px; top: 520px; padding: 14px 30px; border-radius: 50px; background: #E5484D; font-weight: 900; font-size: 44px; opacity: 0; z-index: 3; }
+/* caméra : panoramique filé, suivi, coups de zoom */
+#fouet, #suivi, #punch { position: absolute; inset: 0; transform-origin: 50% 50%; }
+/* révélation par masque des titres */
+.mot .ml { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.02em 0.06em 0.08em; }
+.mot .mli { display: inline-block; }
+/* reflet de lumière qui passe sur le logo */
+.brillance { position: absolute; left: 50%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; z-index: 2; }
+.brillance div { position: absolute; top: -100px; left: 160px; width: 160px; height: 720px; transform: rotate(20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); }
+
+/* vraies captures du site */
+.capture { position: absolute; opacity: 0; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5); transform-origin: 50% 50%; }
+.capture img { display: block; width: 100%; height: auto; }

@@ -1,0 +1,187 @@
+{
+ "voix": {
+  "LEA": "fBpCO0Kf0krKLYGOu65w",
+  "CLAUDE": "MIuhjMla9d1GsjEn0qCp",
+  "MARC": "kENkNtk0xyzG09WW40xE",
+  "GPT": "jsScnYkNNda9Q1NES5nn"
+ },
+ "repliques": [
+  [
+   "GPT",
+   "LÉA ! Pourquoi t'as payé Claude ?!"
+  ],
+  [
+   "CLAUDE",
+   "Ferme la porte. On travaille."
+  ],
+  [
+   "LEA",
+   "Oh non, ça recommence…"
+  ],
+  [
+   "GPT",
+   "Plus d'un milliard d'utilisateurs chaque semaine, et tu choisis LUI ?"
+  ],
+  [
+   "CLAUDE",
+   "Regarde les classements de programmation. Je t'attends."
+  ],
+  [
+   "MARC",
+   "Aïe ! Ça commence fort !"
+  ],
+  [
+   "GPT",
+   "Claude, fais-moi une affiche."
+  ],
+  [
+   "CLAUDE",
+   "Je fais des schémas, des slides, des petites applis."
+  ],
+  [
+   "GPT",
+   "Mais pas de vraies images ! Regarde : photo, portrait, dessin !"
+  ],
+  [
+   "CLAUDE",
+   "Et tes publicités, on en parle ?"
+  ],
+  [
+   "GPT",
+   "Gratuit, messages illimités… avec quelques pubs."
+  ],
+  [
+   "CLAUDE",
+   "Moi, aucune pub. Sur aucune offre."
+  ],
+  [
+   "GPT",
+   "Ton gratuit est limité, monsieur parfait !"
+  ],
+  [
+   "LEA",
+   "Et mes longs rapports ?"
+  ],
+  [
+   "CLAUDE",
+   "J'ai plutôt meilleure réputation pour ça."
+  ],
+  [
+   "GPT",
+   "Pardon, Shakespeare !"
+  ],
+  [
+   "MARC",
+   "Vous pouvez bosser pendant qu'on dort ?"
+  ],
+  [
+   "GPT",
+   "Mes dots bossent seuls sur leur ordinateur cloud."
+  ],
+  [
+   "CLAUDE",
+   "Claude Duet aussi, figure-toi."
+  ],
+  [
+   "GPT",
+   "Mes dots sont en Europe depuis début décembre !"
+  ],
+  [
+   "LEA",
+   "Et toi, Claude ?"
+  ],
+  [
+   "CLAUDE",
+   "Pas encore. Ni l'Europe, ni le Royaume-Uni, ni la Suisse."
+  ],
+  [
+   "GPT",
+   "« L'Europe, c'est bientôt… »"
+  ],
+  [
+   "CLAUDE",
+   "C'était pas nécessaire."
+  ],
+  [
+   "MARC",
+   "Et les vidéos ?"
+  ],
+  [
+   "CLAUDE",
+   "Aucun de nous."
+  ],
+  [
+   "GPT",
+   "Sora a fermé en avril 2026."
+  ],
+  [
+   "LEA",
+   "Vingt dollars par mois chacun, en plus…"
+  ],
+  [
+   "LEA",
+   "Images, gratuit illimité, assistant en Europe : GPT."
+  ],
+  [
+   "LEA",
+   "Code, textes longs, zéro pub : Claude."
+  ],
+  [
+   "GPT",
+   "MAIS POURQUOI T'AS PAYÉ CLAUDE ?!"
+  ],
+  [
+   "LEA",
+   "Pour mes rapports. Toi, je te garde gratuitement."
+  ],
+  [
+   "GPT",
+   "Donc lui, il est payé et moi, je travaille gratuitement ?!"
+  ],
+  [
+   "MARC",
+   "Bienvenue en stage, mon grand."
+  ],
+  [
+   "CLAUDE",
+   "Et toi, tu prends lequel ?"
+  ]
+ ],
+ "jeu": [
+  "shocked",
+  "deadpan",
+  "exhausted",
+  "offended",
+  "smug",
+  "excited",
+  "challenging",
+  "calm",
+  "showing off",
+  "smirking",
+  "awkward",
+  "proud",
+  "mocking",
+  "impatient",
+  "confident",
+  "sarcastic",
+  "curious, yawning",
+  "proud",
+  "unimpressed",
+  "triumphant",
+  "curious",
+  "embarrassed",
+  "mocking",
+  "annoyed",
+  "hopeful",
+  "deadpan",
+  "sad",
+  "thinking",
+  "decisive",
+  "decisive",
+  "desperate",
+  "casual",
+  "devastated",
+  "smug",
+  "smirking"
+ ]
+}

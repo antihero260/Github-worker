@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>/* Pub AE-FPA, version sobre « à la JE-FPA » : aplats unis, texte aligné à gauche qui se construit ligne par ligne,
+   étiquettes empilées, vraies captures du site en plein écran, portraits en couleur. Couleurs du site AE-FPA. */
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+:root { --blanc: #F8F8F8; --encre: #0F2D49; --nuit: #0A1A2E; --bleu: #2B78B8; --ciel: #8CCBF5; --jaune: #F3CD4E; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; background: var(--nuit); }
+#cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* aplats de fond */
+.fond { position: absolute; inset: -120px; opacity: 0; }
+.fond.blanc { background: var(--blanc); }
+.fond.nuit { background: var(--nuit); }
+.fond.bleu { background: var(--bleu); }
+.moitie { position: absolute; left: -120px; right: -120px; bottom: -120px; height: 1080px; background: var(--bleu); opacity: 0; }
+
+/* photo ou capture du site en plein écran */
+.plein { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.plein img, .plein video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* texte qui se construit ligne par ligne */
+.bloc { position: absolute; left: 80px; right: 70px; font-weight: 700; font-size: 88px; line-height: 1.13; letter-spacing: -0.025em; opacity: 0; }
+.bloc .l { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.bloc .l > span { display: inline-block; }
+.bloc.sur-blanc { color: var(--encre); }
+.bloc.sur-blanc .a { color: var(--bleu); }
+.bloc.sur-nuit .a { color: var(--ciel); }
+.bloc.sur-bleu .a { color: var(--encre); }
+.bloc .p { font-size: 0.5em; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.bloc .g { font-size: 2.3em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+.bloc .boite { background: var(--bleu); color: #fff; padding: 0 0.18em 0.04em; }
+.bloc .petit { font-size: 0.42em; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bleu); line-height: 2; }
+
+/* étiquettes empilées (la dernière en bleu, les précédentes en encre) */
+.tag { position: absolute; left: 60px; padding: 12px 24px 14px; font-weight: 700; font-size: 40px; line-height: 1.15; color: #fff; background: var(--bleu); opacity: 0; }
+
+/* sous-titres : morceaux de phrase dans une boîte bleue, au centre */
+.cap { position: absolute; left: 70px; right: 70px; top: 1500px; text-align: center; opacity: 0; z-index: 9; }
+.cap span { display: inline; background: var(--bleu); color: #fff; font-weight: 700; font-size: 44px; line-height: 1.45; padding: 6px 18px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* frise verticale (rencontres, supports, transmission) */
+.frise { position: absolute; left: 90px; top: 560px; width: 900px; }
+.frise .trait { position: absolute; left: 10px; top: 30px; width: 4px; height: 760px; background: var(--bleu); transform-origin: 50% 0; transform: scaleY(0); }
+.frise .et { position: absolute; left: 0; opacity: 0; }
+.frise .et i { position: absolute; left: 0; top: 30px; width: 24px; height: 24px; border-radius: 50%; background: var(--ciel); }
+.frise .et b { display: block; margin-left: 64px; font-size: 92px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.frise .et small { display: block; margin-left: 66px; font-size: 34px; font-weight: 600; color: var(--ciel); }
+
+/* grille de portraits */
+.grille { position: absolute; left: 80px; top: 240px; width: 920px; }
+.grille .case { position: absolute; width: 296px; height: 360px; overflow: hidden; opacity: 0; }
+.grille .case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+
+/* grand portrait avec nom et rôle */
+.portrait { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; background: var(--nuit); }
+.portrait .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1380px; overflow: hidden; }
+.portrait .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.portrait .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,26,46,0) 62%, rgba(10,26,46,0.9) 100%); }
+.portrait .nom { position: absolute; left: 70px; top: 1180px; font-size: 76px; font-weight: 700; letter-spacing: -0.02em; }
+.portrait .role { position: absolute; left: 72px; top: 1282px; font-size: 38px; font-weight: 600; color: var(--ciel); }
+
+/* bande des 13 membres qui défile de droite à gauche */
+.defile { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--nuit); }
+.defile .rang { position: absolute; left: 0; height: 470px; white-space: nowrap; }
+.carte { display: inline-block; position: relative; width: 320px; height: 470px; margin-right: 20px; overflow: hidden; vertical-align: top; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.carte .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 18px 18px; background: linear-gradient(180deg, rgba(10,26,46,0) 0%, rgba(10,26,46,0.92) 55%); }
+.carte .n { display: block; font-size: 34px; font-weight: 700; line-height: 1.2; color: #fff; white-space: nowrap; }
+.carte .r { display: block; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ciel); white-space: normal; }
+.defile .voile { position: absolute; inset: 0; background: rgba(10, 26, 46, 0.72); opacity: 0; }
+
+/* vraies captures du site (barre du haut, logo) */
+.capture { position: absolute; opacity: 0; overflow: hidden; border-radius: 30px; box-shadow: 0 20px 50px rgba(15, 45, 73, 0.18); }
+.capture img { display: block; width: 100%; height: auto; }
+.logo { position: absolute; opacity: 0; border-radius: 50%; }
+.url { position: absolute; left: 80px; font-size: 44px; font-weight: 600; color: #5B6B7B; opacity: 0; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="76.46" data-width="1080" data-height="1920">
+<div id="cam">
+<div class="plein" id="s1"><img src="assets/img/ufhb-entree.jpg" style="object-position:55% 50%"></div>
+<div class="plein" id="s1b"><img src="assets/img/ufhb-panneau.jpg" style="object-position:40% 50%"></div>
+<div class="plein" id="s1c"><img src="assets/img/formation-10.jpg" style="object-position:30% 50%"></div>
+<div class="tag" id="e1" style="top:650px;left:60px">Cocody, Abidjan</div>
+<div class="tag" id="e2" style="top:750px;left:60px">Université Félix<br>Houphouët-Boigny</div>
+<div class="tag" id="e3" style="top:906px;left:60px">Filière Professionnalisée<br>Actuariat</div>
+<div class="fond nuit" id="f2"></div>
+<div class="bloc sur-nuit" id="b2" style="top:700px;left:80px;font-size:88px"><span class="l"><span id="b2-0">à des questions</span></span><span class="l"><span id="b2-1">dont personne</span></span><span class="l"><span id="b2-2">ne connaît encore</span></span><span class="l"><span id="b2-3"><span class='a'>la réponse.</span></span></span></div>
+<div class="fond nuit" id="f3"></div>
+<div class="bloc sur-nuit" id="b3" style="top:640px;left:80px;font-size:96px"><span class="l"><span id="b3-0">Combien</span></span><span class="l"><span id="b3-1">de sinistres</span></span><span class="l"><span id="b3-2">faudra-t-il couvrir</span></span><span class="l"><span id="b3-3"><span class='a'>l'an prochain ?</span></span></span></div>
+<div class="fond blanc" id="f3b"></div>
+<div class="bloc sur-blanc" id="b3b" style="top:520px;left:80px;font-size:88px"><span class="l"><span id="b3b-0">Comment prévoir</span></span><span class="l"><span id="b3b-1">le coût d'une retraite</span></span><span class="l"><span id="b3b-2"><span class='p'>dans</span></span></span><span class="l"><span id="b3b-3"><span class='g a'>30 ans ?</span></span></span></div>
+<div class="fond bleu" id="f4"></div>
+<div class="bloc sur-bleu" id="b4" style="top:720px;left:80px;font-size:100px"><span class="l"><span id="b4-0">C'est ça,</span></span><span class="l"><span id="b4-1"><span class='g' style='font-size:150px'>l'actuariat.</span></span></span></div>
+<div class="fond blanc" id="f4b"></div>
+<div class="bloc sur-blanc" id="b4b" style="top:300px;left:80px;font-size:110px"><span class="l"><span id="b4b-0">Se servir</span></span><span class="l"><span id="b4b-1"><span class='a'>des chiffres</span></span></span></div>
+<div class="moitie" id="m4"></div>
+<div class="bloc sur-bleu" id="b4c" style="top:1040px;left:80px;font-size:96px"><span class="l"><span id="b4c-0">pour prendre</span></span><span class="l"><span id="b4c-1">des décisions</span></span><span class="l"><span id="b4c-2"><span class='p'>quand l'avenir est incertain.</span></span></span></div>
+<div class="plein" id="s5"><video id="s5-v" src="assets/captures/c04-universite.mp4" data-start="18.9" data-duration="2.26" data-media-start="0.4" data-track-index="21" muted playsinline></video></div>
+<div class="tag" id="e5" style="top:1300px;left:60px">UFR Mathématiques<br>et Informatique</div>
+<div class="fond bleu" id="f5b"></div>
+<div class="bloc sur-bleu" id="b5b" style="top:640px;left:80px;font-size:100px"><span class="l"><span id="b5b-0">Cette filière,</span></span><span class="l"><span id="b5b-1">on la vit aussi</span></span><span class="l"><span id="b5b-2"><span class='a'>en dehors</span></span></span><span class="l"><span id="b5b-3"><span class='a'>des cours.</span></span></span></div>
+<div class="fond nuit" id="f6"></div>
+<div class="frise" id="fr"><div class="trait" id="fr-t"></div><div class="et" id="fr0" style="top:0"><i></i><b>Des rencontres</b><small>on les organise</small></div><div class="et" id="fr1" style="top:270px"><i></i><b>Des supports</b><small>on les prépare</small></div><div class="et" id="fr2" style="top:540px"><i></i><b>Ce qu’on a appris</b><small>on se le transmet</small></div></div>
+<div class="fond blanc" id="f7"></div>
+<div class="bloc sur-blanc" id="b7" style="top:470px;left:80px;font-size:88px"><span class="l"><span id="b7-0">Et quand une</span></span><span class="l"><span id="b7-1">nouvelle promotion</span></span><span class="l"><span id="b7-2">arrive,</span></span><span class="l"><span id="b7-3">elle devrait pouvoir</span></span><span class="l"><span id="b7-4"><span class='a'>tout retrouver.</span></span></span></div>
+<div class="fond nuit" id="f7b"></div>
+<div class="bloc sur-nuit" id="b7b" style="top:620px;left:80px;font-size:84px"><span class="l"><span id="b7b-0">Sans avoir à demander</span></span><span class="l"><span id="b7b-1"><span class='boite'>dans quel groupe</span></span></span><span class="l"><span id="b7b-2">le document</span></span><span class="l"><span id="b7b-3"><span class='a'>a été envoyé.</span></span></span></div>
+<div class="fond blanc" id="f8"></div>
+<div class="bloc sur-blanc" id="b8" style="top:560px;left:80px;font-size:88px"><span class="l"><span id="b8-0">C'est pour ça que</span></span><span class="l"><span id="b8-1">nous avons créé</span></span><span class="l"><span id="b8-2">le site de</span></span></div>
+<img class="logo" id="lg8" src="assets/img/logo.png" style="left:80px;top:950px;width:240px;height:240px">
+<div class="bloc sur-blanc" id="b8b" style="top:980px;left:350px;font-size:70px"><span class="l"><span id="b8b-0"><span class='g a' style='font-size:118px;white-space:nowrap'><span style="white-space:nowrap">AE–FPA</span>.</span></span></span></div>
+<div class="plein" id="s8"><video id="s8-v" src="assets/captures/c01-accueil.mp4" data-start="38.64" data-duration="3.98" data-media-start="0.2" data-track-index="22" muted playsinline></video></div>
+<div class="tag" id="e8a" style="top:1200px;left:60px">Association des étudiants</div>
+<div class="tag" id="e8b" style="top:1300px;left:60px">Filière Professionnalisée<br>Actuariat</div>
+<div class="plein" id="pg0"><img src="assets/img/haut-universite.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt0" style="top:1500px;left:60px">01 · Université</div>
+<div class="plein" id="pg1"><img src="assets/img/haut-formation.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt1" style="top:1500px;left:60px">02 · Formation</div>
+<div class="plein" id="pg2"><img src="assets/img/haut-parcours.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt2" style="top:1500px;left:60px">03 · Parcours</div>
+<div class="plein" id="pg3"><img src="assets/img/haut-equipe.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt3" style="top:1500px;left:60px">04 · Équipe</div>
+<div class="plein" id="pg4"><img src="assets/img/haut-vie-etudiante.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt4" style="top:1500px;left:60px">05 · Vie étudiante</div>
+<div class="plein" id="pg5"><img src="assets/img/haut-journal.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt5" style="top:1500px;left:60px">06 · Journal</div>
+<div class="plein" id="pg6"><img src="assets/img/haut-bibliotheque.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt6" style="top:1500px;left:60px">07 · Bibliothèque</div>
+<div class="plein" id="pg7"><img src="assets/img/haut-parle-nous.jpg" style="object-position:50% 50%"></div>
+<div class="tag" id="pt7" style="top:1500px;left:60px">08 · Parle-nous</div>
+<div class="fond nuit" id="f10"></div>
+<div class="bloc sur-nuit" id="b10" style="top:640px;left:80px;font-size:96px"><span class="l"><span id="b10-0">Et derrière</span></span><span class="l"><span id="b10-1">ce site,</span></span><span class="l"><span id="b10-2"><span class='g a'>une équipe.</span></span></span></div>
+<div class="fond blanc" id="f11"></div>
+<div class="grille" id="gr"><div class="case" id="gc0" style="left:0px;top:0px"><img src="assets/membres/m00.jpg"></div><div class="case" id="gc1" style="left:312px;top:0px"><img src="assets/membres/m01.jpg"></div><div class="case" id="gc2" style="left:624px;top:0px"><img src="assets/membres/m02.jpg"></div><div class="case" id="gc3" style="left:0px;top:376px"><img src="assets/membres/m03.jpg"></div><div class="case" id="gc4" style="left:312px;top:376px"><img src="assets/membres/m04.jpg"></div><div class="case" id="gc5" style="left:624px;top:376px"><img src="assets/membres/m06.jpg"></div></div>
+<div class="bloc sur-blanc" id="b11" style="top:1060px;left:80px;font-size:92px"><span class="l"><span id="b11-0">Le bureau</span></span><span class="l"><span id="b11-1">2026–2027,</span></span><span class="l"><span id="b11-2"><span class='a'>13 étudiants.</span></span></span></div>
+<div class="defile" id="dfl"><div class="rang" id="rg0" style="top:150px"><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div></div><div class="rang" id="rg1" style="top:690px"><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div></div><div class="rang" id="rg2" style="top:1230px"><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div><div class="carte"><img src="assets/membres/m09.jpg"><div class="bas"><span class="n">SEKONGO Gnenema</span><span class="r">Organisation adjointe</span></div></div><div class="carte"><img src="assets/membres/m10.jpg"><div class="bas"><span class="n">HIEN Sie</span><span class="r">Informatique adjoint</span></div></div><div class="carte"><img src="assets/membres/m11.jpg"><div class="bas"><span class="n">BONNY Sopie</span><span class="r">Réseaux sociaux</span></div></div><div class="carte"><img src="assets/membres/m12.jpg"><div class="bas"><span class="n">KOUADIO</span><span class="r">Design et visuels</span></div></div><div class="carte"><img src="assets/membres/m00.jpg"><div class="bas"><span class="n">Bolou Blé</span><span class="r">Président</span></div></div><div class="carte"><img src="assets/membres/m01.jpg"><div class="bas"><span class="n">Yao Kama</span><span class="r">Vice-président</span></div></div><div class="carte"><img src="assets/membres/m02.jpg"><div class="bas"><span class="n">TOGBÉ</span><span class="r">Secrétaire général</span></div></div><div class="carte"><img src="assets/membres/m03.jpg"><div class="bas"><span class="n">KONÉ Hotien</span><span class="r">Trésorerie</span></div></div><div class="carte"><img src="assets/membres/m04.jpg"><div class="bas"><span class="n">ATTUOMAN Prince</span><span class="r">Informatique</span></div></div><div class="carte"><img src="assets/membres/m05.jpg"><div class="bas"><span class="n">KOBENA Ouattara</span><span class="r">Organisation</span></div></div><div class="carte"><img src="assets/membres/m06.jpg"><div class="bas"><span class="n">TOURÉ Missio</span><span class="r">Comité communication</span></div></div><div class="carte"><img src="assets/membres/m07.jpg"><div class="bas"><span class="n">KIPRÉ Naomi</span><span class="r">Secrétariat adjoint</span></div></div><div class="carte"><img src="assets/membres/m08.jpg"><div class="bas"><span class="n">BRESSOU Legah</span><span class="r">Trésorière adjointe</span></div></div></div><div class="voile" id="dfv"></div></div>
+<div class="bloc sur-nuit" id="b13" style="top:720px;left:80px;font-size:96px"><span class="l"><span id="b13-0">Tout le bureau.</span></span><span class="l"><span id="b13-1"><span class='a'>Une seule équipe.</span></span></span></div>
+<div class="plein" id="s14"><video id="s14-v" src="assets/captures/c08-journal.mp4" data-start="53.62" data-duration="3.22" data-media-start="0.8" data-track-index="23" muted playsinline></video></div>
+<div class="tag" id="e14" style="top:1360px;left:60px">Le Journal</div>
+<div class="plein" id="s15"><video id="s15-v" src="assets/captures/c10-bibliotheque.mp4" data-start="56.84" data-duration="4.22" data-media-start="0.9" data-track-index="24" muted playsinline></video></div>
+<div class="tag" id="e15" style="top:1360px;left:60px">La Bibliothèque</div>
+<div class="plein" id="s16"><video id="s16-v" src="assets/captures/c11-gaussia.mp4" data-start="61.06" data-duration="5.16" data-media-start="3.0" data-track-index="25" muted playsinline></video></div>
+<div class="tag" id="e16a" style="top:1260px;left:60px">GaussIA</div>
+<div class="tag" id="e16b" style="top:1360px;left:60px">l'assistant du site</div>
+<div class="fond bleu" id="f17"></div>
+<div class="bloc sur-bleu" id="b17" style="top:560px;left:80px;font-size:88px"><span class="l"><span id="b17-0">Que tu découvres</span></span><span class="l"><span id="b17-1"><span class='a'>l'actuariat</span></span></span><span class="l"><span id="b17-2">ou que tu fasses déjà</span></span><span class="l"><span id="b17-3">partie de</span></span><span class="l"><span id="b17-4"><span class='a'>la filière,</span></span></span></div>
+<div class="fond blanc" id="f18"></div>
+<div class="capture" id="fe" style="left:80px;top:420px;width:920px"><img src="assets/img/r-entete.jpg"></div>
+<div class="bloc sur-blanc" id="b18" style="top:740px;left:80px;font-size:92px"><span class="l"><span id="b18-0">Le site</span></span><span class="l"><span id="b18-1"><span class='g a' style='font-size:150px'>est ouvert.</span></span></span></div>
+<div class="bloc sur-blanc" id="b18b" style="top:1170px;left:80px;font-size:80px"><span class="l"><span id="b18b-0">Viens voir ce qu'on</span></span><span class="l"><span id="b18b-1"><span class='a'>y construit.</span></span></span></div>
+<div class="url" id="url" style="top:1420px">aefpa-site.pages.dev</div>
+<div class="cap" id="cp0"><span>À Cocody, à l&#x27;Université Félix</span></div>
+<div class="cap" id="cp1"><span>Houphouët-Boigny,</span></div>
+<div class="cap" id="cp2"><span>il y a une filière où l&#x27;on</span></div>
+<div class="cap" id="cp3"><span>apprend à répondre à des</span></div>
+<div class="cap" id="cp4"><span>À l&#x27;UFR Mathématiques et</span></div>
+<div class="cap" id="cp5"><span>Informatique,</span></div>
+<div class="cap" id="cp6"><span>Un retour en images sur les</span></div>
+<div class="cap" id="cp7"><span>Lundis au bureau ?</span></div>
+<div class="cap" id="cp8"><span>Il est dans le Journal.</span></div>
+<div class="cap" id="cp9"><span>Un guide pour comprendre les</span></div>
+<div class="cap" id="cp10"><span>bases de l&#x27;assurance ?</span></div>
+<div class="cap" id="cp11"><span>Il se télécharge dans la</span></div>
+<div class="cap" id="cp12"><span>Bibliothèque.</span></div>
+<div class="cap" id="cp13"><span>Et si tu ne sais pas par où</span></div>
+<div class="cap" id="cp14"><span>commencer, tu peux poser ta</span></div>
+<div class="cap" id="cp15"><span>question à GaussIA,</span></div>
+<div class="cap" id="cp16"><span>l&#x27;assistant du site.</span></div>
+</div>
+<audio id="musique" src="assets/music/driving-ambition-pub2.mp3" data-start="0" data-duration="76.46" data-media-start="0" data-volume="1" data-track-index="2"></audio>
+<audio id="v00" src="assets/voix/nicolas/p1.wav" data-start="0.2" data-duration="42.42" data-volume="1" data-track-index="3"></audio>
+<audio id="v01" src="assets/voix/nicolas/equipe.wav" data-start="45.02" data-duration="8.16" data-volume="1" data-track-index="4"></audio>
+<audio id="v02" src="assets/voix/nicolas/p2.wav" data-start="53.62" data-duration="12.35" data-volume="1" data-track-index="3"></audio>
+<audio id="v03" src="assets/voix/nicolas/p3.wav" data-start="66.22" data-duration="5.87" data-volume="1" data-track-index="4"></audio>
+<audio id="s000" src="assets/sfx/riser-tech.mp3" data-start="0" data-duration="3.0" data-volume="0.16" data-track-index="40"></audio>
+<audio id="s001" src="assets/sfx/pop-click.mp3" data-start="0.38" data-duration="1.202" data-volume="0.176" data-track-index="41"></audio>
+<audio id="s002" src="assets/sfx/balaie-court.mp3" data-start="1.12" data-duration="0.653" data-volume="0.16" data-track-index="42"></audio>
+<audio id="s003" src="assets/sfx/pop-click.mp3" data-start="1.2" data-duration="1.202" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s004" src="assets/sfx/balaie-court.mp3" data-start="3.54" data-duration="0.653" data-volume="0.16" data-track-index="44"></audio>
+<audio id="s005" src="assets/sfx/pop-click.mp3" data-start="3.62" data-duration="1.202" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s006" src="assets/sfx/balaie-air.mp3" data-start="5.16" data-duration="0.888" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s007" src="assets/sfx/balaie-court.mp3" data-start="5.24" data-duration="0.653" data-volume="0.096" data-track-index="47"></audio>
+<audio id="s008" src="assets/sfx/balaie-petit.mp3" data-start="6.06" data-duration="0.81" data-volume="0.096" data-track-index="48"></audio>
+<audio id="s009" src="assets/sfx/balaie-court.mp3" data-start="6.84" data-duration="0.653" data-volume="0.096" data-track-index="49"></audio>
+<audio id="s010" src="assets/sfx/balaie-petit.mp3" data-start="7.24" data-duration="0.81" data-volume="0.096" data-track-index="50"></audio>
+<audio id="s011" src="assets/sfx/impact-basse.mp3" data-start="7.773" data-duration="1.149" data-volume="0.256" data-track-index="51"></audio>
+<audio id="s012" src="assets/sfx/balaie-court.mp3" data-start="8.36" data-duration="0.653" data-volume="0.096" data-track-index="52"></audio>
+<audio id="s013" src="assets/sfx/balaie-petit.mp3" data-start="8.74" data-duration="0.81" data-volume="0.096" data-track-index="53"></audio>
+<audio id="s014" src="assets/sfx/balaie-court.mp3" data-start="9.26" data-duration="0.653" data-volume="0.096" data-track-index="40"></audio>
+<audio id="s015" src="assets/sfx/balaie-petit.mp3" data-start="10.3" data-duration="0.81" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s016" src="assets/sfx/balaie-court.mp3" data-start="10.98" data-duration="0.653" data-volume="0.16" data-track-index="42"></audio>
+<audio id="s017" src="assets/sfx/balaie-court.mp3" data-start="11.06" data-duration="0.653" data-volume="0.096" data-track-index="43"></audio>
+<audio id="s018" src="assets/sfx/balaie-petit.mp3" data-start="11.78" data-duration="0.81" data-volume="0.096" data-track-index="44"></audio>
+<audio id="s019" src="assets/sfx/balaie-court.mp3" data-start="12.5" data-duration="0.653" data-volume="0.096" data-track-index="45"></audio>
+<audio id="s020" src="assets/sfx/balaie-petit.mp3" data-start="12.64" data-duration="0.81" data-volume="0.096" data-track-index="46"></audio>
+<audio id="s021" src="assets/sfx/balaie-rapide.mp3" data-start="13.32" data-duration="1.959" data-volume="0.2" data-track-index="47"></audio>
+<audio id="s022" src="assets/sfx/balaie-court.mp3" data-start="13.4" data-duration="0.653" data-volume="0.096" data-track-index="48"></audio>
+<audio id="s023" src="assets/sfx/balaie-petit.mp3" data-start="13.9" data-duration="0.81" data-volume="0.096" data-track-index="49"></audio>
+<audio id="s024" src="assets/sfx/balaie-air.mp3" data-start="14.68" data-duration="0.888" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s025" src="assets/sfx/balaie-court.mp3" data-start="14.98" data-duration="0.653" data-volume="0.096" data-track-index="51"></audio>
+<audio id="s026" src="assets/sfx/balaie-petit.mp3" data-start="15.58" data-duration="0.81" data-volume="0.096" data-track-index="52"></audio>
+<audio id="s027" src="assets/sfx/balaie-air.mp3" data-start="15.9" data-duration="0.888" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s028" src="assets/sfx/balaie-court.mp3" data-start="16.22" data-duration="0.653" data-volume="0.096" data-track-index="40"></audio>
+<audio id="s029" src="assets/sfx/balaie-petit.mp3" data-start="16.74" data-duration="0.81" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s030" src="assets/sfx/balaie-court.mp3" data-start="17.24" data-duration="0.653" data-volume="0.096" data-track-index="42"></audio>
+<audio id="s031" src="assets/sfx/balaie-air.mp3" data-start="18.82" data-duration="0.888" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s032" src="assets/sfx/pop-click.mp3" data-start="19.06" data-duration="1.202" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s033" src="assets/sfx/balaie-court.mp3" data-start="21.08" data-duration="0.653" data-volume="0.16" data-track-index="45"></audio>
+<audio id="s034" src="assets/sfx/balaie-court.mp3" data-start="21.16" data-duration="0.653" data-volume="0.096" data-track-index="46"></audio>
+<audio id="s035" src="assets/sfx/balaie-petit.mp3" data-start="22.04" data-duration="0.81" data-volume="0.096" data-track-index="47"></audio>
+<audio id="s036" src="assets/sfx/balaie-court.mp3" data-start="22.64" data-duration="0.653" data-volume="0.096" data-track-index="48"></audio>
+<audio id="s037" src="assets/sfx/balaie-petit.mp3" data-start="23.18" data-duration="0.81" data-volume="0.096" data-track-index="49"></audio>
+<audio id="s038" src="assets/sfx/balaie-air.mp3" data-start="23.84" data-duration="0.888" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s039" src="assets/sfx/clic.mp3" data-start="24.48" data-duration="0.496" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s040" src="assets/sfx/clic.mp3" data-start="25.66" data-duration="0.496" data-volume="0.176" data-track-index="52"></audio>
+<audio id="s041" src="assets/sfx/clic.mp3" data-start="26.7" data-duration="0.496" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s042" src="assets/sfx/balaie-rapide.mp3" data-start="27.86" data-duration="1.959" data-volume="0.176" data-track-index="40"></audio>
+<audio id="s043" src="assets/sfx/balaie-court.mp3" data-start="27.96" data-duration="0.653" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s044" src="assets/sfx/balaie-petit.mp3" data-start="28.7" data-duration="0.81" data-volume="0.096" data-track-index="42"></audio>
+<audio id="s045" src="assets/sfx/balaie-court.mp3" data-start="29.28" data-duration="0.653" data-volume="0.096" data-track-index="43"></audio>
+<audio id="s046" src="assets/sfx/balaie-petit.mp3" data-start="30.18" data-duration="0.81" data-volume="0.096" data-track-index="44"></audio>
+<audio id="s047" src="assets/sfx/balaie-court.mp3" data-start="30.86" data-duration="0.653" data-volume="0.096" data-track-index="45"></audio>
+<audio id="s048" src="assets/sfx/balaie-air.mp3" data-start="31.64" data-duration="0.888" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s049" src="assets/sfx/balaie-court.mp3" data-start="31.72" data-duration="0.653" data-volume="0.096" data-track-index="47"></audio>
+<audio id="s050" src="assets/sfx/balaie-petit.mp3" data-start="32.8" data-duration="0.81" data-volume="0.096" data-track-index="48"></audio>
+<audio id="s051" src="assets/sfx/balaie-court.mp3" data-start="33.54" data-duration="0.653" data-volume="0.096" data-track-index="49"></audio>
+<audio id="s052" src="assets/sfx/balaie-petit.mp3" data-start="34.28" data-duration="0.81" data-volume="0.096" data-track-index="50"></audio>
+<audio id="s053" src="assets/sfx/balaie-air.mp3" data-start="35.06" data-duration="0.888" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s054" src="assets/sfx/balaie-court.mp3" data-start="35.14" data-duration="0.653" data-volume="0.096" data-track-index="52"></audio>
+<audio id="s055" src="assets/sfx/balaie-petit.mp3" data-start="35.96" data-duration="0.81" data-volume="0.096" data-track-index="53"></audio>
+<audio id="s056" src="assets/sfx/balaie-court.mp3" data-start="36.76" data-duration="0.653" data-volume="0.096" data-track-index="40"></audio>
+<audio id="s057" src="assets/sfx/balaie-court.mp3" data-start="37.28" data-duration="0.653" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s058" src="assets/sfx/revelation.mp3" data-start="37.28" data-duration="3.0" data-volume="0.2" data-track-index="42"></audio>
+<audio id="s059" src="assets/sfx/balaie-air.mp3" data-start="38.56" data-duration="0.888" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s060" src="assets/sfx/pop-click.mp3" data-start="38.84" data-duration="1.202" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s061" src="assets/sfx/pop-click.mp3" data-start="40.46" data-duration="1.202" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s062" src="assets/sfx/clic-souris.mp3" data-start="42.62" data-duration="1.411" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s063" src="assets/sfx/clic-souris.mp3" data-start="42.92" data-duration="1.411" data-volume="0.176" data-track-index="47"></audio>
+<audio id="s064" src="assets/sfx/clic-souris.mp3" data-start="43.22" data-duration="1.411" data-volume="0.176" data-track-index="48"></audio>
+<audio id="s065" src="assets/sfx/clic-souris.mp3" data-start="43.52" data-duration="1.411" data-volume="0.176" data-track-index="49"></audio>
+<audio id="s066" src="assets/sfx/clic-souris.mp3" data-start="43.82" data-duration="1.411" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s067" src="assets/sfx/clic-souris.mp3" data-start="44.12" data-duration="1.411" data-volume="0.176" data-track-index="51"></audio>
+<audio id="s068" src="assets/sfx/clic-souris.mp3" data-start="44.42" data-duration="1.411" data-volume="0.176" data-track-index="52"></audio>
+<audio id="s069" src="assets/sfx/clic-souris.mp3" data-start="44.72" data-duration="1.411" data-volume="0.176" data-track-index="53"></audio>
+<audio id="s070" src="assets/sfx/balaie-court.mp3" data-start="45.02" data-duration="0.653" data-volume="0.096" data-track-index="40"></audio>
+<audio id="s071" src="assets/sfx/balaie-petit.mp3" data-start="45.72" data-duration="0.81" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s072" src="assets/sfx/balaie-court.mp3" data-start="46.72" data-duration="0.653" data-volume="0.096" data-track-index="42"></audio>
+<audio id="s073" src="assets/sfx/impact-basse.mp3" data-start="47.42" data-duration="1.149" data-volume="0.24" data-track-index="43"></audio>
+<audio id="s074" src="assets/sfx/photo.mp3" data-start="47.42" data-duration="1.541" data-volume="0.128" data-track-index="44"></audio>
+<audio id="s075" src="assets/sfx/obturateur.mp3" data-start="47.49" data-duration="1.463" data-volume="0.128" data-track-index="45"></audio>
+<audio id="s076" src="assets/sfx/balaie-court.mp3" data-start="47.52" data-duration="0.653" data-volume="0.096" data-track-index="46"></audio>
+<audio id="s077" src="assets/sfx/photo.mp3" data-start="47.56" data-duration="1.541" data-volume="0.128" data-track-index="47"></audio>
+<audio id="s078" src="assets/sfx/obturateur.mp3" data-start="47.63" data-duration="1.463" data-volume="0.128" data-track-index="48"></audio>
+<audio id="s079" src="assets/sfx/photo.mp3" data-start="47.7" data-duration="1.541" data-volume="0.128" data-track-index="49"></audio>
+<audio id="s080" src="assets/sfx/obturateur.mp3" data-start="47.77" data-duration="1.463" data-volume="0.128" data-track-index="50"></audio>
+<audio id="s081" src="assets/sfx/balaie-petit.mp3" data-start="47.97" data-duration="0.81" data-volume="0.096" data-track-index="51"></audio>
+<audio id="s082" src="assets/sfx/balaie-court.mp3" data-start="50.17" data-duration="0.653" data-volume="0.096" data-track-index="52"></audio>
+<audio id="s083" src="assets/sfx/balaie-air.mp3" data-start="51.12" data-duration="0.888" data-volume="0.16" data-track-index="53"></audio>
+<audio id="s084" src="assets/sfx/balaie-rapide.mp3" data-start="51.18" data-duration="1.959" data-volume="0.16" data-track-index="40"></audio>
+<audio id="s085" src="assets/sfx/balaie-court.mp3" data-start="51.22" data-duration="0.653" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s086" src="assets/sfx/balaie-air.mp3" data-start="51.24" data-duration="0.888" data-volume="0.16" data-track-index="42"></audio>
+<audio id="s087" src="assets/sfx/balaie-petit.mp3" data-start="52.27" data-duration="0.81" data-volume="0.096" data-track-index="43"></audio>
+<audio id="s088" src="assets/sfx/balaie-air.mp3" data-start="53.54" data-duration="0.888" data-volume="0.176" data-track-index="44"></audio>
+<audio id="s089" src="assets/sfx/pop-click.mp3" data-start="56.18" data-duration="1.202" data-volume="0.176" data-track-index="45"></audio>
+<audio id="s090" src="assets/sfx/balaie-air.mp3" data-start="56.76" data-duration="0.888" data-volume="0.176" data-track-index="46"></audio>
+<audio id="s091" src="assets/sfx/pop-click.mp3" data-start="60.14" data-duration="1.202" data-volume="0.176" data-track-index="47"></audio>
+<audio id="s092" src="assets/sfx/balaie-air.mp3" data-start="60.98" data-duration="0.888" data-volume="0.176" data-track-index="48"></audio>
+<audio id="s093" src="assets/sfx/pop-click.mp3" data-start="63.94" data-duration="1.202" data-volume="0.176" data-track-index="49"></audio>
+<audio id="s094" src="assets/sfx/pop-click.mp3" data-start="64.86" data-duration="1.202" data-volume="0.176" data-track-index="50"></audio>
+<audio id="s095" src="assets/sfx/balaie-rapide.mp3" data-start="66.14" data-duration="1.959" data-volume="0.2" data-track-index="51"></audio>
+<audio id="s096" src="assets/sfx/balaie-court.mp3" data-start="66.22" data-duration="0.653" data-volume="0.096" data-track-index="52"></audio>
+<audio id="s097" src="assets/sfx/balaie-petit.mp3" data-start="66.97" data-duration="0.81" data-volume="0.096" data-track-index="53"></audio>
+<audio id="s098" src="assets/sfx/balaie-court.mp3" data-start="67.45" data-duration="0.653" data-volume="0.096" data-track-index="40"></audio>
+<audio id="s099" src="assets/sfx/balaie-petit.mp3" data-start="68.41" data-duration="0.81" data-volume="0.096" data-track-index="41"></audio>
+<audio id="s100" src="assets/sfx/balaie-court.mp3" data-start="68.93" data-duration="0.653" data-volume="0.096" data-track-index="42"></audio>
+<audio id="s101" src="assets/sfx/balaie-air.mp3" data-start="69.57" data-duration="0.888" data-volume="0.176" data-track-index="43"></audio>
+<audio id="s102" src="assets/sfx/balaie-court.mp3" data-start="69.65" data-duration="0.653" data-volume="0.096" data-track-index="44"></audio>
+<audio id="s103" src="assets/sfx/balaie-petit.mp3" data-start="70.11" data-duration="0.81" data-volume="0.096" data-track-index="45"></audio>
+<audio id="s104" src="assets/sfx/cloche-succes.mp3" data-start="70.11" data-duration="2.429" data-volume="0.24" data-track-index="46"></audio>
+<audio id="s105" src="assets/sfx/balaie-court.mp3" data-start="70.75" data-duration="0.653" data-volume="0.096" data-track-index="47"></audio>
+<audio id="s106" src="assets/sfx/balaie-petit.mp3" data-start="71.51" data-duration="0.81" data-volume="0.096" data-track-index="48"></audio>
+<audio id="s107" src="assets/sfx/pop-click.mp3" data-start="72.11" data-duration="1.202" data-volume="0.176" data-track-index="49"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 5.24, ease: "sine.inOut", immediateRender: false }, 0);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.533, ease: "sine.inOut", immediateRender: false }, 5.24);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.287, ease: "sine.inOut", immediateRender: false }, 7.773);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.34, ease: "sine.inOut", immediateRender: false }, 11.06);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 1.36, ease: "sine.inOut", immediateRender: false }, 13.4);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 4.14, ease: "sine.inOut", immediateRender: false }, 14.76);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.26, ease: "sine.inOut", immediateRender: false }, 18.9);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.76, ease: "sine.inOut", immediateRender: false }, 21.16);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 4.02, ease: "sine.inOut", immediateRender: false }, 23.92);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.58, ease: "sine.inOut", immediateRender: false }, 27.94);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.62, ease: "sine.inOut", immediateRender: false }, 31.52);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.5, ease: "sine.inOut", immediateRender: false }, 35.14);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.98, ease: "sine.inOut", immediateRender: false }, 38.64);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 42.62);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 45.02);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.7, ease: "sine.inOut", immediateRender: false }, 47.42);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 2.5, ease: "sine.inOut", immediateRender: false }, 51.12);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.22, ease: "sine.inOut", immediateRender: false }, 53.62);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 4.22, ease: "sine.inOut", immediateRender: false }, 56.84);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 5.16, ease: "sine.inOut", immediateRender: false }, 61.06);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 3.43, ease: "sine.inOut", immediateRender: false }, 66.22);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 6.81, ease: "sine.inOut", immediateRender: false }, 69.65);
+tl.set("#s1", { opacity: 1 }, 0);
+tl.fromTo("#s1", { scale: 1.08, x: 0 }, { scale: 1.14, x: 0, duration: 1.2, ease: "none", immediateRender: false }, 0);
+tl.fromTo("#s1 img", { objectPosition: "55% 50%" }, { objectPosition: "72% 50%", duration: 1.2, ease: "sine.inOut", immediateRender: false }, 0);
+tl.set("#s1", { opacity: 0 }, 1.2);
+tl.set("#s1b", { opacity: 1 }, 1.2);
+tl.fromTo("#s1b", { scale: 1.04, x: 0 }, { scale: 1.1, x: 0, duration: 2.42, ease: "none", immediateRender: false }, 1.2);
+tl.fromTo("#s1b img", { objectPosition: "40% 50%" }, { objectPosition: "100% 50%", duration: 2.42, ease: "sine.inOut", immediateRender: false }, 1.2);
+tl.set("#s1b", { opacity: 0 }, 3.62);
+tl.set("#s1c", { opacity: 1 }, 3.62);
+tl.fromTo("#s1c", { scale: 1.1, x: 0 }, { scale: 1.2, x: 0, duration: 1.62, ease: "none", immediateRender: false }, 3.62);
+tl.fromTo("#s1c img", { objectPosition: "30% 50%" }, { objectPosition: "60% 50%", duration: 1.62, ease: "sine.inOut", immediateRender: false }, 3.62);
+tl.set("#s1c", { opacity: 0 }, 5.24);
+tl.fromTo("#e1", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 0.38);
+tl.set("#e1", { opacity: 0 }, 5.04);
+tl.fromTo("#e2", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 1.2);
+tl.to("#e1", { backgroundColor: "#0F2D49", duration: 0.25 }, 1.2);
+tl.set("#e2", { opacity: 0 }, 5.04);
+tl.fromTo("#e3", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 3.62);
+tl.to("#e2", { backgroundColor: "#0F2D49", duration: 0.25 }, 3.62);
+tl.set("#e3", { opacity: 0 }, 5.04);
+tl.set("#f2", { opacity: 1 }, 5.24);
+tl.set("#f2", { opacity: 0 }, 7.773);
+tl.set("#b2", { opacity: 1 }, 5.24);
+tl.set("#b2-0", { yPercent: 110 }, 5.24);
+tl.fromTo("#b2-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 5.24);
+tl.set("#b2-1", { yPercent: 110 }, 5.24);
+tl.fromTo("#b2-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 6.06);
+tl.set("#b2-2", { yPercent: 110 }, 5.24);
+tl.fromTo("#b2-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 6.84);
+tl.set("#b2-3", { yPercent: 110 }, 5.24);
+tl.fromTo("#b2-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 7.24);
+tl.fromTo("#b2", { y: 18 }, { y: -18, duration: 2.533, ease: "none", immediateRender: false }, 5.24);
+tl.set("#b2", { opacity: 0 }, 7.773);
+tl.set("#f3", { opacity: 1 }, 7.773);
+tl.set("#f3", { opacity: 0 }, 11.06);
+tl.set("#b3", { opacity: 1 }, 7.773);
+tl.set("#b3-0", { yPercent: 110 }, 7.773);
+tl.fromTo("#b3-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 8.36);
+tl.set("#b3-1", { yPercent: 110 }, 7.773);
+tl.fromTo("#b3-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 8.74);
+tl.set("#b3-2", { yPercent: 110 }, 7.773);
+tl.fromTo("#b3-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 9.26);
+tl.set("#b3-3", { yPercent: 110 }, 7.773);
+tl.fromTo("#b3-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 10.3);
+tl.fromTo("#b3", { y: 18 }, { y: -18, duration: 3.287, ease: "none", immediateRender: false }, 7.773);
+tl.set("#b3", { opacity: 0 }, 11.06);
+tl.set("#f3b", { opacity: 1 }, 11.06);
+tl.set("#f3b", { opacity: 0 }, 13.4);
+tl.set("#b3b", { opacity: 1 }, 11.06);
+tl.set("#b3b-0", { yPercent: 110 }, 11.06);
+tl.fromTo("#b3b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 11.06);
+tl.set("#b3b-1", { yPercent: 110 }, 11.06);
+tl.fromTo("#b3b-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 11.78);
+tl.set("#b3b-2", { yPercent: 110 }, 11.06);
+tl.fromTo("#b3b-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 12.5);
+tl.set("#b3b-3", { yPercent: 110 }, 11.06);
+tl.fromTo("#b3b-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 12.64);
+tl.fromTo("#b3b", { y: 18 }, { y: -18, duration: 2.34, ease: "none", immediateRender: false }, 11.06);
+tl.set("#b3b", { opacity: 0 }, 13.4);
+tl.set("#f4", { opacity: 1 }, 13.4);
+tl.set("#f4", { opacity: 0 }, 14.76);
+tl.set("#b4", { opacity: 1 }, 13.4);
+tl.set("#b4-0", { yPercent: 110 }, 13.4);
+tl.fromTo("#b4-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 13.4);
+tl.set("#b4-1", { yPercent: 110 }, 13.4);
+tl.fromTo("#b4-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 13.9);
+tl.fromTo("#b4", { y: 18 }, { y: -18, duration: 1.36, ease: "none", immediateRender: false }, 13.4);
+tl.set("#b4", { opacity: 0 }, 14.76);
+tl.set("#f4b", { opacity: 1 }, 14.76);
+tl.set("#f4b", { opacity: 0 }, 18.9);
+tl.set("#b4b", { opacity: 1 }, 14.76);
+tl.set("#b4b-0", { yPercent: 110 }, 14.76);
+tl.fromTo("#b4b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 14.98);
+tl.set("#b4b-1", { yPercent: 110 }, 14.76);
+tl.fromTo("#b4b-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 15.58);
+tl.fromTo("#b4b", { y: 18 }, { y: -18, duration: 4.14, ease: "none", immediateRender: false }, 14.76);
+tl.set("#b4b", { opacity: 0 }, 18.9);
+tl.fromTo("#m4", { opacity: 1, yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 15.9);
+tl.set("#m4", { opacity: 0 }, 18.9);
+tl.set("#b4c", { opacity: 1 }, 16.22);
+tl.set("#b4c-0", { yPercent: 110 }, 16.22);
+tl.fromTo("#b4c-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 16.22);
+tl.set("#b4c-1", { yPercent: 110 }, 16.22);
+tl.fromTo("#b4c-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 16.74);
+tl.set("#b4c-2", { yPercent: 110 }, 16.22);
+tl.fromTo("#b4c-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 17.24);
+tl.fromTo("#b4c", { y: 18 }, { y: -18, duration: 2.68, ease: "none", immediateRender: false }, 16.22);
+tl.set("#b4c", { opacity: 0 }, 18.9);
+tl.set("#s5", { opacity: 1 }, 18.9);
+tl.fromTo("#s5", { scale: 1.0, x: 0 }, { scale: 1.05, x: 0, duration: 2.26, ease: "none", immediateRender: false }, 18.9);
+tl.set("#s5", { opacity: 0 }, 21.16);
+tl.fromTo("#e5", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 19.06);
+tl.set("#e5", { opacity: 0 }, 21.16);
+tl.set("#f5b", { opacity: 1 }, 21.16);
+tl.set("#f5b", { opacity: 0 }, 23.92);
+tl.set("#b5b", { opacity: 1 }, 21.16);
+tl.set("#b5b-0", { yPercent: 110 }, 21.16);
+tl.fromTo("#b5b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 21.16);
+tl.set("#b5b-1", { yPercent: 110 }, 21.16);
+tl.fromTo("#b5b-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 22.04);
+tl.set("#b5b-2", { yPercent: 110 }, 21.16);
+tl.fromTo("#b5b-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 22.64);
+tl.set("#b5b-3", { yPercent: 110 }, 21.16);
+tl.fromTo("#b5b-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 23.18);
+tl.fromTo("#b5b", { y: 18 }, { y: -18, duration: 2.76, ease: "none", immediateRender: false }, 21.16);
+tl.set("#b5b", { opacity: 0 }, 23.92);
+tl.set("#f6", { opacity: 1 }, 23.92);
+tl.set("#f6", { opacity: 0 }, 27.94);
+tl.fromTo("#fr-t", { scaleY: 0 }, { scaleY: 1, duration: 3.4, ease: "none", immediateRender: false }, 24.0);
+tl.fromTo("#fr0", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 24.48);
+tl.fromTo("#fr1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 25.66);
+tl.fromTo("#fr2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 26.7);
+tl.fromTo("#fr", { y: 30 }, { y: -30, duration: 4.02, ease: "none", immediateRender: false }, 23.92);
+tl.set("#fr", { opacity: 0 }, 27.94);
+tl.set("#f7", { opacity: 1 }, 27.94);
+tl.set("#f7", { opacity: 0 }, 31.52);
+tl.set("#b7", { opacity: 1 }, 27.94);
+tl.set("#b7-0", { yPercent: 110 }, 27.94);
+tl.fromTo("#b7-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 27.96);
+tl.set("#b7-1", { yPercent: 110 }, 27.94);
+tl.fromTo("#b7-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 28.7);
+tl.set("#b7-2", { yPercent: 110 }, 27.94);
+tl.fromTo("#b7-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 29.28);
+tl.set("#b7-3", { yPercent: 110 }, 27.94);
+tl.fromTo("#b7-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 30.18);
+tl.set("#b7-4", { yPercent: 110 }, 27.94);
+tl.fromTo("#b7-4", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 30.86);
+tl.fromTo("#b7", { y: 18 }, { y: -18, duration: 3.58, ease: "none", immediateRender: false }, 27.94);
+tl.set("#b7", { opacity: 0 }, 31.52);
+tl.set("#f7b", { opacity: 1 }, 31.72);
+tl.set("#f7b", { opacity: 0 }, 35.14);
+tl.set("#b7b", { opacity: 1 }, 31.72);
+tl.set("#b7b-0", { yPercent: 110 }, 31.72);
+tl.fromTo("#b7b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 31.72);
+tl.set("#b7b-1", { yPercent: 110 }, 31.72);
+tl.fromTo("#b7b-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 32.8);
+tl.set("#b7b-2", { yPercent: 110 }, 31.72);
+tl.fromTo("#b7b-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 33.54);
+tl.set("#b7b-3", { yPercent: 110 }, 31.72);
+tl.fromTo("#b7b-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 34.28);
+tl.fromTo("#b7b", { y: 18 }, { y: -18, duration: 3.42, ease: "none", immediateRender: false }, 31.72);
+tl.set("#b7b", { opacity: 0 }, 35.14);
+tl.set("#f8", { opacity: 1 }, 35.14);
+tl.set("#f8", { opacity: 0 }, 38.64);
+tl.set("#b8", { opacity: 1 }, 35.14);
+tl.set("#b8-0", { yPercent: 110 }, 35.14);
+tl.fromTo("#b8-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 35.14);
+tl.set("#b8-1", { yPercent: 110 }, 35.14);
+tl.fromTo("#b8-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 35.96);
+tl.set("#b8-2", { yPercent: 110 }, 35.14);
+tl.fromTo("#b8-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 36.76);
+tl.fromTo("#b8", { y: 18 }, { y: -18, duration: 3.5, ease: "none", immediateRender: false }, 35.14);
+tl.set("#b8", { opacity: 0 }, 38.64);
+tl.fromTo("#lg8", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 37.23);
+tl.set("#lg8", { opacity: 0 }, 38.64);
+tl.set("#b8b", { opacity: 1 }, 37.28);
+tl.set("#b8b-0", { yPercent: 110 }, 37.28);
+tl.fromTo("#b8b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 37.28);
+tl.fromTo("#b8b", { y: 18 }, { y: -18, duration: 1.36, ease: "none", immediateRender: false }, 37.28);
+tl.set("#b8b", { opacity: 0 }, 38.64);
+tl.set("#s8", { opacity: 1 }, 38.64);
+tl.fromTo("#s8", { scale: 1.0, x: 0 }, { scale: 1.05, x: 0, duration: 3.98, ease: "none", immediateRender: false }, 38.64);
+tl.set("#s8", { opacity: 0 }, 42.62);
+tl.fromTo("#e8a", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 38.84);
+tl.set("#e8a", { opacity: 0 }, 42.62);
+tl.fromTo("#e8b", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 40.46);
+tl.to("#e8a", { backgroundColor: "#0F2D49", duration: 0.25 }, 40.46);
+tl.set("#e8b", { opacity: 0 }, 42.62);
+tl.set("#pg0", { opacity: 1 }, 42.62);
+tl.fromTo("#pg0", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 42.62);
+tl.set("#pg0", { opacity: 0 }, 42.92);
+tl.set("#pt0", { opacity: 1 }, 42.62);
+tl.set("#pt0", { opacity: 0 }, 42.92);
+tl.set("#pg1", { opacity: 1 }, 42.92);
+tl.fromTo("#pg1", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 42.92);
+tl.set("#pg1", { opacity: 0 }, 43.22);
+tl.set("#pt1", { opacity: 1 }, 42.92);
+tl.set("#pt1", { opacity: 0 }, 43.22);
+tl.set("#pg2", { opacity: 1 }, 43.22);
+tl.fromTo("#pg2", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 43.22);
+tl.set("#pg2", { opacity: 0 }, 43.52);
+tl.set("#pt2", { opacity: 1 }, 43.22);
+tl.set("#pt2", { opacity: 0 }, 43.52);
+tl.set("#pg3", { opacity: 1 }, 43.52);
+tl.fromTo("#pg3", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 43.52);
+tl.set("#pg3", { opacity: 0 }, 43.82);
+tl.set("#pt3", { opacity: 1 }, 43.52);
+tl.set("#pt3", { opacity: 0 }, 43.82);
+tl.set("#pg4", { opacity: 1 }, 43.82);
+tl.fromTo("#pg4", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 43.82);
+tl.set("#pg4", { opacity: 0 }, 44.12);
+tl.set("#pt4", { opacity: 1 }, 43.82);
+tl.set("#pt4", { opacity: 0 }, 44.12);
+tl.set("#pg5", { opacity: 1 }, 44.12);
+tl.fromTo("#pg5", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 44.12);
+tl.set("#pg5", { opacity: 0 }, 44.42);
+tl.set("#pt5", { opacity: 1 }, 44.12);
+tl.set("#pt5", { opacity: 0 }, 44.42);
+tl.set("#pg6", { opacity: 1 }, 44.42);
+tl.fromTo("#pg6", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 44.42);
+tl.set("#pg6", { opacity: 0 }, 44.72);
+tl.set("#pt6", { opacity: 1 }, 44.42);
+tl.set("#pt6", { opacity: 0 }, 44.72);
+tl.set("#pg7", { opacity: 1 }, 44.72);
+tl.fromTo("#pg7", { scale: 1.0, x: 0 }, { scale: 1.03, x: 0, duration: 0.3, ease: "none", immediateRender: false }, 44.72);
+tl.set("#pg7", { opacity: 0 }, 45.02);
+tl.set("#pt7", { opacity: 1 }, 44.72);
+tl.set("#pt7", { opacity: 0 }, 45.02);
+tl.set("#f10", { opacity: 1 }, 45.02);
+tl.set("#f10", { opacity: 0 }, 47.42);
+tl.set("#b10", { opacity: 1 }, 45.02);
+tl.set("#b10-0", { yPercent: 110 }, 45.02);
+tl.fromTo("#b10-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 45.02);
+tl.set("#b10-1", { yPercent: 110 }, 45.02);
+tl.fromTo("#b10-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 45.72);
+tl.set("#b10-2", { yPercent: 110 }, 45.02);
+tl.fromTo("#b10-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 46.72);
+tl.fromTo("#b10", { y: 18 }, { y: -18, duration: 2.4, ease: "none", immediateRender: false }, 45.02);
+tl.set("#b10", { opacity: 0 }, 47.42);
+tl.set("#f11", { opacity: 1 }, 47.42);
+tl.set("#f11", { opacity: 0 }, 51.12);
+tl.fromTo("#gc0", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.42);
+tl.fromTo("#gc1", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.49);
+tl.fromTo("#gc2", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.56);
+tl.fromTo("#gc3", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.63);
+tl.fromTo("#gc4", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.7);
+tl.fromTo("#gc5", { opacity: 1, clipPath: "inset(49% 0% 49% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 47.77);
+tl.set("#gr", { opacity: 0 }, 51.12);
+tl.set("#b11", { opacity: 1 }, 47.42);
+tl.set("#b11-0", { yPercent: 110 }, 47.42);
+tl.fromTo("#b11-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 47.52);
+tl.set("#b11-1", { yPercent: 110 }, 47.42);
+tl.fromTo("#b11-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 47.97);
+tl.set("#b11-2", { yPercent: 110 }, 47.42);
+tl.fromTo("#b11-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 50.17);
+tl.fromTo("#b11", { y: 18 }, { y: -18, duration: 3.7, ease: "none", immediateRender: false }, 47.42);
+tl.set("#b11", { opacity: 0 }, 51.12);
+tl.fromTo("#rg0", { x: 1200 }, { x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 51.12);
+tl.fromTo("#rg0", { x: 0 }, { x: -1100, duration: 2.05, ease: "none", immediateRender: false }, 51.57);
+tl.fromTo("#rg1", { x: 1200 }, { x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 51.18);
+tl.fromTo("#rg1", { x: 0 }, { x: -1500, duration: 1.99, ease: "none", immediateRender: false }, 51.63);
+tl.fromTo("#rg2", { x: 1200 }, { x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 51.24);
+tl.fromTo("#rg2", { x: 0 }, { x: -1300, duration: 1.93, ease: "none", immediateRender: false }, 51.69);
+tl.set("#dfl", { opacity: 1 }, 51.12);
+tl.to("#dfv", { opacity: 1, duration: 0.25 }, 51.07);
+tl.set("#dfl", { opacity: 0 }, 53.62);
+tl.set("#b13", { opacity: 1 }, 51.17);
+tl.set("#b13-0", { yPercent: 110 }, 51.17);
+tl.fromTo("#b13-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 51.22);
+tl.set("#b13-1", { yPercent: 110 }, 51.17);
+tl.fromTo("#b13-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 52.27);
+tl.fromTo("#b13", { y: 18 }, { y: -18, duration: 2.45, ease: "none", immediateRender: false }, 51.17);
+tl.set("#b13", { opacity: 0 }, 53.62);
+tl.set("#s14", { opacity: 1 }, 53.62);
+tl.fromTo("#s14", { scale: 1.0, x: 0 }, { scale: 1.05, x: 0, duration: 3.22, ease: "none", immediateRender: false }, 53.62);
+tl.set("#s14", { opacity: 0 }, 56.84);
+tl.fromTo("#e14", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 56.18);
+tl.set("#e14", { opacity: 0 }, 56.84);
+tl.set("#s15", { opacity: 1 }, 56.84);
+tl.fromTo("#s15", { scale: 1.0, x: 0 }, { scale: 1.05, x: 0, duration: 4.22, ease: "none", immediateRender: false }, 56.84);
+tl.set("#s15", { opacity: 0 }, 61.06);
+tl.fromTo("#e15", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 60.14);
+tl.set("#e15", { opacity: 0 }, 61.06);
+tl.set("#s16", { opacity: 1 }, 61.06);
+tl.fromTo("#s16", { scale: 1.0, x: 0 }, { scale: 1.05, x: 0, duration: 5.16, ease: "none", immediateRender: false }, 61.06);
+tl.set("#s16", { opacity: 0 }, 66.22);
+tl.fromTo("#e16a", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 63.94);
+tl.set("#e16a", { opacity: 0 }, 66.22);
+tl.fromTo("#e16b", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out", immediateRender: false }, 64.86);
+tl.to("#e16a", { backgroundColor: "#0F2D49", duration: 0.25 }, 64.86);
+tl.set("#e16b", { opacity: 0 }, 66.22);
+tl.set("#f17", { opacity: 1 }, 66.22);
+tl.set("#f17", { opacity: 0 }, 69.65);
+tl.set("#b17", { opacity: 1 }, 66.22);
+tl.set("#b17-0", { yPercent: 110 }, 66.22);
+tl.fromTo("#b17-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 66.22);
+tl.set("#b17-1", { yPercent: 110 }, 66.22);
+tl.fromTo("#b17-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 66.97);
+tl.set("#b17-2", { yPercent: 110 }, 66.22);
+tl.fromTo("#b17-2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 67.45);
+tl.set("#b17-3", { yPercent: 110 }, 66.22);
+tl.fromTo("#b17-3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 68.41);
+tl.set("#b17-4", { yPercent: 110 }, 66.22);
+tl.fromTo("#b17-4", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 68.93);
+tl.fromTo("#b17", { y: 18 }, { y: -18, duration: 3.43, ease: "none", immediateRender: false }, 66.22);
+tl.set("#b17", { opacity: 0 }, 69.65);
+tl.set("#f18", { opacity: 1 }, 69.65);
+tl.set("#f18", { opacity: 0 }, 77.46);
+tl.fromTo("#fe", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 69.65);
+tl.set("#b18", { opacity: 1 }, 69.65);
+tl.set("#b18-0", { yPercent: 110 }, 69.65);
+tl.fromTo("#b18-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 69.65);
+tl.set("#b18-1", { yPercent: 110 }, 69.65);
+tl.fromTo("#b18-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 70.11);
+tl.fromTo("#b18", { y: 18 }, { y: -18, duration: 7.81, ease: "none", immediateRender: false }, 69.65);
+tl.set("#b18b", { opacity: 1 }, 70.75);
+tl.set("#b18b-0", { yPercent: 110 }, 70.75);
+tl.fromTo("#b18b-0", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 70.75);
+tl.set("#b18b-1", { yPercent: 110 }, 70.75);
+tl.fromTo("#b18b-1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 71.51);
+tl.fromTo("#b18b", { y: 18 }, { y: -18, duration: 6.71, ease: "none", immediateRender: false }, 70.75);
+tl.fromTo("#url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 72.11);
+tl.fromTo("#cp0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 0.2);
+tl.set("#cp0", { opacity: 0 }, 1.8);
+tl.fromTo("#cp1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 1.82);
+tl.set("#cp1", { opacity: 0 }, 3.26);
+tl.fromTo("#cp2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 3.28);
+tl.set("#cp2", { opacity: 0 }, 4.4);
+tl.fromTo("#cp3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 4.42);
+tl.set("#cp3", { opacity: 0 }, 5.22);
+tl.fromTo("#cp4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 18.9);
+tl.set("#cp4", { opacity: 0 }, 20.28);
+tl.fromTo("#cp5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 20.3);
+tl.set("#cp5", { opacity: 0 }, 21.14);
+tl.fromTo("#cp6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 53.7);
+tl.set("#cp6", { opacity: 0 }, 54.82);
+tl.fromTo("#cp7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 54.84);
+tl.set("#cp7", { opacity: 0 }, 55.7);
+tl.fromTo("#cp8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 55.72);
+tl.set("#cp8", { opacity: 0 }, 56.6);
+tl.fromTo("#cp9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 56.84);
+tl.set("#cp9", { opacity: 0 }, 57.98);
+tl.fromTo("#cp10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 58.0);
+tl.set("#cp10", { opacity: 0 }, 59.0);
+tl.fromTo("#cp11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 59.02);
+tl.set("#cp11", { opacity: 0 }, 60.12);
+tl.fromTo("#cp12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 60.14);
+tl.set("#cp12", { opacity: 0 }, 60.98);
+tl.fromTo("#cp13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 61.04);
+tl.set("#cp13", { opacity: 0 }, 61.94);
+tl.fromTo("#cp14", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 61.96);
+tl.set("#cp14", { opacity: 0 }, 63.28);
+tl.fromTo("#cp15", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 63.3);
+tl.set("#cp15", { opacity: 0 }, 64.84);
+tl.fromTo("#cp16", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, 64.86);
+tl.set("#cp16", { opacity: 0 }, 65.86);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>

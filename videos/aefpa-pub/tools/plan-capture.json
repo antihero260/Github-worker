@@ -1,0 +1,35 @@
+[
+ {"nom":"c01-accueil","url":"/","prechauffe":0.5,"actions":[
+   {"t":"attente","d":1.2},{"t":"defile","texte":"Le bureau de l","offset":-140,"d":3.4},{"t":"attente","d":1.0},
+   {"t":"defile","texte":"Bibliothèque de la filière","offset":-110,"d":1.8},{"t":"attente","d":1.0}]},
+ {"nom":"c02-menu","url":"/","prechauffe":0.5,"curseur":[260,520],"actions":[
+   {"t":"attente","d":0.3},{"t":"souris","x":396,"y":36,"d":0.8},{"t":"clic","sel":"#menu-btn","d":0.4},{"t":"attente","d":1.8}]},
+ {"nom":"c03-recherche","url":"/","prechauffe":0.5,"curseur":[230,520],"actions":[
+   {"t":"souris","x":348,"y":36,"d":0.7},{"t":"clic","sel":".ae-find-open","d":0.4},{"t":"attente","d":0.4},
+   {"t":"tape","sel":"#ae-find-query","texte":"stage","d":0.9},{"t":"attente","d":1.3}]},
+ {"nom":"c04-universite","url":"/universite.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.8},{"t":"defile","texte":"Licence : apprendre","offset":-120,"d":3.6},{"t":"attente","d":0.6},
+   {"t":"defile","texte":"Master : approfondir","offset":-120,"d":1.6},{"t":"attente","d":0.6}]},
+ {"nom":"c05-formation","url":"/formation.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.9},{"t":"defile","texte":"QUESTIONS SUR LA FORMATION","offset":-120,"d":3.4},{"t":"attente","d":0.6}]},
+ {"nom":"c06-parcours","url":"/parcours.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.7},{"t":"defile","texte":"DES COURS","offset":-90,"d":2.0},{"t":"attente","d":0.8},
+   {"t":"defile","texte":"ET SI LES ACCIDENTS","offset":-140,"d":3.2},{"t":"attente","d":0.4},
+   {"t":"souris","x":200,"y":330,"d":0.6},{"t":"clic","bouton":"Ouvrir le simulateur","d":0.4},{"t":"attente","d":2.6}]},
+ {"nom":"c07-equipe","url":"/equipe.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":1.6},{"t":"defile","texte":"Choisis un portrait","offset":-70,"d":1.8},{"t":"attente","d":2.6},
+   {"t":"souris","x":160,"y":250,"d":0.7},{"t":"clic","bouton":"Président du bureau","d":0.4},{"t":"attente","d":2.8}]},
+ {"nom":"c08-journal","url":"/journal.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.9},{"t":"defile","texte":"LES ANNONCES UTILES","offset":-120,"d":4.0},{"t":"attente","d":0.6}]},
+ {"nom":"c09-vie","url":"/vie-etudiante.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.9},{"t":"defile","to":760,"d":2.6},{"t":"attente","d":0.8}]},
+ {"nom":"c10-bibliotheque","url":"/bibliotheque.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.9},{"t":"defile","texte":"Jeu de données fictif","offset":-420,"d":4.0},{"t":"attente","d":0.6}]},
+ {"nom":"c11-gaussia","url":"/","prechauffe":0.5,"curseur":[200,520],"actions":[
+   {"t":"souris","x":340,"y":672,"d":0.7},{"t":"clic","sel":"#aefpa-assistant-launch","d":0.4},{"t":"attente","d":1.0},
+   {"t":"souris","x":180,"y":700,"d":0.5},{"t":"tape","sel":"#ae-help-question","texte":"C'est quoi l'actuariat ?","d":1.6},
+   {"t":"touche","touche":"Enter"},{"t":"attente","d":7.0}]},
+ {"nom":"c12-parle-nous","url":"/parle-nous.html","prechauffe":0.5,"actions":[
+   {"t":"attente","d":0.6},{"t":"defile","texte":"ÉCRIRE À L","offset":-90,"d":1.5},{"t":"attente","d":0.3},
+   {"t":"tape","sel":"#contact-text","texte":"Bonjour ! J'ai une idée pour la filière…","d":2.2},{"t":"attente","d":0.8}]}
+]
