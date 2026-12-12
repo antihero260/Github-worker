@@ -11,13 +11,15 @@ Le spectateur doit pouvoir faire l'astuce **pendant qu'il regarde la vidéo**, s
 Francophone, surtout Afrique de l'Ouest : téléphone Android (Samsung, Tecno, Infinix, itel) plus souvent qu'iPhone,
 WhatsApp partout, forfait internet limité, mobile money, PC de bureau ou d'école.
 
-## Les 6 piliers (les problèmes)
+## Les 7 piliers (les problèmes)
+L'IA reste un sujet central (pilier 7), mais la niche ne s'y limite pas.
 1. **Téléphone lent ou plein** : stockage, batterie, applis qui tournent en fond.
 2. **Internet** : forfait qui fond, Wi-Fi lent, données consommées sans le savoir.
 3. **WhatsApp** : compte volé, conversations lues sur un autre appareil, stockage, confidentialité.
 4. **Arnaques et sécurité** : faux SMS, faux appels, codes secrets, mots de passe, téléphone volé.
 5. **Photos et fichiers** : supprimés par erreur, sauvegarde, partage, Gmail plein.
-6. **PC et productivité** : PC lent, raccourcis clavier, outils gratuits qui font gagner du temps (dont l'IA, quand elle règle vraiment un problème).
+6. **PC et productivité** : PC lent, raccourcis clavier, outils gratuits qui font gagner du temps.
+7. **L'IA au quotidien** : nouveautés expliquées simplement (ex. GPT-6.3), astuces pour mieux l'utiliser, ses pièges (elle invente, fausses voix, arnaques), comparaisons Claude / ChatGPT / Gemini.
 
 ## La formule d'une vidéo (45 à 60 secondes)
 1. **Hook (1 s)** : le problème, formulé pour faire peur ou intriguer. Ex. : « Ton WhatsApp est peut-être ouvert sur un autre téléphone en ce moment. »
