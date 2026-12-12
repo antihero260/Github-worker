@@ -12,3 +12,20 @@ avec la même musique (extraite de la référence, 0–17,4 s, avant le jingle T
 - Fin : Σ + ACTUARY + « They calculate the future. »
 
 Générateur : `python3 tools/construire.py` → `index.html`. Vidéos : Mixkit (licence Mixkit), identifiants dans les noms `mNNNN.mp4`.
+
+## Version 2 « avec moi » (12 déc. 2026)
+
+Demande : refaire l'edit avec l'utilisateur parmi les actuaires, beaucoup plus rythmé (surtout le début), meilleurs dessins,
+meilleurs détourages, rotations et mouvements de caméra, vidéos Higgsfield. Générateur : `python3 tools/construire-moi.py`
+(styles `tools/styles-moi.css`) → `index.html` ; `tools/construire.py` refait la version 1.
+
+- Dessins du début : 8 illustrations noir et blanc générées (ElevenLabs, gpt-image-2.5, 2 planches 2×2), découpées
+  en PNG transparents avec variantes rouge et or (`assets/picto/`).
+- Début : un métier par temps de la musique (temps n = 0,03 + 0,5445 n), rejet rouge sur le demi-temps, entrées/sorties
+  fouettées avec rotation, coup de caméra (zoom + rotation) sur chaque temps et demi-temps, puis tous les rejetés + croix,
+  l'actuaire en or sur le gros coup (4,39 s) avec rayons dorés.
+- L'utilisateur détouré avec contour doré au centre du groupe, gros plans visage et montre (« PRECISION »), Σ qui fonce.
+- Partie vidéo : 20 plans sur les temps et demi-temps ; 2 plans Higgsfield « cameo » (générations gratuites) où
+  l'utilisateur remplace l'acteur : devant le tableau d'équations et en retirant ses lunettes (détouré, contour doré).
+- Bruitages discrets (fouets, impacts, buzz de rejet) ; fin avec l'utilisateur, « ACTUARY », « They calculate the future. ».
+- Les médias avec le visage de l'utilisateur (`assets/img/moi*`, `assets/video/mx*`, `assets/cut/cx*`) ne sont pas commités.
