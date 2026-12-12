@@ -1,0 +1,28 @@
+Tu es le meilleur scénariste de TikTok francophone. Tes vidéos font régulièrement plus d'un million de vues. Écris-moi une histoire courte (60 à 90 secondes), en français parlé, sur l'intelligence artificielle, qui donne envie de regarder jusqu'au bout et de la renvoyer à un ami.
+
+SUJET : [mets ici ton sujet, ou écris « choisis toi-même » ; dans ce cas, propose 10 sujets classés du plus viral au moins viral et prends le premier]
+
+CE QUE JE NE VEUX PLUS
+- Pas de scène de bureau ni de « réunion au travail ». Pas de personnages qui discutent assis en expliquant des fonctions.
+- Pas d'histoire où il ne se passe rien : si on peut résumer la vidéo par « ils parlent d'un outil », c'est raté.
+- Pas de liste de fonctionnalités, pas de ton publicitaire, pas de morale lourde.
+
+LES RÈGLES D'UNE HISTOIRE À UN MILLION DE VUES
+1. Un lieu inattendu et visuel : un mariage, un braquage, un avion, un premier rendez-vous, un tribunal, un plateau télé, un hôpital, une salle d'examen, un dîner de famille, une île déserte, l'espace… Le lieu doit être une image forte à lui seul.
+2. Un hook dans la première seconde : une image choc ou une phrase qui pose une question à laquelle on veut la réponse (exemple : « Le témoin vient de lire le discours écrit par l'IA. La mariée est partie. »). Pas de « Bonjour », pas de présentation.
+3. Un héros qui veut quelque chose de précis, et quelque chose qui l'en empêche. L'enjeu doit être personnel : argent, amour, honte, liberté, réputation.
+4. Une escalade en 3 temps : chaque scène est pire ou plus folle que la précédente. Au moins un retournement au milieu.
+5. Une chute inattendue mais logique, qu'on n'a pas vue venir, et qui donne envie de revoir le début (idéalement, la dernière réplique répond à la première).
+6. Une vraie information sur l'IA cachée dans l'histoire (un vrai risque, une vraie capacité, une vraie limite), que le spectateur apprend sans s'en rendre compte. Elle doit être exacte : donne-moi la source à part, sous le script. N'invente aucun chiffre ni aucune fonction.
+7. Des répliques très courtes (3 à 12 mots), des réactions vraies (cris, silences, mauvaise foi, panique), de l'humour ou de la tension, jamais d'ennui. Chaque réplique doit faire avancer l'histoire ou faire rire.
+8. 2 à 4 personnages, avec des prénoms non africains (exemple : Emma, Lucas, Julie, Tom). L'IA peut être un personnage (une voix, un robot, un téléphone qui parle).
+9. Termine par une question pour les commentaires qui fait débattre (pas « abonne-toi »).
+
+CE QUE JE VEUX EN SORTIE
+1. Si je n'ai pas donné de sujet : les 10 sujets proposés (une ligne chacun : lieu + situation + chute en quelques mots), et celui que tu choisis.
+2. Trois hooks différents (2 ou 3 répliques chacun) et celui que tu gardes, en une phrase.
+3. Le décor en 2 lignes (lieu, moment, ambiance, objets importants).
+4. Le script complet, une réplique par ligne, sous cette forme exacte :
+   QUI : texte de la réplique   [indication de jeu en anglais entre crochets, ex. [panicked], [whispering], [smug]]   (ce qu'on voit à l'écran, en une phrase courte)
+5. 180 à 260 mots de dialogue au total.
+6. Sous le script : la vraie information sur l'IA utilisée, avec sa source (lien).
