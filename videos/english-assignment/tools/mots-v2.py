@@ -13,12 +13,13 @@ C[170] = "health."
 for i, (x, y) in FIX.items():
     W[i][0], W[i][1] = x, y
 S = json.load(open("work/v2/segments.json"))
+DV = json.load(open("work/v2/durees-video.json"))  # durée réelle (images) de chaque morceau
 def tm(t):
     acc = 0.0
-    for a, b in S:
+    for (a, b), dv in zip(S, DV):
         if t < a: return acc
-        if t <= b: return acc + t - a
-        acc += b - a
+        if t <= b: return acc + min(t - a, dv)
+        acc += dv
     return acc
 M = []
 for i, (a, b, w, p) in enumerate(W):

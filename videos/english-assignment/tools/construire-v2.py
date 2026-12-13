@@ -17,7 +17,7 @@ def r(x):
 
 import re, sys
 SANS_FOND = "--sans-fond" in sys.argv
-VIDEO = "assets/montage-v2.mp4"
+VIDEO = "assets/montage-v2s.mp4"
 MOTS = json.load(open(ICI / "work/v2/mots-montage.json"))
 W = MOTS
 # phrases : coupe à la ponctuation ou à 5 mots
