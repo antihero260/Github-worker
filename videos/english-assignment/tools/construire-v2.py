@@ -8,7 +8,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 DUREE = float(__import__("subprocess").check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(ICI/"assets/montage-v2.mp4")]).decode().strip()) - 0.05
-DUREE = round(DUREE, 2)
+DUREE = 151.0
 
 
 def r(x):
@@ -17,7 +17,7 @@ def r(x):
 
 import re, sys
 SANS_FOND = "--sans-fond" in sys.argv
-VIDEO = "assets/montage-v2s.mp4"
+VIDEO = "assets/montage-v2c.mp4"
 MOTS = json.load(open(ICI / "work/v2/mots-montage.json"))
 W = MOTS
 # phrases : coupe à la ponctuation ou à 5 mots
