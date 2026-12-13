@@ -18,6 +18,7 @@ def r(x):
 # sous-titres = script de l'utilisateur, mot pour mot ; temps pris sur la transcription (alignement difflib)
 import difflib, re, sys
 SANS_FOND = "--sans-fond" in sys.argv
+VIDEO = sys.argv[sys.argv.index("--video") + 1] if "--video" in sys.argv else "assets/montage.mp4"
 SCRIPT = """Hello, my name is Prince Koffi. I'm a Master 2 student in Actuarial Science at UFHB. Today, I will answer three questions.
 Question 1: Importance of English for your future career.
 English is very important for my career. In actuarial science, most books, articles and software are in English. I also want to study abroad one day, so I need a good English level. And today, almost all resources on the internet are in English. So English opens many doors for me.
@@ -59,7 +60,7 @@ if cur:
 
 H, J = [], []
 # vidéo
-H.append(f'<video id="vid" src="assets/montage.mp4" data-start="0" data-duration="{DUREE}" data-track-index="1" data-has-audio="true" data-volume="1" playsinline></video>')
+H.append(f'<video id="vid" src="{VIDEO}" data-start="0" data-duration="{DUREE}" data-track-index="1" data-has-audio="true" data-volume="1" playsinline></video>')
 H.append('<div class="degrade-haut"></div><div class="degrade-bas"></div>')
 
 # questions : (index du 1er mot, index du dernier mot lu, numéro, texte)
@@ -79,14 +80,23 @@ for k, (t0, t1, a, b) in enumerate(BANDEAUX):
     J.append(f'tl.fromTo("#bd{k}", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, {r(t0)});')
     J.append(f'tl.to("#bd{k}", {{ opacity: 0, y: -20, duration: 0.2 }}, {r(t1 - 0.2)});')
 
-# écran de titre pendant la lecture de chaque question
+# question en PLEIN ÉCRAN pendant qu'il la lit, puis on revient à la vidéo
+CACHE = []  # fenêtres où les sous-titres sont masqués
 for k, (a, b, num, txt) in enumerate(QUESTIONS):
-    t0, t1 = T(a) - 0.15, TE(b) + 0.3
-    H.append(f'<div class="ecran" id="ec{k}"><div class="ec-num">{num}</div><div class="ec-txt{" long" if len(txt) > 70 else ""}">{escape(txt)}</div></div>')
-    J.append(f'tl.fromTo("#ec{k}", {{ opacity: 0, scale: 0.85, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }}, {r(t0)});')
-    J.append(f'tl.to("#ec{k}", {{ opacity: 0, scale: 0.6, y: -520, duration: 0.35, ease: "power3.in" }}, {r(t1 - 0.35)});')
-    J.append(f'tl.fromTo("#vid", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.5, ease: "power2.out", immediateRender: false }}, {r(t0)});')
-    J.append(f'tl.to("#vid", {{ scale: 1, duration: 0.5, ease: "power2.inOut" }}, {r(t1)});')
+    t0 = T(a) - 0.2
+    t1 = max(TE(b) + 0.35, t0 + 4.2, t0 + 1.1 + 0.27 * len(txt.split()))
+    CACHE.append((t0, t1))
+    H.append(f'<div class="plein" id="pq{k}"><div class="pq-lum"></div><div class="pq-ligne"></div>'
+             f'<div class="pq-num" id="pqn{k}">{num}</div><div class="pq-barre" id="pqb{k}"></div>'
+             f'<div class="pq-txt{" long" if len(txt) > 70 else ""}" id="pqt{k}">{escape(txt)}</div></div>')
+    J.append(f'tl.fromTo("#pq{k}", {{ clipPath: "inset(0% 0% 100% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" }}, {r(t0)});')
+    J.append(f'tl.set("#pq{k}", {{ opacity: 1 }}, {r(t0)});')
+    J.append(f'tl.fromTo("#pqn{k}", {{ opacity: 0, y: 60, scale: 0.8 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }}, {r(t0 + 0.25)});')
+    J.append(f'tl.fromTo("#pqb{k}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "power2.out" }}, {r(t0 + 0.45)});')
+    J.append(f'tl.fromTo("#pqt{k}", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {r(t0 + 0.55)});')
+    J.append(f'tl.fromTo("#pq{k} .pq-lum", {{ x: -120, y: -60 }}, {{ x: 120, y: 60, duration: {r(t1 - t0)}, ease: "sine.inOut" }}, {r(t0)});')
+    J.append(f'tl.to("#pq{k}", {{ clipPath: "inset(100% 0% 0% 0%)", duration: 0.4, ease: "power3.inOut" }}, {r(t1 - 0.4)});')
+    J.append(f'tl.set("#pq{k}", {{ opacity: 0 }}, {r(t1)});')
 # carte conclusion
 t0 = T(240) - 0.1
 H.append('<div class="ecran petit" id="ecc"><div class="ec-num">CONCLUSION</div></div>')
@@ -98,9 +108,16 @@ for k, ph in enumerate(PHR):
     t0 = ph[0][0]
     t1 = PHR[k + 1][0][0] if k + 1 < len(PHR) else DUREE
     t1 = min(t1, ph[-1][1] + 1.2)
+    if any(c0 - 0.1 <= t0 and ph[-1][1] <= c1 + 0.3 for c0, c1 in CACHE):
+        continue
+    for c0, c1 in CACHE:
+        if t0 < c1 and t1 > c0:
+            t0, t1 = (max(t0, c1), t1) if t0 >= c0 else (t0, min(t1, c0))
+    if t1 - t0 < 0.15:
+        continue
     mots = "".join(f'<span class="w" id="w{k}_{j}">{escape(m[2])}</span> ' for j, m in enumerate(ph))
     H.append(f'<div class="st" id="st{k}"><div class="st-in">{mots.strip()}</div></div>')
-    J.append(f'tl.fromTo("#st{k}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.12 }}, {r(t0 - 0.05)});')
+    J.append(f'tl.fromTo("#st{k}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.12 }}, {r(max(0, t0 - 0.05))});')
     J.append(f'tl.set("#st{k}", {{ opacity: 0 }}, {r(t1 - 0.02)});')
     for j, m in enumerate(ph):
         J.append(f'tl.set("#w{k}_{j}", {{ color: "#FFD54A" }}, {r(m[0])}); tl.set("#w{k}_{j}", {{ color: "#FFFFFF" }}, {r(max(m[0] + 0.05, m[1]))});')

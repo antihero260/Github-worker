@@ -23,3 +23,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .ecran .ec-txt.long { font-size: 46px; }
 .sans-fond .st-in { background: none; box-shadow: none; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
   text-shadow: 0 4px 14px rgba(0,0,0,0.9), 0 0 4px #000; }
+/* question en plein écran */
+.plein { position: absolute; inset: 0; opacity: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 80px; text-align: center; background: linear-gradient(170deg, #16223A 0%, #0B1222 55%, #060A14 100%); }
+.pq-lum { position: absolute; left: 140px; top: 420px; width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(90,150,255,0.28), rgba(90,150,255,0) 65%); }
+.pq-ligne { position: absolute; inset: 60px; border: 2px solid rgba(125,184,255,0.35); border-radius: 36px; }
+.pq-num { position: relative; font-weight: 800; font-size: 120px; letter-spacing: 8px; color: #FFD54A; text-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+.pq-barre { position: relative; width: 260px; height: 10px; margin: 40px 0 46px; border-radius: 5px; background: #7DB8FF; }
+.pq-txt { position: relative; font-weight: 800; font-size: 82px; line-height: 1.18; color: #FFFFFF; }
+.pq-txt.long { font-size: 66px; }
