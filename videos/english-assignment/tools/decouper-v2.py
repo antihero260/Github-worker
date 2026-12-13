@@ -9,6 +9,10 @@ e = np.convolve(e, np.ones(5) / 5, mode="same")
 seuil = np.percentile(e, 15) + 9
 T0, T1 = 0.0, 198.0
 parle = e[int(T0 / PAS):int(T1 / PAS)] > seuil
+# reprises retirées (on garde la meilleure prise)
+REPRISES = [(36.6, 41.6), (46.3, 49.5), (116.75, 118.4), (146.05, 159.12), (174.55, 179.25)]
+for x, y in REPRISES:
+    parle[int((x - T0) / PAS):int((y - T0) / PAS)] = False
 sil, j = [], 0
 while j < len(parle):
     if not parle[j]:
@@ -33,7 +37,7 @@ for i, (x, y) in enumerate(segs):
     d = y - x; out = f"work/v2/m/{i:03d}.mkv"
     af = f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.3f}:d=0.02"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(x), "-i", "work/v2/src.mp4", "-t", f"{d:.3f}", "-vf", VF, "-af", af,
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1", out], check=True)
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "17", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1", out], check=True)
     L.append(f"file 'm/{i:03d}.mkv'")
 open("work/v2/liste.txt", "w").write("\n".join(L) + "\n")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "work/v2/liste.txt", "-c:v", "copy",
