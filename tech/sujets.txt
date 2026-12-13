@@ -1,0 +1,47 @@
+BANQUE DE SUJETS — « Astuces tech du quotidien » (problème → astuce). À vérifier sur la source officielle avant chaque vidéo.
+
+WHATSAPP
+1. « Quelqu'un lit peut-être ton WhatsApp en ce moment » → WhatsApp > Appareils connectés : voir et déconnecter les appareils inconnus.
+2. « On peut te voler ton WhatsApp avec un simple code SMS » → ne jamais donner le code à 6 chiffres ; activer la vérification en deux étapes (code PIN).
+3. « WhatsApp mange ton stockage » → Paramètres > Stockage et données > Gérer le stockage : supprimer les gros fichiers et les doublons.
+4. « WhatsApp mange ton forfait » → désactiver le téléchargement automatique des photos et vidéos.
+5. « Les inconnus voient ta photo de profil » → Confidentialité : photo, « vu à », statut réservés à tes contacts.
+
+TÉLÉPHONE
+6. « Ta batterie se vide toute seule » → Paramètres > Batterie : voir quelle appli consomme le plus et la limiter.
+7. « Ton téléphone est plein alors que tu n'as presque rien » → vider le cache des applis, les vidéos reçues, la corbeille des photos.
+8. « Note ce numéro avant qu'on te vole ton téléphone » → taper *#06# pour voir l'IMEI et le garder.
+9. « Si on te vole ton téléphone ce soir, tu fais quoi ? » → activer Localiser mon appareil (Google) / Localiser (iPhone) dès maintenant.
+10. « Des applis ont accès à ton micro » → Paramètres > Confidentialité > Gestionnaire des autorisations > Micro.
+
+INTERNET
+11. « Ton forfait fond sans que tu comprennes » → Paramètres > Réseau > Consommation des données : voir l'appli coupable, activer l'économiseur de données.
+12. « Ton Wi-Fi est lent ? » → redémarrer la box, la placer en hauteur et au centre, choisir le bon réseau (2,4 / 5 GHz).
+
+ARNAQUES ET SÉCURITÉ
+13. « Ce SMS de colis est une arnaque » → reconnaître les signes (lien bizarre, urgence, fautes), ne jamais cliquer.
+14. « Ton mot de passe a peut-être fuité » → vérifier son e-mail sur haveibeenpwned.com, changer le mot de passe.
+15. « Ton opérateur ne te demandera JAMAIS ça » → le code secret mobile money ne se donne à personne, même au « service client ».
+16. « Le même mot de passe partout ? » → gestionnaire de mots de passe intégré (Google / Apple) + double authentification.
+
+PHOTOS ET FICHIERS
+17. « Tu as supprimé une photo par erreur ? » → dossier « Supprimés récemment » / Corbeille de Google Photos (environ 30 jours).
+18. « Ton Gmail est plein » → taper larger:10M dans la recherche Gmail pour trouver les gros e-mails.
+19. « Tes photos disent où tu habites » → désactiver la localisation dans l'appareil photo.
+
+PC
+20. « Ton PC met 5 minutes à démarrer » → Gestionnaire des tâches > Démarrage : désactiver les applis inutiles.
+21. « Tu as fermé un onglet par erreur ? » → Ctrl + Maj + T.
+22. « Traduire un texte en photo » → Google Lens (appareil photo ou Google).
+
+L'IA AU QUOTIDIEN (12 déc. 2026 ; format : personnages + vraies vidéos)
+23. « Ta mère peut recevoir un appel avec TA voix » → voix clonées par IA ; astuce : un mot de code secret en famille.
+24. « L'IA t'a menti et tu n'as rien vu » → elle invente sources et chiffres ; astuce : exiger le lien de la source et cliquer dessus.
+25. « Ne colle jamais ça dans ChatGPT » → mots de passe, pièces d'identité, documents du travail ; désactiver l'utilisation des conversations pour l'entraînement.
+26. « Tu poses mal tes questions à l'IA » → la formule : qui elle est + ton contexte + ce que tu veux + la forme de la réponse (avant / après).
+27. « Cette photo est fausse » → indices + recherche inversée avec Google Lens pour retrouver l'origine.
+28. « Attention à la fausse appli ChatGPT » → vérifier l'éditeur dans le store avant d'installer ou de payer.
+29. « Les devoirs avec l'IA, sans tricher » → lui demander de t'expliquer et de te poser des questions au lieu de donner la réponse.
+30. « Une vidéo de 2 heures résumée en 30 secondes » → coller le lien YouTube dans une IA qui sait lire les vidéos.
+31. « Comprends n'importe quel courrier compliqué » → photo du document (infos perso cachées) + « explique simplement, quels pièges ? ».
+32. « Ton CV en 5 minutes, sans que ça sente l'IA » → tes vraies expériences + l'offre d'emploi + relire et enlever les phrases toutes faites.

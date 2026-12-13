@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-600.woff2") format("woff2"); font-weight: 400 600; }
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-800.woff2") format("woff2"); font-weight: 700 900; }
+@font-face { font-family: "JB Mono"; src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A1238; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+#c3d { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#calques { position: absolute; inset: 0; }
+/* sous-titres sobres, en haut, une réplique à la fois */
+.st { position: absolute; left: 90px; right: 90px; top: 300px; text-align: center; color: #FFFFFF; font-size: 44px; font-weight: 500;
+  line-height: 1.25; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); opacity: 0; }
+.st span { background: rgba(6, 9, 26, 0.78); padding: 6px 20px; border-radius: 16px; line-height: 1.55;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* cartes d'interface en verre sombre, liseré bleu lumineux */
+.carte { position: absolute; left: 130px; width: 820px; padding: 34px 40px; border-radius: 30px; color: #F2F5FF;
+  background: rgba(11, 15, 36, 0.9); border: 3px solid #4F7BFF; box-shadow: 0 0 34px rgba(79, 123, 255, 0.55), 0 30px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0; font-size: 40px; font-weight: 600; }
+.carte.sans-cadre { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); background: rgba(28, 32, 52, 0.92); }
+.carte .titre { font-size: 36px; font-weight: 800; color: #9DB4FF; margin-bottom: 18px; letter-spacing: 0.01em; }
+.carte .titre.gros { font-size: 58px; color: #FFFFFF; }
+.carte .ligne { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.carte .ligne:first-of-type { border-top: 0; }
+.carte .ligne i { margin-left: auto; font-style: normal; color: #2FD07A; font-weight: 800; }
+.carte .ligne.gris { color: #9AA3C2; }
+.carte .ligne.petit { font-size: 32px; color: #C8D2F5; }
+.carte .ligne.mono { font-family: "JB Mono", monospace; letter-spacing: 0.08em; }
+.carte .ligne.gros { font-size: 92px; justify-content: center; }
+.pastille { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #4F7BFF; color: #fff; font-weight: 800; }
+.pastille.rouge { background: #FF4D5E; }
+.notif { display: flex; gap: 26px; align-items: center; }
+.notif .ico { width: 92px; height: 92px; border-radius: 22px; background: #D97757; color: #fff; font-size: 60px; display: flex; align-items: center; justify-content: center; flex: none; }
+.notif .n1 { font-size: 36px; font-weight: 800; } .notif .n1 span { color: #9AA3C2; font-weight: 500; }
+.notif .n2 { font-size: 38px; font-weight: 500; margin-top: 6px; }
+.msg { font-size: 36px; font-weight: 500; background: rgba(255, 255, 255, 0.07); border-radius: 18px; padding: 20px 24px; margin-bottom: 10px; }
+.msg em { display: block; margin-top: 10px; font-style: normal; font-size: 28px; color: #FF8A95; }
+.bouton { margin-left: auto; display: inline-block; padding: 12px 30px; border-radius: 40px; background: #4F7BFF; color: #fff; font-size: 34px; font-weight: 800; }
+.bouton.gris { background: rgba(255, 255, 255, 0.12); color: #C8D2F5; margin-left: 0; }
+.boutons { display: flex; gap: 20px; justify-content: flex-end; margin-top: 14px; }
+.etat { margin-left: auto; padding: 6px 20px; border-radius: 30px; font-size: 30px; font-weight: 800; }
+.etat.off { background: rgba(255, 255, 255, 0.1); color: #9AA3C2; }
+.etat.on { background: #1F8F55; color: #fff; }
+.etat.att { display: inline-block; margin-top: 10px; margin-left: 0; background: #B8862A; color: #fff; }
+.puces { display: flex; gap: 16px; margin-bottom: 18px; }
+.puces b { padding: 12px 28px; border-radius: 40px; background: rgba(79, 123, 255, 0.22); border: 2px solid #4F7BFF; font-size: 36px; }
+.jauge { height: 22px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 12px; }
+.jauge i { display: block; height: 100%; background: linear-gradient(90deg, #4F7BFF, #D97757); transform-origin: 0 50%; }
+/* --- Claude vs GPT --- */
+.carte.vert { border-color: #10A37F; box-shadow: 0 0 34px rgba(16, 163, 127, 0.55), 0 30px 60px rgba(0, 0, 0, 0.5); }
+.carte.vert .titre { color: #6FF2CB; }
+.carte.orange { border-color: #D97757; box-shadow: 0 0 34px rgba(217, 119, 87, 0.6), 0 30px 60px rgba(0, 0, 0, 0.5); }
+.carte.orange .titre { color: #FFB599; }
+.carte .ligne b.non { margin-left: auto; color: #FF4D5E; font-weight: 900; }
+.carte .ligne.gros .ok { color: #2FD07A; }
+.chiffre { font-size: 96px; font-weight: 900; color: #FFFFFF; text-align: center; letter-spacing: -0.02em; line-height: 1.05; }
+.chiffre small { display: block; font-size: 36px; font-weight: 600; color: #9DB4FF; letter-spacing: 0; margin-top: 8px; }
+.tuiles { display: flex; gap: 22px; }
+.tuiles div { flex: 1; aspect-ratio: 1; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; color: #fff; gap: 10px; opacity: 0; }
+.tuiles div span { font-size: 86px; }
+.t1 { background: linear-gradient(135deg, #F59E0B, #EF4444); } .t2 { background: linear-gradient(135deg, #8B5CF6, #EC4899); } .t3 { background: linear-gradient(135deg, #10A37F, #0EA5E9); }
+.pub { display: inline-block; padding: 8px 26px; border-radius: 12px; background: #FFD23F; color: #1A1A1A; font-weight: 900; font-size: 40px; transform: rotate(-6deg); }
+.deux { display: flex; gap: 22px; }
+.deux > div { flex: 1; border-radius: 24px; padding: 26px 24px; background: rgba(255, 255, 255, 0.05); }
+.deux h3 { font-size: 44px; font-weight: 900; margin-bottom: 14px; }
+.deux .g h3 { color: #6FF2CB; } .deux .c h3 { color: #FFB599; }
+.deux .g { border: 3px solid #10A37F; } .deux .c { border: 3px solid #D97757; }
+.deux p { font-size: 36px; font-weight: 600; padding: 10px 0; opacity: 0; }
+.score { position: absolute; left: 50%; top: 1690px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px;
+  padding: 16px 34px; border-radius: 60px; background: rgba(6, 9, 26, 0.88); border: 2px solid rgba(255, 255, 255, 0.18);
+  color: #fff; font-size: 38px; font-weight: 900; opacity: 0; white-space: nowrap; }
+.score .nc { color: #FFB599; } .score .ng { color: #6FF2CB; }
+.score .v { font-size: 52px; min-width: 40px; text-align: center; display: inline-block; }
+.score .sep { color: #6B7394; }
+.badge { position: absolute; left: 50%; top: 1280px; transform: translateX(-50%) rotate(-4deg); padding: 18px 36px; border-radius: 18px;
+  background: #10A37F; color: #fff; font-size: 44px; font-weight: 900; opacity: 0; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+.badge small { display: block; font-size: 30px; font-weight: 700; opacity: 0.9; text-align: center; }
+.titre-haut { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #fff; font-size: 64px; font-weight: 900; opacity: 0;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+.titre-haut .c { color: #FFB599; } .titre-haut .g { color: #6FF2CB; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+/* --- 2 h de cours en 30 s : vraies vidéos dans la scène --- */
+.titre-haut, .st { z-index: 10; }
+.rafale { position: absolute; inset: 0; z-index: 5; background: #000; overflow: hidden; }
+.vp { position: absolute; inset: 0; opacity: 0; }
+.vp video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lecteur-raf { position: absolute; left: 90px; width: 900px; top: 984px; height: 76px; padding: 12px 30px 0; opacity: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0)); color: #fff; font-size: 26px; font-weight: 700;
+  display: flex; justify-content: space-between; font-family: "JB Mono", monospace; }
+.prog { position: absolute; left: 30px; right: 30px; bottom: 10px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); }
+.prog i { display: block; height: 100%; border-radius: 4px; background: #FF3B3B; transform-origin: 0 50%; transform: scaleX(0.05); }
+.ecran { position: absolute; left: 90px; width: 900px; border-radius: 30px; overflow: hidden; opacity: 0; background: #000;
+  border: 4px solid #4F7BFF; box-shadow: 0 0 40px rgba(79,123,255,0.55), 0 30px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; }
+.ecran-in { position: relative; flex: 1; overflow: hidden; }
+.ecran-titre { padding: 12px 26px; background: #161B33; color: #C8D2F5; font-size: 28px; font-weight: 700; font-family: "JB Mono", monospace; }
+.lecteur { position: relative; height: 70px; padding: 10px 26px 0; background: #0B0F20; color: #fff; font-size: 26px; font-weight: 700;
+  display: flex; justify-content: space-between; font-family: "JB Mono", monospace; }
+.tc { color: #FFB599; }
+.logo-gn { display: flex; align-items: center; gap: 28px; }
+.logo-gn .ico { width: 120px; height: 120px; border-radius: 30px; background: linear-gradient(135deg, #4285F4, #9B72CB 55%, #D96570);
+  display: flex; align-items: center; justify-content: center; font-size: 72px; flex: none; }
+.logo-gn b { display: block; font-size: 66px; font-weight: 900; color: #fff; line-height: 1.05; }
+.logo-gn small { display: block; font-size: 34px; color: #9DB4FF; margin-top: 8px; opacity: 0; }
+.yt { display: inline-flex; width: 64px; height: 44px; border-radius: 12px; background: #FF0000; color: #fff; font-size: 26px;
+  align-items: center; justify-content: center; }
+.carte .ligne, .carte .msg { opacity: 0; }
+.carte .ligne.point { gap: 22px; }
+.point .barre { display: block; height: 22px; border-radius: 11px; background: rgba(255,255,255,0.22); }
+.point .cite { margin-left: auto; font-style: normal; width: 52px; height: 52px; border-radius: 14px; background: #4F7BFF; color: #fff;
+  font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.cadenas { width: 170px; height: 170px; margin: 10px auto 14px; border-radius: 34px; background: rgba(217,119,87,0.2); border: 4px solid #D97757;
+  color: #FFB599; font-size: 120px; font-weight: 900; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.trans { position: absolute; left: 30px; right: 30px; bottom: 26px; padding: 22px 28px; border-radius: 22px; background: rgba(245,247,255,0.96);
+  color: #1A2040; font-size: 30px; opacity: 0; }
+.trans b { display: block; font-size: 28px; color: #4F7BFF; margin-bottom: 8px; }
+.trans p { padding: 4px 0; font-family: "JB Mono", monospace; font-size: 26px; }
+.tampon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-10deg); padding: 16px 40px; border: 8px solid #FF4D5E;
+  border-radius: 22px; color: #FF4D5E; background: rgba(0,0,0,0.55); font-size: 84px; font-weight: 900; opacity: 0; white-space: nowrap; }
+.retenir { font-size: 58px; font-weight: 900; line-height: 1.2; text-align: center; color: #fff; }
+.retenir span { display: inline-block; opacity: 0; }
+.retenir #rt2 { color: #FFB599; }
+.badge { z-index: 8; }
+.badge.rouge { background: #E5484D; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="82.35" data-width="1080" data-height="1920">
+<canvas id="c3d" width="1080" height="1920"></canvas>
+<div id="calques"><div class="st" id="st0"><span>Arrête de regarder des vidéos de deux heures pour réviser, Marc !</span></div><div class="st" id="st1"><span>J&#x27;ai un examen demain, et le cours dure deux heures !</span></div><div class="st" id="st2"><span>Tu t&#x27;es endormi à la quarantième minute.</span></div><div class="st" id="st3"><span>J&#x27;écoutais avec les yeux fermés !</span></div><div class="st" id="st4"><span>Moi, j&#x27;ai eu le résumé du même cours en trente secondes.</span></div><div class="st" id="st5"><span>Trente secondes ? Comment ?</span></div><div class="st" id="st6"><span>Gemini Notebook. L&#x27;outil de Google qu&#x27;on appelait NotebookLM.</span></div><div class="st" id="st7"><span>Attends… Claude qui conseille un outil de Google ?</span></div><div class="st" id="st8"><span>Je suis honnête, pas jaloux.</span></div><div class="st" id="st9"><span>Tu crées un notebook, tu ajoutes une source.</span></div><div class="st" id="st10"><span>Tu choisis YouTube et tu colles le lien du cours.</span></div><div class="st" id="st11"><span>Puis tu demandes : donne-moi les dix points clés pour l&#x27;examen.</span></div><div class="st" id="st12"><span>Et il me sort tout ?</span></div><div class="st" id="st13"><span>Tout. Et chaque point te montre d&#x27;où il vient.</span></div><div class="st" id="st14"><span>Parfait. Je ne regarde plus jamais un cours !</span></div><div class="st" id="st15"><span>Attends. Il y a un piège que personne ne te dit.</span></div><div class="st" id="st16"><span>Il ne regarde pas la vidéo. Il lit seulement la transcription.</span></div><div class="st" id="st17"><span>La transcription ?</span></div><div class="st" id="st18"><span>Ce qui est dit. Il faut une vidéo publique avec des sous-titres.</span></div><div class="st" id="st19"><span>Les sous-titres automatiques suffisent. Sans sous-titres, pas de résumé.</span></div><div class="st" id="st20"><span>Et ce que ton prof écrit au tableau sans le dire, il ne le voit pas.</span></div><div class="st" id="st21"><span>Mais mon prof ne parle jamais ! Il écrit tout au tableau !</span></div><div class="st" id="st22"><span>Alors toi, tu regardes la vidéo.</span></div><div class="st" id="st23"><span>Retiens ça : l&#x27;IA résume ce qui est dit, pas ce qui est montré.</span></div><div class="st" id="st24"><span>Bon… Réveillez-moi à la quarantième minute.</span></div><div class="st" id="st25"><span>Et toi, c&#x27;est quoi la vidéo la plus longue que tu as regardée pour réviser ?</span></div><div class="titre-haut" id="titre"><span class="c">2 h</span> de cours en <span class="g">30 s</span></div><div class="rafale" id="raf"><div class="vp" id="raf-0"><video id="raf-0-v" src="assets/video/horloge-noir.mp4" data-start="0.0" data-duration="0.95" data-track-index="41" muted playsinline></video></div><div class="vp" id="raf-1"><video id="raf-1-v" src="assets/video/amphi-prof.mp4" data-start="0.85" data-duration="0.66" data-track-index="42" muted playsinline></video></div><div class="vp" id="raf-2"><video id="raf-2-v" src="assets/video/cours-tableau.mp4" data-start="1.41" data-duration="0.62" data-track-index="43" muted playsinline></video></div><div class="vp" id="raf-3"><video id="raf-3-v" src="assets/video/sablier-noir.mp4" data-start="1.93" data-duration="0.3" data-track-index="44" muted playsinline></video></div><div class="vp" id="raf-4"><video id="raf-4-v" src="assets/video/dort-bureau.mp4" data-start="2.13" data-duration="0.58" data-track-index="45" muted playsinline></video></div><div class="vp" id="raf-5"><video id="raf-5-v" src="assets/video/etudiante-stress.mp4" data-start="2.61" data-duration="0.58" data-track-index="46" muted playsinline></video></div><div class="vp" id="raf-6"><video id="raf-6-v" src="assets/video/tombe-sommeil.mp4" data-start="3.09" data-duration="1.31" data-track-index="47" muted playsinline></video></div><div class="vp" id="raf-7"><video id="raf-7-v" src="assets/video/prof-equations.mp4" data-start="4.3" data-duration="1.42" data-track-index="48" muted playsinline></video></div><div class="vp" id="raf-8"><video id="raf-8-v" src="assets/video/insomnie-laptop.mp4" data-start="5.62" data-duration="0.75" data-track-index="49" muted playsinline></video></div><div class="vp" id="raf-9"><video id="raf-9-v" src="assets/video/dort-devoirs.mp4" data-start="6.27" data-duration="1.06" data-track-index="50" muted playsinline></video></div><div class="lecteur-raf" id="raf-bar"><span>▶ cours-complet.mp4</span><span class="tc" id="raf-tc">0:40:12 / 2:00:00</span><div class="prog"><i id="raf-prog"></i></div></div></div><div class="flash" id="flash"></div><div class="badge " id="b-duree" style="top: 1150px">⏱️ 2 heures<small>de vidéo à regarder</small></div><div class="ecran" id="e-dort" style="top: 470px; height: 560px"><div class="ecran-in"><div class="vp" id="e-dort-c-0"><video id="e-dort-c-0-v" src="assets/video/dort-bureau.mp4" data-start="6.92" data-duration="1.06" data-track-index="51" muted playsinline></video></div><div class="vp" id="e-dort-c-1"><video id="e-dort-c-1-v" src="assets/video/lit-laptop-dort.mp4" data-start="7.88" data-duration="1.56" data-track-index="52" muted playsinline></video></div><div class="vp" id="e-dort-c-2"><video id="e-dort-c-2-v" src="assets/video/tombe-sommeil.mp4" data-start="9.34" data-duration="2.31" data-track-index="53" muted playsinline></video></div></div><div class="lecteur"><span>▶ cours-complet.mp4</span><span class="tc">0:40:00 / 2:00:00</span><div class="prog"><i style="transform: scaleX(0.33)"></i></div></div></div><div class="badge " id="b-40" style="top: 1110px">😴 Endormi à la 40ᵉ minute</div><div class="carte " id="c-30" style="top: 470px"><div class="titre">📝 Résumé du même cours</div><div class="chiffre" id="c30">30 s<small>au lieu de 2 heures</small></div></div><div class="carte " id="c-gn" style="top: 470px"><div class="logo-gn"><span class="ico">📓</span><div><b>Gemini Notebook</b><small id="gn-ex">l'ancien NotebookLM · Google</small></div></div></div><div class="badge " id="b-honnete" style="top: 1160px">🧡 Honnête, pas jaloux</div><div class="carte " id="c-etapes" style="top: 440px"><div class="titre">📓 Gemini Notebook · en 4 gestes</div><div class="ligne" id="et1"><span class="pastille">1</span> ➕ Nouveau notebook</div><div class="ligne" id="et2"><span class="pastille">2</span> 📎 Ajouter une source</div><div class="ligne" id="et3"><span class="pastille">3</span> <span class="yt">▶</span> YouTube</div><div class="ligne" id="et4"><span class="pastille">4</span> 🔗 Coller le lien du cours</div><div class="msg" id="et5">« Donne-moi les 10 points clés pour l'examen »</div></div><div class="carte " id="c-res" style="top: 470px"><div class="titre">✨ 10 points clés</div><div class="ligne point" id="pt1"><span class="pastille">1</span><i class="barre" style="width: 420px"></i><em class="cite" id="ci1">1</em></div><div class="ligne point" id="pt2"><span class="pastille">2</span><i class="barre" style="width: 360px"></i><em class="cite" id="ci2">2</em></div><div class="ligne point" id="pt3"><span class="pastille">3</span><i class="barre" style="width: 470px"></i><em class="cite" id="ci3">3</em></div><div class="ligne point" id="pt4"><span class="pastille">4</span><i class="barre" style="width: 300px"></i><em class="cite" id="ci4">4</em></div><div class="ligne petit gris" id="pt5">… jusqu'au point 10</div></div><div class="ecran" id="e-joie" style="top: 520px; height: 520px"><div class="ecran-in"><div class="vp" id="e-joie-c-0"><video id="e-joie-c-0-v" src="assets/video/poings-joie.mp4" data-start="39.51" data-duration="1.85" data-track-index="54" muted playsinline></video></div><div class="vp" id="e-joie-c-1"><video id="e-joie-c-1-v" src="assets/video/homme-ordi-joie.mp4" data-start="41.26" data-duration="1.4" data-track-index="55" muted playsinline></video></div></div></div><div class="badge " id="b-plus" style="top: 1120px">Plus jamais de cours ?!</div><div class="carte orange" id="c-piege" style="top: 470px"><div class="titre" style="text-align:center">⚠️ Le piège</div><div class="cadenas" id="cad">?</div><div class="ligne petit" id="pg1" style="justify-content:center">que personne ne te dit</div></div><div class="ecran" id="e-trans" style="top: 470px; height: 560px"><div class="ecran-titre">🎓 cours-complet.mp4</div><div class="ecran-in"><div class="vp" id="e-trans-c-0"><video id="e-trans-c-0-v" src="assets/video/prof-equations.mp4" data-start="46.07" data-duration="2.14" data-track-index="56" muted playsinline></video></div><div class="vp" id="e-trans-c-1"><video id="e-trans-c-1-v" src="assets/video/cours-medecine.mp4" data-start="48.11" data-duration="3.37" data-track-index="57" muted playsinline></video></div><div class="trans" id="trans"><b>📄 Transcription</b><p>« … donc ici, on dérive les deux côtés… »</p><p>« … retenez bien cette formule… »</p><p>« … passons à l'exemple suivant… »</p></div></div></div><div class="badge rouge" id="b-regarde" style="top: 1110px">👁️ Il ne regarde pas</div><div class="badge " id="b-lit" style="top: 1110px">📄 Il lit ce qui est dit</div><div class="carte " id="c-cond" style="top: 470px"><div class="titre">✅ Pour que ça marche</div><div class="ligne" id="cd1">🌍 Vidéo publique <i>✓</i></div><div class="ligne" id="cd2">💬 Avec sous-titres <i>✓</i></div><div class="ligne petit" id="cd3">🤖 Les automatiques suffisent <i>✓</i></div><div class="ligne" id="cd4">🚫 Sans sous-titres <b class="non">pas de résumé</b></div></div><div class="ecran" id="e-tab" style="top: 470px; height: 560px"><div class="ecran-titre">🎓 cours-complet.mp4</div><div class="ecran-in"><div class="vp" id="e-tab-c-0"><video id="e-tab-c-0-v" src="assets/video/prof-formule.mp4" data-start="59.12" data-duration="1.93" data-track-index="58" data-media-start="2.5" muted playsinline></video></div><div class="vp" id="e-tab-c-1"><video id="e-tab-c-1-v" src="assets/video/craie-interro.mp4" data-start="60.95" data-duration="2.27" data-track-index="59" muted playsinline></video></div><div class="vp" id="e-tab-c-2"><video id="e-tab-c-2-v" src="assets/video/prof-chimie.mp4" data-start="63.12" data-duration="3.29" data-track-index="60" muted playsinline></video></div><div class="tampon" id="tamp">🙈 PAS VU</div></div></div><div class="badge rouge" id="b-muet" style="top: 1110px">Prof muet = résumé vide</div><div class="badge " id="b-regarde2" style="top: 1160px">👀 Là, tu regardes la vidéo</div><div class="carte orange" id="c-ret" style="top: 430px"><div class="titre" style="text-align:center">À RETENIR</div><div class="retenir"><span id="rt1">L'IA résume ce qui est dit,</span> <span id="rt2">pas ce qui est montré.</span></div></div><div class="badge " id="b-zzz" style="top: 1180px">💤 Zzz… réveil à 40:00</div><div class="carte sans-cadre" id="c-q" style="top: 1150px"><div class="titre gros" style="text-align:center;margin:0">Et toi, ta vidéo la plus longue pour réviser ? 💬</div></div></div>
+<audio id="musique" src="assets/music/digital-clouds.mp3" data-start="0" data-duration="82.35" data-volume="0.16" data-track-index="2"></audio><audio id="v00" src="assets/voix/l00.wav" data-start="0.3" data-duration="3.33" data-volume="1" data-track-index="3"></audio><audio id="v01" src="assets/voix/l01.wav" data-start="3.88" data-duration="2.8" data-volume="1" data-track-index="4"></audio><audio id="v02" src="assets/voix/l02.wav" data-start="6.92" data-duration="2.18" data-volume="1" data-track-index="3"></audio><audio id="v03" src="assets/voix/l03.wav" data-start="9.34" data-duration="1.66" data-volume="1" data-track-index="4"></audio><audio id="v04" src="assets/voix/l04.wav" data-start="11.24" data-duration="3.66" data-volume="1" data-track-index="3"></audio><audio id="v05" src="assets/voix/l05.wav" data-start="15.14" data-duration="1.52" data-volume="1" data-track-index="4"></audio><audio id="v06" src="assets/voix/l06.wav" data-start="16.9" data-duration="4.04" data-volume="1" data-track-index="3"></audio><audio id="v07" src="assets/voix/l07.wav" data-start="21.18" data-duration="2.5" data-volume="1" data-track-index="4"></audio><audio id="v08" src="assets/voix/l08.wav" data-start="23.92" data-duration="1.76" data-volume="1" data-track-index="3"></audio><audio id="v09" src="assets/voix/l09.wav" data-start="25.92" data-duration="2.48" data-volume="1" data-track-index="4"></audio><audio id="v10" src="assets/voix/l10.wav" data-start="28.65" data-duration="2.8" data-volume="1" data-track-index="3"></audio><audio id="v11" src="assets/voix/l11.wav" data-start="31.69" data-duration="3.16" data-volume="1" data-track-index="4"></audio><audio id="v12" src="assets/voix/l12.wav" data-start="35.09" data-duration="1.01" data-volume="1" data-track-index="3"></audio><audio id="v13" src="assets/voix/l13.wav" data-start="36.34" data-duration="2.93" data-volume="1" data-track-index="4"></audio><audio id="v14" src="assets/voix/l14.wav" data-start="39.51" data-duration="2.49" data-volume="1" data-track-index="3"></audio><audio id="v15" src="assets/voix/l15.wav" data-start="42.6" data-duration="3.23" data-volume="1" data-track-index="4"></audio><audio id="v16" src="assets/voix/l16.wav" data-start="46.07" data-duration="3.58" data-volume="1" data-track-index="3"></audio><audio id="v17" src="assets/voix/l17.wav" data-start="49.89" data-duration="0.94" data-volume="1" data-track-index="4"></audio><audio id="v18" src="assets/voix/l18.wav" data-start="51.07" data-duration="3.77" data-volume="1" data-track-index="3"></audio><audio id="v19" src="assets/voix/l19.wav" data-start="55.08" data-duration="3.8" data-volume="1" data-track-index="4"></audio><audio id="v20" src="assets/voix/l20.wav" data-start="59.12" data-duration="3.76" data-volume="1" data-track-index="3"></audio><audio id="v21" src="assets/voix/l21.wav" data-start="63.12" data-duration="2.64" data-volume="1" data-track-index="4"></audio><audio id="v22" src="assets/voix/l22.wav" data-start="66.0" data-duration="2.09" data-volume="1" data-track-index="3"></audio><audio id="v23" src="assets/voix/l23.wav" data-start="68.78" data-duration="3.94" data-volume="1" data-track-index="4"></audio><audio id="v24" src="assets/voix/l24.wav" data-start="73.26" data-duration="2.34" data-volume="1" data-track-index="3"></audio><audio id="v25" src="assets/voix/l25.wav" data-start="76.14" data-duration="3.57" data-volume="1" data-track-index="4"></audio><audio id="s000" src="assets/sfx/whoosh-cine.mp3" data-start="0" data-duration="1.38" data-volume="0.42" data-track-index="10"></audio><audio id="s001" src="assets/sfx/trailer-impact.mp3" data-start="0.02" data-duration="2.5" data-volume="0.45" data-track-index="11"></audio><audio id="s002" src="assets/sfx/tic-tac.mp3" data-start="0.05" data-duration="2.5" data-volume="0.3" data-track-index="12"></audio><audio id="s003" src="assets/sfx/fouet.mp3" data-start="0.85" data-duration="1.1" data-volume="0.3" data-track-index="13"></audio><audio id="s004" src="assets/sfx/swoosh-court.mp3" data-start="1.41" data-duration="1.28" data-volume="0.3" data-track-index="14"></audio><audio id="s005" src="assets/sfx/declencheur.mp3" data-start="1.93" data-duration="0.68" data-volume="0.3" data-track-index="15"></audio><audio id="s006" src="assets/sfx/souffle-air.mp3" data-start="2.08" data-duration="2.35" data-volume="0.16" data-track-index="16"></audio><audio id="s007" src="assets/sfx/glitch-court.mp3" data-start="2.13" data-duration="0.86" data-volume="0.3" data-track-index="17"></audio><audio id="s008" src="assets/sfx/zoom-air.mp3" data-start="2.56" data-duration="1.33" data-volume="0.36" data-track-index="18"></audio><audio id="s009" src="assets/sfx/whoosh-pop.mp3" data-start="2.61" data-duration="0.21" data-volume="0.3" data-track-index="19"></audio><audio id="s010" src="assets/sfx/balaie-rapide.mp3" data-start="3.09" data-duration="1.96" data-volume="0.3" data-track-index="20"></audio><audio id="s011" src="assets/sfx/souffle-air.mp3" data-start="3.83" data-duration="2.35" data-volume="0.16" data-track-index="21"></audio><audio id="s012" src="assets/sfx/sonnerie.mp3" data-start="4.2" data-duration="2.5" data-volume="0.22" data-track-index="10"></audio><audio id="s013" src="assets/sfx/fouet.mp3" data-start="4.3" data-duration="1.1" data-volume="0.3" data-track-index="11"></audio><audio id="s014" src="assets/sfx/swoosh-court.mp3" data-start="5.62" data-duration="1.28" data-volume="0.3" data-track-index="12"></audio><audio id="s015" src="assets/sfx/impact-basse.mp3" data-start="6.06" data-duration="1.15" data-volume="0.36" data-track-index="13"></audio><audio id="s016" src="assets/sfx/declencheur.mp3" data-start="6.27" data-duration="0.68" data-volume="0.3" data-track-index="14"></audio><audio id="s017" src="assets/sfx/interrupteur.mp3" data-start="6.87" data-duration="1.07" data-volume="0.36" data-track-index="15"></audio><audio id="s018" src="assets/sfx/souffle-air.mp3" data-start="6.87" data-duration="2.35" data-volume="0.16" data-track-index="16"></audio><audio id="s019" src="assets/sfx/fouet.mp3" data-start="7.88" data-duration="1.1" data-volume="0.3" data-track-index="17"></audio><audio id="s020" src="assets/sfx/glitch-mini.mp3" data-start="7.88" data-duration="1.75" data-volume="0.36" data-track-index="18"></audio><audio id="s021" src="assets/sfx/souffle-air.mp3" data-start="9.29" data-duration="2.35" data-volume="0.16" data-track-index="19"></audio><audio id="s022" src="assets/sfx/swoosh-court.mp3" data-start="9.34" data-duration="1.28" data-volume="0.3" data-track-index="20"></audio><audio id="s023" src="assets/sfx/surprise-cartoon.mp3" data-start="10.52" data-duration="2.5" data-volume="0.24" data-track-index="21"></audio><audio id="s024" src="assets/sfx/souffle-air.mp3" data-start="11.19" data-duration="2.35" data-volume="0.16" data-track-index="10"></audio><audio id="s025" src="assets/sfx/papier-glisse.mp3" data-start="11.24" data-duration="1.12" data-volume="0.3" data-track-index="11"></audio><audio id="s026" src="assets/sfx/compteur.mp3" data-start="13.69" data-duration="2.5" data-volume="0.32" data-track-index="12"></audio><audio id="s027" src="assets/sfx/souffle-air.mp3" data-start="15.09" data-duration="2.35" data-volume="0.16" data-track-index="13"></audio><audio id="s028" src="assets/sfx/swoosh-accent.mp3" data-start="16.26" data-duration="1.15" data-volume="0.25" data-track-index="14"></audio><audio id="s029" src="assets/sfx/souffle-air.mp3" data-start="16.85" data-duration="2.35" data-volume="0.16" data-track-index="15"></audio><audio id="s030" src="assets/sfx/revelation.mp3" data-start="16.89" data-duration="2.5" data-volume="0.3" data-track-index="16"></audio><audio id="s031" src="assets/sfx/tic.mp3" data-start="19.88" data-duration="0.89" data-volume="0.3" data-track-index="17"></audio><audio id="s032" src="assets/sfx/souffle-air.mp3" data-start="21.13" data-duration="2.35" data-volume="0.16" data-track-index="18"></audio><audio id="s033" src="assets/sfx/erreur-clic.mp3" data-start="23.34" data-duration="1.15" data-volume="0.24" data-track-index="19"></audio><audio id="s034" src="assets/sfx/souffle-air.mp3" data-start="23.87" data-duration="2.35" data-volume="0.16" data-track-index="20"></audio><audio id="s035" src="assets/sfx/pop-cartoon.mp3" data-start="24.22" data-duration="0.55" data-volume="0.36" data-track-index="21"></audio><audio id="s036" src="assets/sfx/notif-positive.mp3" data-start="25.82" data-duration="2.5" data-volume="0.3" data-track-index="10"></audio><audio id="s037" src="assets/sfx/souffle-air.mp3" data-start="25.87" data-duration="2.35" data-volume="0.16" data-track-index="11"></audio><audio id="s038" src="assets/sfx/clic-souris.mp3" data-start="26.11" data-duration="1.41" data-volume="0.3" data-track-index="12"></audio><audio id="s039" src="assets/sfx/clic-souris.mp3" data-start="27.27" data-duration="1.41" data-volume="0.3" data-track-index="13"></audio><audio id="s040" src="assets/sfx/souffle-air.mp3" data-start="28.6" data-duration="2.35" data-volume="0.16" data-track-index="14"></audio><audio id="s041" src="assets/sfx/bouton-tech.mp3" data-start="29.39" data-duration="0.91" data-volume="0.3" data-track-index="15"></audio><audio id="s042" src="assets/sfx/clic.mp3" data-start="30.11" data-duration="0.5" data-volume="0.3" data-track-index="16"></audio><audio id="s043" src="assets/sfx/souffle-air.mp3" data-start="31.64" data-duration="2.35" data-volume="0.16" data-track-index="17"></audio><audio id="s044" src="assets/sfx/notif-magique.mp3" data-start="32.84" data-duration="2.5" data-volume="0.3" data-track-index="18"></audio><audio id="s045" src="assets/sfx/touche.mp3" data-start="32.89" data-duration="0.31" data-volume="0.2" data-track-index="19"></audio><audio id="s046" src="assets/sfx/touche.mp3" data-start="33.06" data-duration="0.31" data-volume="0.2" data-track-index="20"></audio><audio id="s047" src="assets/sfx/touche.mp3" data-start="33.23" data-duration="0.31" data-volume="0.2" data-track-index="21"></audio><audio id="s048" src="assets/sfx/touche.mp3" data-start="33.4" data-duration="0.31" data-volume="0.2" data-track-index="10"></audio><audio id="s049" src="assets/sfx/touche.mp3" data-start="33.57" data-duration="0.31" data-volume="0.2" data-track-index="11"></audio><audio id="s050" src="assets/sfx/souffle-air.mp3" data-start="35.04" data-duration="2.35" data-volume="0.16" data-track-index="12"></audio><audio id="s051" src="assets/sfx/magie.mp3" data-start="35.57" data-duration="2.5" data-volume="0.3" data-track-index="13"></audio><audio id="s052" src="assets/sfx/pop-sec.mp3" data-start="35.87" data-duration="0.34" data-volume="0.24" data-track-index="14"></audio><audio id="s053" src="assets/sfx/souffle-air.mp3" data-start="36.29" data-duration="2.35" data-volume="0.16" data-track-index="15"></audio><audio id="s054" src="assets/sfx/pop-sec.mp3" data-start="36.39" data-duration="0.34" data-volume="0.24" data-track-index="16"></audio><audio id="s055" src="assets/sfx/pop-sec.mp3" data-start="37.05" data-duration="0.34" data-volume="0.24" data-track-index="17"></audio><audio id="s056" src="assets/sfx/pop-sec.mp3" data-start="37.49" data-duration="0.34" data-volume="0.24" data-track-index="18"></audio><audio id="s057" src="assets/sfx/tic.mp3" data-start="37.89" data-duration="0.89" data-volume="0.22" data-track-index="19"></audio><audio id="s058" src="assets/sfx/tic.mp3" data-start="38.23" data-duration="0.89" data-volume="0.22" data-track-index="20"></audio><audio id="s059" src="assets/sfx/tic.mp3" data-start="38.37" data-duration="0.89" data-volume="0.22" data-track-index="21"></audio><audio id="s060" src="assets/sfx/tic.mp3" data-start="38.58" data-duration="0.89" data-volume="0.22" data-track-index="10"></audio><audio id="s061" src="assets/sfx/jeu-victoire.mp3" data-start="39.46" data-duration="1.99" data-volume="0.36" data-track-index="11"></audio><audio id="s062" src="assets/sfx/souffle-air.mp3" data-start="39.46" data-duration="2.35" data-volume="0.16" data-track-index="12"></audio><audio id="s063" src="assets/sfx/fouet.mp3" data-start="41.26" data-duration="1.1" data-volume="0.3" data-track-index="13"></audio><audio id="s064" src="assets/sfx/riser-synth.mp3" data-start="42.2" data-duration="2.5" data-volume="0.3" data-track-index="14"></audio><audio id="s065" src="assets/sfx/souffle-air.mp3" data-start="42.55" data-duration="2.35" data-volume="0.16" data-track-index="15"></audio><audio id="s066" src="assets/sfx/coup-mystere.mp3" data-start="43.78" data-duration="2.5" data-volume="0.3" data-track-index="16"></audio><audio id="s067" src="assets/sfx/verrou.mp3" data-start="43.93" data-duration="1.65" data-volume="0.3" data-track-index="17"></audio><audio id="s068" src="assets/sfx/battement-mystere.mp3" data-start="44.69" data-duration="2.5" data-volume="0.3" data-track-index="18"></audio><audio id="s069" src="assets/sfx/deverrouille.mp3" data-start="46.02" data-duration="1.44" data-volume="0.36" data-track-index="19"></audio><audio id="s070" src="assets/sfx/souffle-air.mp3" data-start="46.02" data-duration="2.35" data-volume="0.16" data-track-index="20"></audio><audio id="s071" src="assets/sfx/buzz-faux.mp3" data-start="46.39" data-duration="1.78" data-volume="0.36" data-track-index="21"></audio><audio id="s072" src="assets/sfx/fouet.mp3" data-start="48.11" data-duration="1.1" data-volume="0.3" data-track-index="10"></audio><audio id="s073" src="assets/sfx/papier-glisse.mp3" data-start="48.79" data-duration="1.12" data-volume="0.32" data-track-index="11"></audio><audio id="s074" src="assets/sfx/revelation.mp3" data-start="48.79" data-duration="2.5" data-volume="0.36" data-track-index="12"></audio><audio id="s075" src="assets/sfx/souffle-air.mp3" data-start="49.84" data-duration="2.35" data-volume="0.16" data-track-index="13"></audio><audio id="s076" src="assets/sfx/swoosh-accent.mp3" data-start="50.13" data-duration="1.15" data-volume="0.22" data-track-index="14"></audio><audio id="s077" src="assets/sfx/papier-glisse.mp3" data-start="50.97" data-duration="1.12" data-volume="0.3" data-track-index="15"></audio><audio id="s078" src="assets/sfx/souffle-air.mp3" data-start="51.02" data-duration="2.35" data-volume="0.16" data-track-index="16"></audio><audio id="s079" src="assets/sfx/coche.mp3" data-start="53.1" data-duration="0.29" data-volume="0.3" data-track-index="17"></audio><audio id="s080" src="assets/sfx/coche.mp3" data-start="53.99" data-duration="0.29" data-volume="0.3" data-track-index="18"></audio><audio id="s081" src="assets/sfx/souffle-air.mp3" data-start="55.03" data-duration="2.35" data-volume="0.16" data-track-index="19"></audio><audio id="s082" src="assets/sfx/coche.mp3" data-start="55.7" data-duration="0.29" data-volume="0.3" data-track-index="20"></audio><audio id="s083" src="assets/sfx/erreur-clic.mp3" data-start="57.1" data-duration="1.15" data-volume="0.3" data-track-index="21"></audio><audio id="s084" src="assets/sfx/interrupteur.mp3" data-start="59.07" data-duration="1.07" data-volume="0.36" data-track-index="10"></audio><audio id="s085" src="assets/sfx/souffle-air.mp3" data-start="59.07" data-duration="2.35" data-volume="0.16" data-track-index="11"></audio><audio id="s086" src="assets/sfx/stylo.mp3" data-start="60.35" data-duration="1.52" data-volume="0.3" data-track-index="12"></audio><audio id="s087" src="assets/sfx/fouet.mp3" data-start="60.95" data-duration="1.1" data-volume="0.3" data-track-index="13"></audio><audio id="s088" src="assets/sfx/censure.mp3" data-start="61.88" data-duration="0.84" data-volume="0.3" data-track-index="14"></audio><audio id="s089" src="assets/sfx/souffle-air.mp3" data-start="63.07" data-duration="2.35" data-volume="0.16" data-track-index="15"></audio><audio id="s090" src="assets/sfx/swoosh-court.mp3" data-start="63.12" data-duration="1.28" data-volume="0.3" data-track-index="16"></audio><audio id="s091" src="assets/sfx/impact-basse.mp3" data-start="65.29" data-duration="1.15" data-volume="0.36" data-track-index="17"></audio><audio id="s092" src="assets/sfx/souffle-air.mp3" data-start="65.95" data-duration="2.35" data-volume="0.16" data-track-index="18"></audio><audio id="s093" src="assets/sfx/pop-sec.mp3" data-start="66.95" data-duration="0.34" data-volume="0.36" data-track-index="19"></audio><audio id="s094" src="assets/sfx/riser-tech.mp3" data-start="68.28" data-duration="2.5" data-volume="0.3" data-track-index="20"></audio><audio id="s095" src="assets/sfx/revelation.mp3" data-start="68.69" data-duration="2.5" data-volume="0.3" data-track-index="21"></audio><audio id="s096" src="assets/sfx/souffle-air.mp3" data-start="68.73" data-duration="2.35" data-volume="0.16" data-track-index="10"></audio><audio id="s097" src="assets/sfx/tic.mp3" data-start="69.72" data-duration="0.89" data-volume="0.3" data-track-index="11"></audio><audio id="s098" src="assets/sfx/souffle-air.mp3" data-start="69.92" data-duration="2.35" data-volume="0.16" data-track-index="12"></audio><audio id="s099" src="assets/sfx/impact-basse.mp3" data-start="71.68" data-duration="1.15" data-volume="0.32" data-track-index="13"></audio><audio id="s100" src="assets/sfx/souffle-air.mp3" data-start="73.21" data-duration="2.35" data-volume="0.16" data-track-index="14"></audio><audio id="s101" src="assets/sfx/swell-court.mp3" data-start="73.37" data-duration="2.5" data-volume="0.2" data-track-index="15"></audio><audio id="s102" src="assets/sfx/souffle-air.mp3" data-start="74.62" data-duration="2.35" data-volume="0.16" data-track-index="16"></audio><audio id="s103" src="assets/sfx/sonnerie.mp3" data-start="74.69" data-duration="2.5" data-volume="0.36" data-track-index="17"></audio><audio id="s104" src="assets/sfx/souffle-air.mp3" data-start="76.09" data-duration="2.35" data-volume="0.16" data-track-index="18"></audio><audio id="s105" src="assets/sfx/notif-magique.mp3" data-start="76.98" data-duration="2.5" data-volume="0.3" data-track-index="19"></audio>
+</div>
+<script type="module">
+import { creerMonde } from "./lib/monde.js";
+const m = creerMonde(document.getElementById("c3d"));
+const PLANS = [{"cible": "LEA", "centre": [-0.35, 1.3, -0.7], "c0": [4.6, -0.25, 1.9, 1.55], "c1": [3.4, -0.2, 1.8, 1.55], "fov": 40, "t0": 0.0, "t1": 2.13, "parle": "LEA", "gestes": {"MARC": "dort"}}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 2.13, "t1": 3.88, "parle": "LEA", "gestes": {"MARC": "dort"}}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 3.88, "t1": 6.92, "parle": "MARC", "gestes": {"MARC": "bras"}, "secousse": 1}, {"cible": "CLAUDE", "c0": [2.9, 0.0, 1.6, 1.55], "c1": [2.55, 0.09, 1.58, 1.55], "t0": 6.92, "t1": 9.34, "parle": "CLAUDE", "tape": 1}, {"cible": "MARC", "c0": [3.4, 0.35, 1.8, 1.95], "c1": [3.05, 0.28, 1.8, 1.95], "t0": 9.34, "t1": 11.24, "parle": "MARC", "gestes": {"MARC": "bras"}}, {"cible": "LEA", "c0": [2.4, -0.4, 1.85, 1.98], "c1": [2.15, -0.33, 1.85, 1.98], "t0": 11.24, "t1": 15.14, "parle": "LEA"}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 15.14, "t1": 16.9, "parle": "MARC"}, {"cible": "CLAUDE", "c0": [2.0, -0.35, 1.5, 1.45], "c1": [1.8, -0.27, 1.48, 1.45], "t0": 16.9, "t1": 21.18, "parle": "CLAUDE", "saut": 17.1}, {"cible": "CLAUDE", "centre": [1.75, 1.3, -0.8], "c0": [3.9, 0.2, 1.85, 1.6], "c1": [3.4, 0.12, 1.8, 1.6], "t0": 21.18, "t1": 23.92, "parle": "MARC", "gestes": {"MARC": "pointe"}}, {"cible": "CLAUDE", "c0": [2.0, -0.35, 1.5, 1.45], "c1": [1.8, -0.27, 1.48, 1.45], "t0": 23.92, "t1": 25.92, "parle": "CLAUDE"}, {"cible": "LEA", "c0": [3.3, -0.3, 1.75, 1.85], "c1": [2.95, -0.24, 1.75, 1.85], "t0": 25.92, "t1": 28.65, "parle": "LEA"}, {"cible": "LEA", "c0": [2.4, -0.4, 1.85, 1.98], "c1": [2.15, -0.33, 1.85, 1.98], "t0": 28.65, "t1": 31.69, "parle": "LEA", "gestes": {"LEA": "pointe"}}, {"cible": "CLAUDE", "c0": [2.9, 0.0, 1.6, 1.55], "c1": [2.55, 0.09, 1.58, 1.55], "t0": 31.69, "t1": 35.09, "parle": "CLAUDE", "tape": 1}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 35.09, "t1": 36.34, "parle": "MARC", "gestes": {"MARC": "bras"}}, {"cible": "LEA", "c0": [3.3, -0.3, 1.75, 1.85], "c1": [2.95, -0.24, 1.75, 1.85], "t0": 36.34, "t1": 39.51, "parle": "LEA"}, {"cible": "MARC", "c0": [3.4, 0.35, 1.8, 1.95], "c1": [3.05, 0.28, 1.8, 1.95], "t0": 39.51, "t1": 42.6, "parle": "MARC", "gestes": {"MARC": "bras"}}, {"cible": "CLAUDE", "c0": [2.0, -0.35, 1.5, 1.45], "c1": [1.8, -0.27, 1.48, 1.45], "t0": 42.6, "t1": 46.07, "parle": "CLAUDE", "secousse": 1}, {"cible": "CLAUDE", "c0": [2.9, 0.0, 1.6, 1.55], "c1": [2.55, 0.09, 1.58, 1.55], "t0": 46.07, "t1": 49.89, "parle": "CLAUDE"}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 49.89, "t1": 51.07, "parle": "MARC"}, {"cible": "LEA", "c0": [2.4, -0.4, 1.85, 1.98], "c1": [2.15, -0.33, 1.85, 1.98], "t0": 51.07, "t1": 55.08, "parle": "LEA"}, {"cible": "CLAUDE", "c0": [2.0, -0.35, 1.5, 1.45], "c1": [1.8, -0.27, 1.48, 1.45], "t0": 55.08, "t1": 59.12, "parle": "CLAUDE"}, {"cible": "CLAUDE", "c0": [2.9, 0.0, 1.6, 1.55], "c1": [2.55, 0.09, 1.58, 1.55], "t0": 59.12, "t1": 63.12, "parle": "CLAUDE"}, {"cible": "MARC", "c0": [2.5, -0.2, 1.95, 2.08], "c1": [2.25, -0.14, 1.95, 2.08], "t0": 63.12, "t1": 66.0, "parle": "MARC", "gestes": {"MARC": "bras"}, "secousse": 1}, {"cible": "LEA", "c0": [3.3, -0.3, 1.75, 1.85], "c1": [2.95, -0.24, 1.75, 1.85], "t0": 66.0, "t1": 68.78, "parle": "LEA", "gestes": {"LEA": "pointe"}}, {"cible": "CLAUDE", "centre": [0.7, 1.0, -0.8], "c0": [7.0, 0.0, 2.1, 1.45], "c1": [6.2, 0.07, 2.0, 1.45], "t0": 68.78, "t1": 69.97, "parle": "CLAUDE"}, {"cible": "CLAUDE", "c0": [2.0, -0.35, 1.5, 1.45], "c1": [1.8, -0.27, 1.48, 1.45], "t0": 69.97, "t1": 73.26, "parle": "CLAUDE"}, {"cible": "MARC", "c0": [3.4, 0.35, 1.8, 1.95], "c1": [3.05, 0.28, 1.8, 1.95], "t0": 73.26, "t1": 74.67, "parle": "MARC", "gestes": {"MARC": "dort"}}, {"cible": "CLAUDE", "centre": [0.7, 1.0, -0.8], "c0": [7.0, 0.0, 2.1, 1.45], "c1": [6.2, 0.07, 2.0, 1.45], "t0": 74.67, "t1": 76.14, "parle": "MARC", "gestes": {"MARC": "dort"}}, {"cible": "LEA", "c0": [2.4, -0.4, 1.85, 1.98], "c1": [2.15, -0.33, 1.85, 1.98], "t0": 76.14, "t1": 82.35, "parle": "LEA", "gestes": {"MARC": "dort"}}];
+function renderAt(t) { const p = PLANS.find((q) => t >= q.t0 && t < q.t1) || PLANS[PLANS.length - 1]; m.rendu(t, p); }
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__renderAt = renderAt;
+renderAt(0);
+</script>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#st0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.3);
+tl.to("#st0", { opacity: 0, duration: 0.12 }, 3.78);
+tl.fromTo("#st1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 3.88);
+tl.to("#st1", { opacity: 0, duration: 0.12 }, 6.83);
+tl.fromTo("#st2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 6.92);
+tl.to("#st2", { opacity: 0, duration: 0.12 }, 9.25);
+tl.fromTo("#st3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 9.34);
+tl.to("#st3", { opacity: 0, duration: 0.12 }, 11.15);
+tl.fromTo("#st4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 11.24);
+tl.to("#st4", { opacity: 0, duration: 0.12 }, 15.05);
+tl.fromTo("#st5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 15.14);
+tl.to("#st5", { opacity: 0, duration: 0.12 }, 16.81);
+tl.fromTo("#st6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 16.9);
+tl.to("#st6", { opacity: 0, duration: 0.12 }, 21.08);
+tl.fromTo("#st7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 21.18);
+tl.to("#st7", { opacity: 0, duration: 0.12 }, 23.83);
+tl.fromTo("#st8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 23.92);
+tl.to("#st8", { opacity: 0, duration: 0.12 }, 25.83);
+tl.fromTo("#st9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 25.92);
+tl.to("#st9", { opacity: 0, duration: 0.12 }, 28.56);
+tl.fromTo("#st10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 28.65);
+tl.to("#st10", { opacity: 0, duration: 0.12 }, 31.6);
+tl.fromTo("#st11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 31.69);
+tl.to("#st11", { opacity: 0, duration: 0.12 }, 35.0);
+tl.fromTo("#st12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 35.09);
+tl.to("#st12", { opacity: 0, duration: 0.12 }, 36.25);
+tl.fromTo("#st13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 36.34);
+tl.to("#st13", { opacity: 0, duration: 0.12 }, 39.42);
+tl.fromTo("#st14", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 39.51);
+tl.to("#st14", { opacity: 0, duration: 0.12 }, 42.16);
+tl.fromTo("#st15", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 42.6);
+tl.to("#st15", { opacity: 0, duration: 0.12 }, 45.98);
+tl.fromTo("#st16", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 46.07);
+tl.to("#st16", { opacity: 0, duration: 0.12 }, 49.8);
+tl.fromTo("#st17", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 49.89);
+tl.to("#st17", { opacity: 0, duration: 0.12 }, 50.98);
+tl.fromTo("#st18", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 51.07);
+tl.to("#st18", { opacity: 0, duration: 0.12 }, 54.99);
+tl.fromTo("#st19", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 55.08);
+tl.to("#st19", { opacity: 0, duration: 0.12 }, 59.03);
+tl.fromTo("#st20", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 59.12);
+tl.to("#st20", { opacity: 0, duration: 0.12 }, 63.03);
+tl.fromTo("#st21", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 63.12);
+tl.to("#st21", { opacity: 0, duration: 0.12 }, 65.92);
+tl.fromTo("#st22", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 66.0);
+tl.to("#st22", { opacity: 0, duration: 0.12 }, 68.25);
+tl.fromTo("#st23", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 68.78);
+tl.to("#st23", { opacity: 0, duration: 0.12 }, 72.87);
+tl.fromTo("#st24", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 73.26);
+tl.to("#st24", { opacity: 0, duration: 0.12 }, 75.76);
+tl.fromTo("#st25", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 76.14);
+tl.to("#st25", { opacity: 0, duration: 0.12 }, 79.86);
+tl.fromTo("#titre", { opacity: 1, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
+tl.to("#titre", { opacity: 0, duration: 0.3 }, 16.9);
+tl.set("#raf-0", { opacity: 1 }, 0.0);
+tl.fromTo("#raf-0", { scale: 1.16 }, { scale: 1.02, duration: 0.85, ease: "power2.out", immediateRender: false }, 0.0);
+tl.set("#raf-0", { opacity: 0 }, 0.87);
+tl.set("#raf-1", { opacity: 1 }, 0.85);
+tl.fromTo("#raf-1", { scale: 1.16 }, { scale: 1.02, duration: 0.56, ease: "power2.out", immediateRender: false }, 0.85);
+tl.set("#raf-1", { opacity: 0 }, 1.43);
+tl.set("#raf-2", { opacity: 1 }, 1.41);
+tl.fromTo("#raf-2", { scale: 1.16 }, { scale: 1.02, duration: 0.52, ease: "power2.out", immediateRender: false }, 1.41);
+tl.set("#raf-2", { opacity: 0 }, 1.95);
+tl.set("#raf-3", { opacity: 1 }, 1.93);
+tl.fromTo("#raf-3", { scale: 1.16 }, { scale: 1.02, duration: 0.2, ease: "power2.out", immediateRender: false }, 1.93);
+tl.set("#raf-3", { opacity: 0 }, 2.15);
+tl.set("#raf-4", { opacity: 1 }, 2.13);
+tl.fromTo("#raf-4", { scale: 1.16 }, { scale: 1.02, duration: 0.48, ease: "power2.out", immediateRender: false }, 2.13);
+tl.set("#raf-4", { opacity: 0 }, 2.63);
+tl.set("#raf-5", { opacity: 1 }, 2.61);
+tl.fromTo("#raf-5", { scale: 1.16 }, { scale: 1.02, duration: 0.48, ease: "power2.out", immediateRender: false }, 2.61);
+tl.set("#raf-5", { opacity: 0 }, 3.11);
+tl.set("#raf-6", { opacity: 1 }, 3.09);
+tl.fromTo("#raf-6", { scale: 1.16 }, { scale: 1.02, duration: 1.21, ease: "power2.out", immediateRender: false }, 3.09);
+tl.set("#raf-6", { opacity: 0 }, 4.32);
+tl.set("#raf-7", { opacity: 1 }, 4.3);
+tl.fromTo("#raf-7", { scale: 1.16 }, { scale: 1.02, duration: 1.32, ease: "power2.out", immediateRender: false }, 4.3);
+tl.set("#raf-7", { opacity: 0 }, 5.64);
+tl.set("#raf-8", { opacity: 1 }, 5.62);
+tl.fromTo("#raf-8", { scale: 1.16 }, { scale: 1.02, duration: 0.65, ease: "power2.out", immediateRender: false }, 5.62);
+tl.set("#raf-8", { opacity: 0 }, 6.29);
+tl.set("#raf-9", { opacity: 1 }, 6.27);
+tl.fromTo("#raf-9", { scale: 1.16 }, { scale: 1.02, duration: 0.96, ease: "power2.out", immediateRender: false }, 6.27);
+tl.set("#raf-9", { opacity: 0 }, 7.24);
+tl.fromTo("#raf", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: "inset(470px 90px 860px 90px round 30px)", duration: 0.45, ease: "power3.inOut", immediateRender: false }, 2.56);
+tl.fromTo("#raf-bar", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.91);
+tl.fromTo("#raf-prog", { scaleX: 0.05 }, { scaleX: 0.34, duration: 4.37, ease: "none" }, 2.56);
+tl.to("#raf", { opacity: 0, scale: 0.92, duration: 0.25 }, 6.92);
+tl.fromTo("#flash", { opacity: 0.0 }, { opacity: 0.5, duration: 0.05 }, 0.02);
+tl.to("#flash", { opacity: 0, duration: 0.3 }, 0.07);
+tl.fromTo("#b-duree", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.06);
+tl.to("#b-duree", { opacity: 0, duration: 0.2 }, 6.92);
+tl.set("#e-dort-c-0", { opacity: 1 }, 6.92);
+tl.fromTo("#e-dort-c-0", { scale: 1.16 }, { scale: 1.02, duration: 0.96, ease: "power2.out", immediateRender: false }, 6.92);
+tl.set("#e-dort-c-0", { opacity: 0 }, 7.9);
+tl.set("#e-dort-c-1", { opacity: 1 }, 7.88);
+tl.fromTo("#e-dort-c-1", { scale: 1.16 }, { scale: 1.02, duration: 1.46, ease: "power2.out", immediateRender: false }, 7.88);
+tl.set("#e-dort-c-1", { opacity: 0 }, 9.36);
+tl.set("#e-dort-c-2", { opacity: 1 }, 9.34);
+tl.fromTo("#e-dort-c-2", { scale: 1.16 }, { scale: 1.02, duration: 2.21, ease: "power2.out", immediateRender: false }, 9.34);
+tl.set("#e-dort-c-2", { opacity: 0 }, 11.57);
+tl.fromTo("#e-dort", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 6.87);
+tl.to("#e-dort", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 11.25);
+tl.fromTo("#b-40", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.88);
+tl.to("#b-40", { opacity: 0, duration: 0.2 }, 11.25);
+tl.fromTo("#c-30", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 11.24);
+tl.to("#c-30", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 16.91);
+tl.fromTo("#c30", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 13.69);
+tl.fromTo("#c-gn", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 16.89);
+tl.to("#c-gn", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 25.93);
+tl.fromTo("#gn-ex", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 19.88);
+tl.fromTo("#b-honnete", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 24.22);
+tl.to("#b-honnete", { opacity: 0, duration: 0.2 }, 25.93);
+tl.fromTo("#c-etapes", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 25.82);
+tl.to("#c-etapes", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 35.1);
+tl.fromTo("#et1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 26.11);
+tl.fromTo("#et2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 27.27);
+tl.fromTo("#et3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 29.39);
+tl.fromTo("#et4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 30.11);
+tl.fromTo("#et5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 32.84);
+tl.fromTo("#c-res", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 35.57);
+tl.to("#c-res", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 39.52);
+tl.fromTo("#pt1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 35.87);
+tl.fromTo("#pt2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 36.39);
+tl.fromTo("#pt3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 37.05);
+tl.fromTo("#pt4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 37.49);
+tl.fromTo("#pt5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 37.89);
+tl.fromTo("#ci1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 37.89);
+tl.fromTo("#ci2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 38.23);
+tl.fromTo("#ci3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 38.37);
+tl.fromTo("#ci4", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 38.58);
+tl.set("#e-joie-c-0", { opacity: 1 }, 39.51);
+tl.fromTo("#e-joie-c-0", { scale: 1.16 }, { scale: 1.02, duration: 1.75, ease: "power2.out", immediateRender: false }, 39.51);
+tl.set("#e-joie-c-0", { opacity: 0 }, 41.28);
+tl.set("#e-joie-c-1", { opacity: 1 }, 41.26);
+tl.fromTo("#e-joie-c-1", { scale: 1.16 }, { scale: 1.02, duration: 1.3, ease: "power2.out", immediateRender: false }, 41.26);
+tl.set("#e-joie-c-1", { opacity: 0 }, 42.58);
+tl.fromTo("#e-joie", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 39.46);
+tl.to("#e-joie", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 42.26);
+tl.fromTo("#b-plus", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 41.26);
+tl.to("#b-plus", { opacity: 0, duration: 0.2 }, 42.26);
+tl.fromTo("#c-piege", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 43.78);
+tl.to("#c-piege", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 46.08);
+tl.fromTo("#cad", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 43.93);
+tl.fromTo("#pg1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 44.69);
+tl.set("#e-trans-c-0", { opacity: 1 }, 46.07);
+tl.fromTo("#e-trans-c-0", { scale: 1.16 }, { scale: 1.02, duration: 2.04, ease: "power2.out", immediateRender: false }, 46.07);
+tl.set("#e-trans-c-0", { opacity: 0 }, 48.13);
+tl.set("#e-trans-c-1", { opacity: 1 }, 48.11);
+tl.fromTo("#e-trans-c-1", { scale: 1.16 }, { scale: 1.02, duration: 3.27, ease: "power2.out", immediateRender: false }, 48.11);
+tl.set("#e-trans-c-1", { opacity: 0 }, 51.4);
+tl.fromTo("#e-trans", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 46.02);
+tl.to("#e-trans", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 51.08);
+tl.fromTo("#b-regarde", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 46.39);
+tl.to("#b-regarde", { opacity: 0, duration: 0.2 }, 48.06);
+tl.fromTo("#trans", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 48.79);
+tl.fromTo("#b-lit", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 48.79);
+tl.to("#b-lit", { opacity: 0, duration: 0.2 }, 51.08);
+tl.fromTo("#c-cond", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 50.97);
+tl.to("#c-cond", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 59.13);
+tl.fromTo("#cd1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 53.1);
+tl.fromTo("#cd2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 53.99);
+tl.fromTo("#cd3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 55.7);
+tl.fromTo("#cd4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 57.1);
+tl.set("#e-tab-c-0", { opacity: 1 }, 59.12);
+tl.fromTo("#e-tab-c-0", { scale: 1.16 }, { scale: 1.02, duration: 1.83, ease: "power2.out", immediateRender: false }, 59.12);
+tl.set("#e-tab-c-0", { opacity: 0 }, 60.97);
+tl.set("#e-tab-c-1", { opacity: 1 }, 60.95);
+tl.fromTo("#e-tab-c-1", { scale: 1.16 }, { scale: 1.02, duration: 2.17, ease: "power2.out", immediateRender: false }, 60.95);
+tl.set("#e-tab-c-1", { opacity: 0 }, 63.15);
+tl.set("#e-tab-c-2", { opacity: 1 }, 63.12);
+tl.fromTo("#e-tab-c-2", { scale: 1.16 }, { scale: 1.02, duration: 3.19, ease: "power2.out", immediateRender: false }, 63.12);
+tl.set("#e-tab-c-2", { opacity: 0 }, 66.33);
+tl.fromTo("#e-tab", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 59.07);
+tl.to("#e-tab", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 66.02);
+tl.fromTo("#tamp", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 61.88);
+tl.fromTo("#b-muet", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 65.29);
+tl.to("#b-muet", { opacity: 0, duration: 0.2 }, 66.02);
+tl.fromTo("#b-regarde2", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 66.95);
+tl.to("#b-regarde2", { opacity: 0, duration: 0.2 }, 68.34);
+tl.fromTo("#c-ret", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 68.69);
+tl.to("#c-ret", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 83.35);
+tl.fromTo("#rt1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 69.72);
+tl.fromTo("#rt2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 71.68);
+tl.fromTo("#b-zzz", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 74.69);
+tl.to("#b-zzz", { opacity: 0, duration: 0.2 }, 76.44);
+tl.fromTo("#c-q", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 76.98);
+tl.to("#c-q", { opacity: 0, y: -20, scale: 0.97, duration: 0.25, ease: "power2.in" }, 83.35);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>

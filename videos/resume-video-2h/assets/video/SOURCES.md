@@ -1,0 +1,31 @@
+# Sources des vraies vidéos
+
+- Nouvelles (12 déc. 2026) : Mixkit (licence Mixkit, gratuite, sans crédit obligatoire), adresse
+  `https://assets.mixkit.co/videos/<n>/<n>-1080.mp4` (ou -720), coupées à 7 s, sans son, 1080 px de haut.
+- `horloge-noir.mp4` : Mixkit n° 28897
+- `sablier-noir.mp4` : Mixkit n° 28901
+- `dort-bureau.mp4` : Mixkit n° 24055
+- `dort-devoirs.mp4` : Mixkit n° 21562
+- `etudiante-stress.mp4` : Mixkit n° 8926
+- `etudiant-frustre.mp4` : Mixkit n° 28321
+- `etudiante-nuit-biblio.mp4` : Mixkit n° 9011
+- `amphi-prof.mp4` : Mixkit n° 48165
+- `tombe-sommeil.mp4` : Mixkit n° 48610
+- `examen-copie.mp4` : Mixkit n° 20235
+- `reveil-table.mp4` : Mixkit n° 28902
+- `lit-laptop-dort.mp4` : Mixkit n° 51386
+- `insomnie-laptop.mp4` : Mixkit n° 51406
+- `cours-tableau.mp4` : Mixkit n° 16184
+- `cours-medecine.mp4` : Mixkit n° 27729
+- `prof-formule.mp4` : Mixkit n° 9437
+- `prof-equations.mp4` : Mixkit n° 4623
+- `prof-chimie.mp4` : Mixkit n° 23537
+- `craie-interro.mp4` : Mixkit n° 45710
+- `etudiant-nuit.mp4` : Mixkit n° 50133
+- `etudiants-resultats.mp4` : Mixkit n° 6385
+- `etudiants-apres-exam.mp4` : Mixkit n° 6261
+- `etudiant-sourit-laptop.mp4` : Mixkit n° 8858
+- `etudiant-ecrit-joie.mp4` : Mixkit n° 4793
+- `revise-biblio.mp4` : Mixkit n° 9094
+- `examen-reponse.mp4` : Mixkit n° 20468
+- Les autres : reprises des projets précédents (Mixkit, même licence).

@@ -1,0 +1,92 @@
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-600.woff2") format("woff2"); font-weight: 400 600; }
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-800.woff2") format("woff2"); font-weight: 700 900; }
+@font-face { font-family: "JB Mono"; src: url("assets/fonts/JetBrainsMono-500.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A1238; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+#c3d { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#calques { position: absolute; inset: 0; }
+/* sous-titres sobres, en haut, une réplique à la fois */
+.st { position: absolute; left: 90px; right: 90px; top: 300px; text-align: center; color: #FFFFFF; font-size: 44px; font-weight: 500;
+  line-height: 1.25; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); opacity: 0; }
+.st span { background: rgba(6, 9, 26, 0.78); padding: 6px 20px; border-radius: 16px; line-height: 1.55;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* cartes d'interface en verre sombre, liseré bleu lumineux */
+.carte { position: absolute; left: 130px; width: 820px; padding: 34px 40px; border-radius: 30px; color: #F2F5FF;
+  background: rgba(11, 15, 36, 0.9); border: 3px solid #4F7BFF; box-shadow: 0 0 34px rgba(79, 123, 255, 0.55), 0 30px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0; font-size: 40px; font-weight: 600; }
+.carte.sans-cadre { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); background: rgba(28, 32, 52, 0.92); }
+.carte .titre { font-size: 36px; font-weight: 800; color: #9DB4FF; margin-bottom: 18px; letter-spacing: 0.01em; }
+.carte .titre.gros { font-size: 58px; color: #FFFFFF; }
+.carte .ligne { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.carte .ligne:first-of-type { border-top: 0; }
+.carte .ligne i { margin-left: auto; font-style: normal; color: #2FD07A; font-weight: 800; }
+.carte .ligne.gris { color: #9AA3C2; }
+.carte .ligne.petit { font-size: 32px; color: #C8D2F5; }
+.carte .ligne.mono { font-family: "JB Mono", monospace; letter-spacing: 0.08em; }
+.carte .ligne.gros { font-size: 92px; justify-content: center; }
+.pastille { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #4F7BFF; color: #fff; font-weight: 800; }
+.pastille.rouge { background: #FF4D5E; }
+.notif { display: flex; gap: 26px; align-items: center; }
+.notif .ico { width: 92px; height: 92px; border-radius: 22px; background: #D97757; color: #fff; font-size: 60px; display: flex; align-items: center; justify-content: center; flex: none; }
+.notif .n1 { font-size: 36px; font-weight: 800; } .notif .n1 span { color: #9AA3C2; font-weight: 500; }
+.notif .n2 { font-size: 38px; font-weight: 500; margin-top: 6px; }
+.msg { font-size: 36px; font-weight: 500; background: rgba(255, 255, 255, 0.07); border-radius: 18px; padding: 20px 24px; margin-bottom: 10px; }
+.msg em { display: block; margin-top: 10px; font-style: normal; font-size: 28px; color: #FF8A95; }
+.bouton { margin-left: auto; display: inline-block; padding: 12px 30px; border-radius: 40px; background: #4F7BFF; color: #fff; font-size: 34px; font-weight: 800; }
+.bouton.gris { background: rgba(255, 255, 255, 0.12); color: #C8D2F5; margin-left: 0; }
+.boutons { display: flex; gap: 20px; justify-content: flex-end; margin-top: 14px; }
+.etat { margin-left: auto; padding: 6px 20px; border-radius: 30px; font-size: 30px; font-weight: 800; }
+.etat.off { background: rgba(255, 255, 255, 0.1); color: #9AA3C2; }
+.etat.on { background: #1F8F55; color: #fff; }
+.etat.att { display: inline-block; margin-top: 10px; margin-left: 0; background: #B8862A; color: #fff; }
+.puces { display: flex; gap: 16px; margin-bottom: 18px; }
+.puces b { padding: 12px 28px; border-radius: 40px; background: rgba(79, 123, 255, 0.22); border: 2px solid #4F7BFF; font-size: 36px; }
+.jauge { height: 22px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 12px; }
+.jauge i { display: block; height: 100%; background: linear-gradient(90deg, #4F7BFF, #D97757); transform-origin: 0 50%; }
+/* --- Claude vs GPT --- */
+.carte.vert { border-color: #10A37F; box-shadow: 0 0 34px rgba(16, 163, 127, 0.55), 0 30px 60px rgba(0, 0, 0, 0.5); }
+.carte.vert .titre { color: #6FF2CB; }
+.carte.orange { border-color: #D97757; box-shadow: 0 0 34px rgba(217, 119, 87, 0.6), 0 30px 60px rgba(0, 0, 0, 0.5); }
+.carte.orange .titre { color: #FFB599; }
+.carte .ligne b.non { margin-left: auto; color: #FF4D5E; font-weight: 900; }
+.carte .ligne.gros .ok { color: #2FD07A; }
+.chiffre { font-size: 96px; font-weight: 900; color: #FFFFFF; text-align: center; letter-spacing: -0.02em; line-height: 1.05; }
+.chiffre small { display: block; font-size: 36px; font-weight: 600; color: #9DB4FF; letter-spacing: 0; margin-top: 8px; }
+.tuiles { display: flex; gap: 22px; }
+.tuiles div { flex: 1; aspect-ratio: 1; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; color: #fff; gap: 10px; opacity: 0; }
+.tuiles div span { font-size: 86px; }
+.t1 { background: linear-gradient(135deg, #F59E0B, #EF4444); } .t2 { background: linear-gradient(135deg, #8B5CF6, #EC4899); } .t3 { background: linear-gradient(135deg, #10A37F, #0EA5E9); }
+.pub { display: inline-block; padding: 8px 26px; border-radius: 12px; background: #FFD23F; color: #1A1A1A; font-weight: 900; font-size: 40px; transform: rotate(-6deg); }
+.deux { display: flex; gap: 22px; }
+.deux > div { flex: 1; border-radius: 24px; padding: 26px 24px; background: rgba(255, 255, 255, 0.05); }
+.deux h3 { font-size: 44px; font-weight: 900; margin-bottom: 14px; }
+.deux .g h3 { color: #6FF2CB; } .deux .c h3 { color: #FFB599; }
+.deux .g { border: 3px solid #10A37F; } .deux .c { border: 3px solid #D97757; }
+.deux p { font-size: 36px; font-weight: 600; padding: 10px 0; opacity: 0; }
+.score { position: absolute; left: 50%; top: 1690px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px;
+  padding: 16px 34px; border-radius: 60px; background: rgba(6, 9, 26, 0.88); border: 2px solid rgba(255, 255, 255, 0.18);
+  color: #fff; font-size: 38px; font-weight: 900; opacity: 0; white-space: nowrap; }
+.score .nc { color: #FFB599; } .score .ng { color: #6FF2CB; }
+.score .v { font-size: 52px; min-width: 40px; text-align: center; display: inline-block; }
+.score .sep { color: #6B7394; }
+.badge { position: absolute; left: 50%; top: 1280px; transform: translateX(-50%) rotate(-4deg); padding: 18px 36px; border-radius: 18px;
+  background: #10A37F; color: #fff; font-size: 44px; font-weight: 900; opacity: 0; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+.badge small { display: block; font-size: 30px; font-weight: 700; opacity: 0.9; text-align: center; }
+.titre-haut { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #fff; font-size: 64px; font-weight: 900; opacity: 0;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+.titre-haut .c { color: #FFB599; } .titre-haut .g { color: #6FF2CB; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+/* sketch « c'est simple » */
+.titre-haut { position: absolute; left: 60px; right: 60px; top: 150px; text-align: center; color: #fff; font-size: 64px; font-weight: 800;
+  line-height: 1.1; text-shadow: 0 4px 18px rgba(0,0,0,0.8); opacity: 0; }
+.titre-haut span { color: #FFD24A; }
+.compteur { position: absolute; right: 40px; top: 1480px; padding: 16px 24px; border-radius: 22px; background: rgba(11,15,36,0.88);
+  border: 3px solid #FFD24A; color: #FFE9A8; font-size: 30px; font-weight: 700; text-align: center; opacity: 0; width: 290px; }
+.compteur b { display: block; font-size: 76px; color: #FFD24A; line-height: 1; margin-top: 6px; position: relative; height: 78px; }
+.compteur #cpt2 { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; }
+.morale { font-size: 54px; font-weight: 800; line-height: 1.2; text-align: center; color: #fff; }
+.morale span { color: #9DB4FF; }
+.morale b { color: #FFD24A; }

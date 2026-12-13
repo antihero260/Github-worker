@@ -1,0 +1,1897 @@
+[
+{
+"text": "Et",
+"start": 0.0,
+"end": 0.18
+},
+{
+"text": "si",
+"start": 0.18,
+"end": 0.34
+},
+{
+"text": "je",
+"start": 0.34,
+"end": 0.46
+},
+{
+"text": "te",
+"start": 0.46,
+"end": 0.54
+},
+{
+"text": "disais",
+"start": 0.54,
+"end": 0.88
+},
+{
+"text": "que",
+"start": 0.88,
+"end": 1.0
+},
+{
+"text": "tu",
+"start": 1.0,
+"end": 1.12
+},
+{
+"text": "pouvais",
+"start": 1.12,
+"end": 1.4
+},
+{
+"text": "créer",
+"start": 1.4,
+"end": 1.68
+},
+{
+"text": "des",
+"start": 1.68,
+"end": 1.86
+},
+{
+"text": "vidéos",
+"start": 1.86,
+"end": 2.14
+},
+{
+"text": "professionnelles",
+"start": 2.14,
+"end": 3.04
+},
+{
+"text": "avec",
+"start": 3.04,
+"end": 3.24
+},
+{
+"text": "une",
+"start": 3.24,
+"end": 3.46
+},
+{
+"text": "intelligence",
+"start": 3.46,
+"end": 3.86
+},
+{
+"text": "artificielle,",
+"start": 3.86,
+"end": 4.72
+},
+{
+"text": "sans",
+"start": 4.84,
+"end": 5.24
+},
+{
+"text": "être",
+"start": 5.24,
+"end": 5.48
+},
+{
+"text": "monteur",
+"start": 5.48,
+"end": 5.86
+},
+{
+"text": "vidéo",
+"start": 5.86,
+"end": 6.16
+},
+{
+"text": "et",
+"start": 6.16,
+"end": 6.52
+},
+{
+"text": "sans",
+"start": 6.52,
+"end": 6.74
+},
+{
+"text": "savoir",
+"start": 6.74,
+"end": 7.04
+},
+{
+"text": "coder",
+"start": 7.04,
+"end": 7.38
+},
+{
+"text": "?",
+"start": 7.38,
+"end": 7.9
+},
+{
+"text": "Aujourd",
+"start": 7.9,
+"end": 8.08
+},
+{
+"text": "'hui,",
+"start": 8.08,
+"end": 8.42
+},
+{
+"text": "je",
+"start": 8.64,
+"end": 8.72
+},
+{
+"text": "vais",
+"start": 8.72,
+"end": 8.82
+},
+{
+"text": "te",
+"start": 8.82,
+"end": 8.94
+},
+{
+"text": "montrer",
+"start": 8.94,
+"end": 9.22
+},
+{
+"text": "comment",
+"start": 9.22,
+"end": 9.46
+},
+{
+"text": "faire.",
+"start": 9.46,
+"end": 9.82
+},
+{
+"text": "Mais",
+"start": 10.38,
+"end": 10.52
+},
+{
+"text": "avant,",
+"start": 10.52,
+"end": 10.76
+},
+{
+"text": "sache",
+"start": 11.16,
+"end": 11.28
+},
+{
+"text": "une",
+"start": 11.28,
+"end": 11.42
+},
+{
+"text": "chose.",
+"start": 11.42,
+"end": 11.74
+},
+{
+"text": "Ce",
+"start": 12.24,
+"end": 12.38
+},
+{
+"text": "n",
+"start": 12.38,
+"end": 12.42
+},
+{
+"text": "'est",
+"start": 12.42,
+"end": 12.5
+},
+{
+"text": "pas",
+"start": 12.5,
+"end": 12.64
+},
+{
+"text": "forcément",
+"start": 12.64,
+"end": 12.98
+},
+{
+"text": "Claude",
+"start": 12.98,
+"end": 13.44
+},
+{
+"text": "qui",
+"start": 13.44,
+"end": 13.6
+},
+{
+"text": "peut",
+"start": 13.6,
+"end": 13.72
+},
+{
+"text": "faire",
+"start": 13.72,
+"end": 13.9
+},
+{
+"text": "ça.",
+"start": 13.9,
+"end": 14.1
+},
+{
+"text": "D",
+"start": 14.62,
+"end": 14.74
+},
+{
+"text": "'autres",
+"start": 14.74,
+"end": 14.88
+},
+{
+"text": "IA",
+"start": 14.88,
+"end": 15.34
+},
+{
+"text": "capables",
+"start": 15.34,
+"end": 15.82
+},
+{
+"text": "de",
+"start": 15.82,
+"end": 15.96
+},
+{
+"text": "programmer,",
+"start": 15.96,
+"end": 16.36
+},
+{
+"text": "comme",
+"start": 16.66,
+"end": 16.84
+},
+{
+"text": "Codex,",
+"start": 16.84,
+"end": 17.34
+},
+{
+"text": "peuvent",
+"start": 17.56,
+"end": 17.72
+},
+{
+"text": "également",
+"start": 17.72,
+"end": 18.04
+},
+{
+"text": "le",
+"start": 18.04,
+"end": 18.28
+},
+{
+"text": "faire.",
+"start": 18.28,
+"end": 18.46
+},
+{
+"text": "Pourquoi",
+"start": 19.0,
+"end": 19.26
+},
+{
+"text": "?",
+"start": 19.26,
+"end": 19.88
+},
+{
+"text": "Parce",
+"start": 19.88,
+"end": 20.04
+},
+{
+"text": "que",
+"start": 20.04,
+"end": 20.18
+},
+{
+"text": "la",
+"start": 20.18,
+"end": 20.26
+},
+{
+"text": "création",
+"start": 20.26,
+"end": 20.72
+},
+{
+"text": "de",
+"start": 20.72,
+"end": 20.84
+},
+{
+"text": "ces",
+"start": 20.84,
+"end": 20.98
+},
+{
+"text": "vidéos",
+"start": 20.98,
+"end": 21.32
+},
+{
+"text": "repose",
+"start": 21.32,
+"end": 21.74
+},
+{
+"text": "sur",
+"start": 21.74,
+"end": 21.94
+},
+{
+"text": "du",
+"start": 21.94,
+"end": 22.08
+},
+{
+"text": "code.",
+"start": 22.08,
+"end": 22.36
+},
+{
+"text": "Et",
+"start": 22.9,
+"end": 23.04
+},
+{
+"text": "Claude",
+"start": 23.04,
+"end": 23.38
+},
+{
+"text": "est",
+"start": 23.38,
+"end": 23.6
+},
+{
+"text": "particulièrement",
+"start": 23.6,
+"end": 24.34
+},
+{
+"text": "douée",
+"start": 24.34,
+"end": 24.64
+},
+{
+"text": "dans",
+"start": 24.64,
+"end": 24.78
+},
+{
+"text": "ce",
+"start": 24.78,
+"end": 24.94
+},
+{
+"text": "domaine.",
+"start": 24.94,
+"end": 25.24
+},
+{
+"text": "Pour",
+"start": 25.76,
+"end": 25.96
+},
+{
+"text": "ça,",
+"start": 25.96,
+"end": 26.16
+},
+{
+"text": "il",
+"start": 26.48,
+"end": 26.56
+},
+{
+"text": "existe",
+"start": 26.56,
+"end": 26.9
+},
+{
+"text": "notamment",
+"start": 26.9,
+"end": 27.28
+},
+{
+"text": "deux",
+"start": 27.28,
+"end": 27.6
+},
+{
+"text": "outils.",
+"start": 27.6,
+"end": 27.96
+},
+{
+"text": "Remotion",
+"start": 27.96,
+"end": 28.9
+},
+{
+"text": "et",
+"start": 28.9,
+"end": 29.34
+},
+{
+"text": "HyperFrames.",
+"start": 29.34,
+"end": 30.12
+},
+{
+"text": "Ce",
+"start": 30.6,
+"end": 30.8
+},
+{
+"text": "sont",
+"start": 30.8,
+"end": 30.92
+},
+{
+"text": "des",
+"start": 30.92,
+"end": 31.08
+},
+{
+"text": "outils",
+"start": 31.08,
+"end": 31.36
+},
+{
+"text": "qui",
+"start": 31.36,
+"end": 31.52
+},
+{
+"text": "permettent",
+"start": 31.52,
+"end": 31.92
+},
+{
+"text": "de",
+"start": 31.92,
+"end": 32.06
+},
+{
+"text": "transformer",
+"start": 32.06,
+"end": 32.54
+},
+{
+"text": "du",
+"start": 32.54,
+"end": 32.8
+},
+{
+"text": "code",
+"start": 32.8,
+"end": 33.08
+},
+{
+"text": "en",
+"start": 33.08,
+"end": 33.36
+},
+{
+"text": "véritable",
+"start": 33.36,
+"end": 33.88
+},
+{
+"text": "vidéo.",
+"start": 33.88,
+"end": 34.3
+},
+{
+"text": "Aujourd",
+"start": 34.9,
+"end": 35.1
+},
+{
+"text": "'hui,",
+"start": 35.1,
+"end": 35.46
+},
+{
+"text": "nous",
+"start": 35.68,
+"end": 35.76
+},
+{
+"text": "allons",
+"start": 35.76,
+"end": 35.96
+},
+{
+"text": "utiliser",
+"start": 35.96,
+"end": 36.3
+},
+{
+"text": "HyperFrames.",
+"start": 36.3,
+"end": 37.32
+},
+{
+"text": "Première",
+"start": 37.92,
+"end": 38.28
+},
+{
+"text": "étape,",
+"start": 38.28,
+"end": 38.74
+},
+{
+"text": "ouvre",
+"start": 39.12,
+"end": 39.44
+},
+{
+"text": "Claude",
+"start": 39.44,
+"end": 39.78
+},
+{
+"text": "Code",
+"start": 39.78,
+"end": 40.06
+},
+{
+"text": "et",
+"start": 40.06,
+"end": 40.42
+},
+{
+"text": "crée",
+"start": 40.42,
+"end": 40.64
+},
+{
+"text": "un",
+"start": 40.64,
+"end": 40.78
+},
+{
+"text": "nouveau",
+"start": 40.78,
+"end": 40.96
+},
+{
+"text": "dossier",
+"start": 40.96,
+"end": 41.34
+},
+{
+"text": "sur",
+"start": 41.34,
+"end": 41.52
+},
+{
+"text": "ton",
+"start": 41.52,
+"end": 41.64
+},
+{
+"text": "ordinateur.",
+"start": 41.64,
+"end": 42.34
+},
+{
+"text": "Appelle",
+"start": 42.76,
+"end": 43.06
+},
+{
+"text": "-le",
+"start": 43.06,
+"end": 43.32
+},
+{
+"text": "«",
+"start": 43.32,
+"end": 43.72
+},
+{
+"text": "Mes",
+"start": 43.72,
+"end": 43.74
+},
+{
+"text": "vidéos",
+"start": 43.74,
+"end": 44.06
+},
+{
+"text": "».",
+"start": 44.06,
+"end": 44.7
+},
+{
+"text": "Ensuite,",
+"start": 44.7,
+"end": 45.0
+},
+{
+"text": "donne",
+"start": 45.48,
+"end": 45.6
+},
+{
+"text": "à",
+"start": 45.6,
+"end": 45.74
+},
+{
+"text": "Claude",
+"start": 45.74,
+"end": 46.08
+},
+{
+"text": "le",
+"start": 46.08,
+"end": 46.22
+},
+{
+"text": "lien",
+"start": 46.22,
+"end": 46.36
+},
+{
+"text": "GitHub",
+"start": 46.36,
+"end": 46.78
+},
+{
+"text": "de",
+"start": 46.78,
+"end": 46.98
+},
+{
+"text": "HyperFrames",
+"start": 46.98,
+"end": 47.76
+},
+{
+"text": "et",
+"start": 47.76,
+"end": 48.1
+},
+{
+"text": "demande",
+"start": 48.1,
+"end": 48.28
+},
+{
+"text": "lui",
+"start": 48.28,
+"end": 48.54
+},
+{
+"text": "de",
+"start": 48.54,
+"end": 48.66
+},
+{
+"text": "lire",
+"start": 48.66,
+"end": 48.82
+},
+{
+"text": "le",
+"start": 48.82,
+"end": 49.0
+},
+{
+"text": "projet,",
+"start": 49.0,
+"end": 49.36
+},
+{
+"text": "de",
+"start": 49.62,
+"end": 49.8
+},
+{
+"text": "préparer",
+"start": 49.8,
+"end": 50.22
+},
+{
+"text": "toute",
+"start": 50.22,
+"end": 50.38
+},
+{
+"text": "l",
+"start": 50.38,
+"end": 50.54
+},
+{
+"text": "'installation",
+"start": 50.54,
+"end": 51.12
+},
+{
+"text": "et",
+"start": 51.12,
+"end": 51.5
+},
+{
+"text": "de",
+"start": 51.5,
+"end": 51.6
+},
+{
+"text": "configurer",
+"start": 51.6,
+"end": 52.14
+},
+{
+"text": "les",
+"start": 52.14,
+"end": 52.3
+},
+{
+"text": "outils",
+"start": 52.3,
+"end": 52.52
+},
+{
+"text": "nécessaires.",
+"start": 52.52,
+"end": 53.12
+},
+{
+"text": "Il",
+"start": 53.64,
+"end": 53.78
+},
+{
+"text": "va",
+"start": 53.78,
+"end": 53.9
+},
+{
+"text": "s",
+"start": 53.9,
+"end": 54.02
+},
+{
+"text": "'occuper",
+"start": 54.02,
+"end": 54.26
+},
+{
+"text": "des",
+"start": 54.26,
+"end": 54.42
+},
+{
+"text": "installations",
+"start": 54.42,
+"end": 54.96
+},
+{
+"text": "et",
+"start": 54.96,
+"end": 55.34
+},
+{
+"text": "des",
+"start": 55.34,
+"end": 55.48
+},
+{
+"text": "réglages.",
+"start": 55.48,
+"end": 55.86
+},
+{
+"text": "La",
+"start": 55.86,
+"end": 56.56
+},
+{
+"text": "première",
+"start": 56.56,
+"end": 56.8
+},
+{
+"text": "installation",
+"start": 56.8,
+"end": 57.34
+},
+{
+"text": "peut",
+"start": 57.34,
+"end": 57.58
+},
+{
+"text": "prendre",
+"start": 57.58,
+"end": 57.84
+},
+{
+"text": "quelques",
+"start": 57.84,
+"end": 58.1
+},
+{
+"text": "minutes.",
+"start": 58.1,
+"end": 58.52
+},
+{
+"text": "Tu",
+"start": 59.02,
+"end": 59.2
+},
+{
+"text": "n",
+"start": 59.2,
+"end": 59.28
+},
+{
+"text": "'as",
+"start": 59.28,
+"end": 59.32
+},
+{
+"text": "qu",
+"start": 59.32,
+"end": 59.4
+},
+{
+"text": "'à",
+"start": 59.4,
+"end": 59.46
+},
+{
+"text": "accepter",
+"start": 59.46,
+"end": 59.82
+},
+{
+"text": "les",
+"start": 59.82,
+"end": 59.98
+},
+{
+"text": "autorisations",
+"start": 59.98,
+"end": 60.46
+},
+{
+"text": "nécessaires",
+"start": 60.46,
+"end": 61.2
+},
+{
+"text": "et",
+"start": 61.2,
+"end": 61.56
+},
+{
+"text": "attendre.",
+"start": 61.56,
+"end": 62.02
+},
+{
+"text": "Deuxième",
+"start": 62.48,
+"end": 62.94
+},
+{
+"text": "étape,",
+"start": 62.94,
+"end": 63.38
+},
+{
+"text": "on",
+"start": 63.78,
+"end": 63.84
+},
+{
+"text": "organise",
+"start": 63.84,
+"end": 64.32
+},
+{
+"text": "notre",
+"start": 64.32,
+"end": 64.5
+},
+{
+"text": "projet.",
+"start": 64.5,
+"end": 64.96
+},
+{
+"text": "Demande",
+"start": 65.62,
+"end": 65.92
+},
+{
+"text": "à",
+"start": 65.92,
+"end": 66.02
+},
+{
+"text": "Claude",
+"start": 66.02,
+"end": 66.34
+},
+{
+"text": "de",
+"start": 66.34,
+"end": 66.56
+},
+{
+"text": "créer",
+"start": 66.56,
+"end": 66.8
+},
+{
+"text": "trois",
+"start": 66.8,
+"end": 67.12
+},
+{
+"text": "dossiers.",
+"start": 67.12,
+"end": 67.5
+},
+{
+"text": "Référence,",
+"start": 68.04,
+"end": 68.56
+},
+{
+"text": "pour",
+"start": 69.08,
+"end": 69.1
+},
+{
+"text": "les",
+"start": 69.1,
+"end": 69.22
+},
+{
+"text": "vidéos",
+"start": 69.22,
+"end": 69.5
+},
+{
+"text": "dont",
+"start": 69.5,
+"end": 69.72
+},
+{
+"text": "tu",
+"start": 69.72,
+"end": 69.9
+},
+{
+"text": "veux",
+"start": 69.9,
+"end": 70.0
+},
+{
+"text": "reprendre",
+"start": 70.0,
+"end": 70.36
+},
+{
+"text": "le",
+"start": 70.36,
+"end": 70.58
+},
+{
+"text": "style.",
+"start": 70.58,
+"end": 70.84
+},
+{
+"text": "Assets,",
+"start": 71.5,
+"end": 71.92
+},
+{
+"text": "pour",
+"start": 72.32,
+"end": 72.38
+},
+{
+"text": "tes",
+"start": 72.38,
+"end": 72.54
+},
+{
+"text": "images",
+"start": 72.54,
+"end": 72.92
+},
+{
+"text": "et",
+"start": 72.92,
+"end": 73.18
+},
+{
+"text": "tes",
+"start": 73.18,
+"end": 73.26
+},
+{
+"text": "musiques.",
+"start": 73.26,
+"end": 73.78
+},
+{
+"text": "Et",
+"start": 74.1,
+"end": 74.3
+},
+{
+"text": "Rendu,",
+"start": 74.3,
+"end": 74.86
+},
+{
+"text": "pour",
+"start": 75.22,
+"end": 75.3
+},
+{
+"text": "enregistrer",
+"start": 75.3,
+"end": 75.88
+},
+{
+"text": "tes",
+"start": 75.88,
+"end": 76.04
+},
+{
+"text": "vidéos",
+"start": 76.04,
+"end": 76.36
+},
+{
+"text": "terminées.",
+"start": 76.36,
+"end": 76.86
+},
+{
+"text": "Maintenant,",
+"start": 77.38,
+"end": 77.78
+},
+{
+"text": "voici",
+"start": 78.16,
+"end": 78.38
+},
+{
+"text": "la",
+"start": 78.38,
+"end": 78.52
+},
+{
+"text": "partie",
+"start": 78.52,
+"end": 78.72
+},
+{
+"text": "intéressante.",
+"start": 78.72,
+"end": 79.4
+},
+{
+"text": "Tu",
+"start": 79.92,
+"end": 80.1
+},
+{
+"text": "veux",
+"start": 80.1,
+"end": 80.24
+},
+{
+"text": "reproduire",
+"start": 80.24,
+"end": 80.68
+},
+{
+"text": "le",
+"start": 80.68,
+"end": 80.8
+},
+{
+"text": "style",
+"start": 80.8,
+"end": 81.0
+},
+{
+"text": "visuel",
+"start": 81.0,
+"end": 81.38
+},
+{
+"text": "d",
+"start": 81.38,
+"end": 81.48
+},
+{
+"text": "'un",
+"start": 81.48,
+"end": 81.54
+},
+{
+"text": "créateur",
+"start": 81.54,
+"end": 81.92
+},
+{
+"text": "?",
+"start": 81.92,
+"end": 82.6
+},
+{
+"text": "Prends",
+"start": 82.6,
+"end": 82.86
+},
+{
+"text": "trois",
+"start": 82.86,
+"end": 83.08
+},
+{
+"text": "à",
+"start": 83.08,
+"end": 83.26
+},
+{
+"text": "cinq",
+"start": 83.26,
+"end": 83.54
+},
+{
+"text": "de",
+"start": 83.54,
+"end": 83.68
+},
+{
+"text": "ces",
+"start": 83.68,
+"end": 83.84
+},
+{
+"text": "vidéos",
+"start": 83.84,
+"end": 84.18
+},
+{
+"text": "et",
+"start": 84.18,
+"end": 84.58
+},
+{
+"text": "dépose",
+"start": 84.58,
+"end": 84.94
+},
+{
+"text": "-les",
+"start": 84.94,
+"end": 85.08
+},
+{
+"text": "dans",
+"start": 85.08,
+"end": 85.24
+},
+{
+"text": "le",
+"start": 85.24,
+"end": 85.36
+},
+{
+"text": "dossier",
+"start": 85.36,
+"end": 85.68
+},
+{
+"text": "référence.",
+"start": 85.68,
+"end": 86.28
+},
+{
+"text": "Demande",
+"start": 86.92,
+"end": 87.22
+},
+{
+"text": "ensuite",
+"start": 87.22,
+"end": 87.46
+},
+{
+"text": "à",
+"start": 87.46,
+"end": 87.62
+},
+{
+"text": "Claude",
+"start": 87.62,
+"end": 87.96
+},
+{
+"text": "d",
+"start": 87.96,
+"end": 88.18
+},
+{
+"text": "'analyser",
+"start": 88.18,
+"end": 88.6
+},
+{
+"text": "les",
+"start": 88.6,
+"end": 88.7
+},
+{
+"text": "couleurs,",
+"start": 88.7,
+"end": 89.3
+},
+{
+"text": "les",
+"start": 89.5,
+"end": 89.58
+},
+{
+"text": "animations,",
+"start": 89.58,
+"end": 90.08
+},
+{
+"text": "les",
+"start": 90.52,
+"end": 90.6
+},
+{
+"text": "transitions,",
+"start": 90.6,
+"end": 91.04
+},
+{
+"text": "les",
+"start": 91.52,
+"end": 91.62
+},
+{
+"text": "textes",
+"start": 91.62,
+"end": 92.1
+},
+{
+"text": "et",
+"start": 92.1,
+"end": 92.3
+},
+{
+"text": "le",
+"start": 92.3,
+"end": 92.42
+},
+{
+"text": "rythme",
+"start": 92.42,
+"end": 92.72
+},
+{
+"text": "de",
+"start": 92.72,
+"end": 92.84
+},
+{
+"text": "montage",
+"start": 92.84,
+"end": 93.24
+},
+{
+"text": "pour",
+"start": 93.24,
+"end": 93.48
+},
+{
+"text": "s",
+"start": 93.48,
+"end": 93.6
+},
+{
+"text": "'en",
+"start": 93.6,
+"end": 93.64
+},
+{
+"text": "inspirer.",
+"start": 93.64,
+"end": 94.14
+},
+{
+"text": "Et",
+"start": 94.66,
+"end": 94.78
+},
+{
+"text": "maintenant,",
+"start": 94.78,
+"end": 95.14
+},
+{
+"text": "place",
+"start": 95.52,
+"end": 95.62
+},
+{
+"text": "à",
+"start": 95.62,
+"end": 95.78
+},
+{
+"text": "la",
+"start": 95.78,
+"end": 95.88
+},
+{
+"text": "création",
+"start": 95.88,
+"end": 96.3
+},
+{
+"text": "!",
+"start": 96.3,
+"end": 96.84
+},
+{
+"text": "Tu",
+"start": 96.84,
+"end": 96.96
+},
+{
+"text": "expliques",
+"start": 96.96,
+"end": 97.34
+},
+{
+"text": "simplement",
+"start": 97.34,
+"end": 97.7
+},
+{
+"text": "à",
+"start": 97.7,
+"end": 97.94
+},
+{
+"text": "Claude",
+"start": 97.94,
+"end": 98.22
+},
+{
+"text": "le",
+"start": 98.22,
+"end": 98.36
+},
+{
+"text": "sujet",
+"start": 98.36,
+"end": 98.64
+},
+{
+"text": "de",
+"start": 98.64,
+"end": 98.78
+},
+{
+"text": "ta",
+"start": 98.78,
+"end": 98.9
+},
+{
+"text": "vidéo,",
+"start": 98.9,
+"end": 99.24
+},
+{
+"text": "sa",
+"start": 99.58,
+"end": 99.78
+},
+{
+"text": "durée,",
+"start": 99.78,
+"end": 100.14
+},
+{
+"text": "le",
+"start": 100.42,
+"end": 100.58
+},
+{
+"text": "texte",
+"start": 100.58,
+"end": 100.9
+},
+{
+"text": "à",
+"start": 100.9,
+"end": 100.98
+},
+{
+"text": "afficher",
+"start": 100.98,
+"end": 101.34
+},
+{
+"text": "et",
+"start": 101.34,
+"end": 101.74
+},
+{
+"text": "le",
+"start": 101.74,
+"end": 101.88
+},
+{
+"text": "résultat",
+"start": 101.88,
+"end": 102.3
+},
+{
+"text": "que",
+"start": 102.3,
+"end": 102.42
+},
+{
+"text": "tu",
+"start": 102.42,
+"end": 102.54
+},
+{
+"text": "souhaites.",
+"start": 102.54,
+"end": 102.92
+},
+{
+"text": "Tu",
+"start": 103.38,
+"end": 103.52
+},
+{
+"text": "lui",
+"start": 103.52,
+"end": 103.64
+},
+{
+"text": "demandes",
+"start": 103.64,
+"end": 103.96
+},
+{
+"text": "de",
+"start": 103.96,
+"end": 104.08
+},
+{
+"text": "créer",
+"start": 104.08,
+"end": 104.3
+},
+{
+"text": "la",
+"start": 104.3,
+"end": 104.46
+},
+{
+"text": "vidéo",
+"start": 104.46,
+"end": 104.76
+},
+{
+"text": "avec",
+"start": 104.76,
+"end": 105.02
+},
+{
+"text": "HyperFrames,",
+"start": 105.02,
+"end": 105.82
+},
+{
+"text": "de",
+"start": 106.14,
+"end": 106.24
+},
+{
+"text": "vérifier",
+"start": 106.24,
+"end": 106.62
+},
+{
+"text": "le",
+"start": 106.62,
+"end": 106.78
+},
+{
+"text": "rendu",
+"start": 106.78,
+"end": 107.14
+},
+{
+"text": "et",
+"start": 107.14,
+"end": 107.48
+},
+{
+"text": "d",
+"start": 107.48,
+"end": 107.62
+},
+{
+"text": "'exporter",
+"start": 107.62,
+"end": 107.96
+},
+{
+"text": "le",
+"start": 107.96,
+"end": 108.18
+},
+{
+"text": "fichier",
+"start": 108.18,
+"end": 108.54
+},
+{
+"text": "MP4",
+"start": 108.54,
+"end": 109.26
+},
+{
+"text": "dans",
+"start": 109.26,
+"end": 109.54
+},
+{
+"text": "ton",
+"start": 109.54,
+"end": 109.7
+},
+{
+"text": "dossier",
+"start": 109.7,
+"end": 110.06
+},
+{
+"text": "rendu.",
+"start": 110.06,
+"end": 110.5
+},
+{
+"text": "Et",
+"start": 110.5,
+"end": 111.1
+},
+{
+"text": "voilà",
+"start": 111.1,
+"end": 111.3
+},
+{
+"text": "!",
+"start": 111.3,
+"end": 111.88
+},
+{
+"text": "Claude",
+"start": 111.88,
+"end": 112.12
+},
+{
+"text": "écrit",
+"start": 112.12,
+"end": 112.38
+},
+{
+"text": "le",
+"start": 112.38,
+"end": 112.58
+},
+{
+"text": "code,",
+"start": 112.58,
+"end": 112.8
+},
+{
+"text": "HyperFrames",
+"start": 113.18,
+"end": 113.82
+},
+{
+"text": "transforme",
+"start": 113.82,
+"end": 114.38
+},
+{
+"text": "tout",
+"start": 114.38,
+"end": 114.52
+},
+{
+"text": "ça",
+"start": 114.52,
+"end": 114.72
+},
+{
+"text": "en",
+"start": 114.72,
+"end": 114.82
+},
+{
+"text": "vidéo",
+"start": 114.82,
+"end": 115.18
+},
+{
+"text": "et",
+"start": 115.18,
+"end": 115.58
+},
+{
+"text": "tu",
+"start": 115.58,
+"end": 115.7
+},
+{
+"text": "récupères",
+"start": 115.7,
+"end": 116.14
+},
+{
+"text": "ton",
+"start": 116.14,
+"end": 116.28
+},
+{
+"text": "fichier",
+"start": 116.28,
+"end": 116.7
+},
+{
+"text": "prêt",
+"start": 116.7,
+"end": 116.98
+},
+{
+"text": "à",
+"start": 116.98,
+"end": 117.2
+},
+{
+"text": "être",
+"start": 117.2,
+"end": 117.34
+},
+{
+"text": "utilisé.",
+"start": 117.34,
+"end": 117.88
+},
+{
+"text": "Le",
+"start": 118.3,
+"end": 118.5
+},
+{
+"text": "plus",
+"start": 118.5,
+"end": 118.62
+},
+{
+"text": "intéressant",
+"start": 118.62,
+"end": 119.06
+},
+{
+"text": "?",
+"start": 119.06,
+"end": 119.56
+},
+{
+"text": "Tu",
+"start": 119.56,
+"end": 119.68
+},
+{
+"text": "peux",
+"start": 119.68,
+"end": 119.84
+},
+{
+"text": "ensuite",
+"start": 119.84,
+"end": 120.08
+},
+{
+"text": "demander",
+"start": 120.08,
+"end": 120.44
+},
+{
+"text": "des",
+"start": 120.44,
+"end": 120.66
+},
+{
+"text": "modifications",
+"start": 120.66,
+"end": 121.2
+},
+{
+"text": "simplement",
+"start": 121.2,
+"end": 121.88
+},
+{
+"text": "en",
+"start": 121.88,
+"end": 122.12
+},
+{
+"text": "discutant",
+"start": 122.12,
+"end": 122.66
+},
+{
+"text": "avec",
+"start": 122.66,
+"end": 122.82
+},
+{
+"text": "Claude.",
+"start": 122.82,
+"end": 123.26
+},
+{
+"text": "Plus",
+"start": 123.68,
+"end": 123.88
+},
+{
+"text": "besoin",
+"start": 123.88,
+"end": 124.22
+},
+{
+"text": "de",
+"start": 124.22,
+"end": 124.38
+},
+{
+"text": "tout",
+"start": 124.38,
+"end": 124.56
+},
+{
+"text": "recommencer",
+"start": 124.56,
+"end": 125.06
+},
+{
+"text": "à",
+"start": 125.06,
+"end": 125.2
+},
+{
+"text": "zéro.",
+"start": 125.2,
+"end": 125.48
+},
+{
+"text": "Si",
+"start": 126.0,
+"end": 126.18
+},
+{
+"text": "tu",
+"start": 126.18,
+"end": 126.32
+},
+{
+"text": "veux",
+"start": 126.32,
+"end": 126.44
+},
+{
+"text": "apprendre",
+"start": 126.44,
+"end": 126.72
+},
+{
+"text": "à",
+"start": 126.72,
+"end": 126.88
+},
+{
+"text": "utiliser",
+"start": 126.88,
+"end": 127.14
+},
+{
+"text": "cette",
+"start": 127.14,
+"end": 127.46
+},
+{
+"text": "méthode,",
+"start": 127.46,
+"end": 127.88
+},
+{
+"text": "abonne",
+"start": 128.26,
+"end": 128.44
+},
+{
+"text": "-toi",
+"start": 128.44,
+"end": 128.6
+},
+{
+"text": "!",
+"start": 128.6,
+"end": 128.86
+}
+]

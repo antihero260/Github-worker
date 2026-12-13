@@ -1,0 +1,84 @@
+{
+ "voix": "ElevenLabs « Nicolas – Audiobook Narrator » (EIe4oLyymVX7lKVYli9m), eleven_v4, une seule génération (60,6 s), texte fourni par l'utilisateur ; coupée en 3 parties (42,42 s et 54,77 s), −16 LUFS",
+ "parties": [
+  {
+   "fichier": "assets/voix/nicolas/p1.wav",
+   "debut": 0.2
+  },
+  {
+   "fichier": "assets/voix/nicolas/p2.wav",
+   "debut": 58.5
+  },
+  {
+   "fichier": "assets/voix/nicolas/p3.wav",
+   "debut": 71.1
+  }
+ ],
+ "phrases": [
+  [
+   0.2,
+   7.78,
+   "À Cocody, à l'Université Félix Houphouët-Boigny, il y a une filière où l'on apprend à répondre à des questions dont personne ne connaît encore la réponse."
+  ],
+  [
+   8.36,
+   11.06,
+   "Combien de sinistres faudra-t-il couvrir l'an prochain ?"
+  ],
+  [
+   11.06,
+   13.4,
+   "Comment prévoir le coût d'une retraite dans trente ans ?"
+  ],
+  [
+   13.4,
+   18.44,
+   "C'est ça, l'actuariat : se servir des chiffres pour prendre des décisions quand l'avenir est incertain."
+  ],
+  [
+   18.9,
+   23.58,
+   "À l'UFR Mathématiques et Informatique, cette filière, on la vit aussi en dehors des cours."
+  ],
+  [
+   23.92,
+   27.94,
+   "On organise des rencontres, on prépare des supports, on se transmet ce qu'on a appris."
+  ],
+  [
+   27.94,
+   34.86,
+   "Et quand une nouvelle promotion arrive, elle devrait pouvoir retrouver tout ça sans avoir à demander dans quel groupe le document a été envoyé."
+  ],
+  [
+   35.14,
+   42.3,
+   "C'est pour ça que nous avons créé le site de l'AE-FPA, l'Association des étudiants de la Filière Professionnalisée Actuariat."
+  ],
+  [
+   58.58,
+   61.3,
+   "Un retour en images sur les Lundis au bureau ? Il est dans le Journal."
+  ],
+  [
+   61.72,
+   65.68,
+   "Un guide pour comprendre les bases de l'assurance ? Il se télécharge dans la Bibliothèque."
+  ],
+  [
+   65.92,
+   70.56,
+   "Et si tu ne sais pas par où commencer, tu peux poser ta question à GaussIA, l'assistant du site."
+  ],
+  [
+   71.1,
+   75.28,
+   "Que tu découvres l'actuariat ou que tu fasses déjà partie de la filière, le site est ouvert."
+  ],
+  [
+   75.62,
+   76.86,
+   "Viens voir ce qu'on y construit."
+  ]
+ ]
+}

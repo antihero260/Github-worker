@@ -1,0 +1,38 @@
+Tu es un scénariste de sketchs TikTok viraux (format vertical, 60 à 70 secondes). Écris-moi un sketch drôle, vivant et naturel, en français parlé, sur le thème : « Le client qui dit que faire un site, c'est simple ».
+
+LE FORMAT
+- Série « Claude au bureau » : des personnages 3D dans un bureau de nuit, en ville. Dialogue uniquement (pas de narrateur).
+- Personnages :
+  • CLAUDE : petit robot orange en forme de cube. Calme, précis, pince-sans-rire. C'est l'assistant de Léa.
+  • LÉA : développeuse web indépendante. Compétente, patiente… jusqu'à un certain point. C'est elle qui fait vraiment le travail : elle dirige Claude, vérifie tout, corrige ses oublis.
+  • VICTOR : le client. Sûr de lui, veut tout pour hier, change d'avis après avoir validé, veut sa photo partout, ne veut rien payer. Il est persuadé que « l'IA fait tout » et que Léa ne sert à rien.
+  • MARC : collègue de Léa, spectateur qui commente à voix basse, de mauvaise foi, compte les « c'est simple ».
+- Répliques très courtes (3 à 12 mots), ping-pong rapide, vraies réactions (interruptions, silences gênés, regards caméra, mauvaise foi). Ça doit sonner comme une vraie scène vécue par tous les freelances, pas comme une leçon.
+
+LE HOOK (le plus important)
+- Les 3 premières secondes décident de tout : on entre directement dans le conflit, avec une phrase qui fait réagir tous les freelances (pas de présentation, pas de « Bonjour »).
+- Pose une tension dès la première réplique (Victor pense pouvoir se passer de Léa) et ne la résous qu'à la toute fin.
+- Propose 3 hooks différents, puis écris le sketch complet avec le meilleur.
+
+LES SITUATIONS À UTILISER (choisis-en 4 ou 5, garde-les crédibles)
+1. Victor valide la charte graphique (couleurs, logo), puis demande de tout changer une fois le site fini.
+2. Victor veut sa photo et son titre en avant partout, alors que le site doit présenter son entreprise, pas lui.
+3. Victor ne veut pas payer : « Tu as juste utilisé l'IA, ça ne t'a rien coûté. »
+4. L'hébergement et le nom de domaine sont payés par Léa, de sa poche.
+5. Victor dit « c'est simple, il suffit de demander à l'IA » et veut le faire lui-même.
+6. Ce que Victor ne voit pas : le design, la version téléphone, la sécurité, les mentions légales, les corrections, les 20 versions d'avant.
+7. Claude reconnaît lui-même qu'il peut oublier des choses et que c'est Léa qui rattrape ses erreurs.
+
+LA FIN
+- Victor essaie de faire le site tout seul en tapant « fais-moi un site » : le résultat est raté de façon visuelle et drôle (page blanche, son nom mal écrit en énorme, couleurs criardes, site qui plante…).
+- Il revient vers Léa. Elle pose ses conditions calmement : un devis, un acompte, une validation définitive.
+- La morale doit être claire en une phrase : l'outil ne fait pas le métier, c'est celui qui sait s'en servir et vérifier qui fait la différence.
+- Une chute drôle qui résout la tension du hook (idéalement de Claude, pince-sans-rire).
+- Termine par une question pour les commentaires (par ex. « Et toi, ton pire client, il t'a dit quoi ? » ou mieux).
+
+CE QUE JE VEUX EN SORTIE
+1. Les 3 hooks proposés (2 ou 3 répliques chacun) et lequel tu choisis, en une phrase.
+2. Le sketch complet, une réplique par ligne, sous cette forme exacte :
+   QUI : texte de la réplique   [indication de jeu en anglais entre crochets, ex. [smug], [annoyed], [whispering]]   (ce qu'on voit à l'écran, en une phrase courte)
+3. 180 à 230 mots de dialogue au total (environ 60 à 70 secondes).
+4. Aucun chiffre, aucun prix, aucune statistique. Pas de nom de vraie personne, d'école, d'association ou d'entreprise. Pas d'insulte grossière. Victor doit être drôle, pas méchant.

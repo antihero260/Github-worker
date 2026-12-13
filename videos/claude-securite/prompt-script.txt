@@ -1,0 +1,35 @@
+Tu es un scénariste de sketchs TikTok viraux (format vertical, 60 à 70 secondes). Écris-moi un sketch drôle, vivant et naturel, en français parlé, sur le thème : « Le site fait en 5 minutes avec l'IA… et tout ce qu'il a oublié ».
+
+LE FORMAT
+- Série « Claude au bureau » : des personnages 3D dans un bureau de nuit, en ville. Dialogue uniquement (pas de narrateur).
+- Personnages :
+  • CLAUDE : petit robot orange en forme de cube. Calme, précis, pince-sans-rire. Il sait ce qu'il faut vérifier.
+  • MARC : collègue très fier : il a fait le site de sa boutique « en un seul prompt, en 5 minutes ». Il pense que c'est fini.
+  • LÉA : développeuse web. Directe, un peu blasée. Elle voit tout de suite ce qui manque.
+  • L'INCONNU : silhouette à capuche, visage caché, ne parle presque pas (une ou deux répliques maximum, chuchotées). Il représente un pirate.
+- Répliques très courtes (3 à 12 mots), ping-pong rapide, vraies réactions (panique, silences gênés, mauvaise foi de Marc). Ça doit être drôle, pas un cours.
+
+LE HOOK (le plus important)
+- Les 3 premières secondes décident de tout : une image forte et une tension immédiate (par ex. l'Inconnu qui tape quelque chose dans la barre de recherche du site de Marc, ou Marc qui annonce fièrement « 5 minutes ! » juste avant la catastrophe). Pas de présentation, pas de « Bonjour ».
+- Ne résous la tension qu'à la fin.
+- Propose 3 hooks différents, puis écris le sketch complet avec le meilleur.
+
+LES FAITS À UTILISER (n'en invente AUCUN autre, ne donne aucun chiffre)
+1. Injection SQL : un pirate tape un bout de code dans un champ du site (barre de recherche, formulaire). Si le site colle ce texte tel quel dans sa requête à la base de données, le pirate peut lire, modifier ou effacer les données (comptes, e-mails, mots de passe). C'est une des failles les plus connues du web.
+2. La protection : des « requêtes préparées », pour que ce qu'on tape soit toujours lu comme du texte, jamais comme une commande ; vérifier chaque champ ; ne jamais afficher les messages d'erreur techniques aux visiteurs.
+3. Cookies : dès qu'un site affiche de la publicité ou mesure son audience, il doit demander l'accord du visiteur, avec un vrai bouton « Refuser ». (Jeu de mots possible : Marc croit qu'on parle de biscuits.)
+4. Mentions légales et politique de confidentialité : un site doit dire qui l'édite, qui l'héberge, et ce qu'il fait des données des visiteurs. En Côte d'Ivoire, c'est encadré par la loi sur la protection des données personnelles (loi n° 2013-450) et l'ARTCI ; en Europe, par le RGPD. Sans ça, on s'expose à des problèmes juridiques sérieux.
+5. Un code peut fonctionner sans être sûr : l'IA peut écrire un site qui marche mais qui laisse passer une faille, si personne ne pense à lui demander de vérifier. Claude le reconnaît lui-même.
+
+LA FIN
+- Claude et Léa réparent : requêtes préparées, bannière de cookies, mentions légales. Marc comprend enfin.
+- La morale doit être claire en une phrase : un beau site, c'est l'emballage ; la sécurité et la conformité, c'est ce qui protège tout le monde. L'IA va vite, mais il faut quelqu'un qui sait quoi vérifier.
+- Une chute drôle qui résout la tension du hook (par ex. l'Inconnu qui revient, retape son code… et tombe sur la bannière de cookies, ou se fait refuser poliment).
+- Termine par une question pour les commentaires (« Et ton site, il a ses mentions légales ? » ou mieux).
+
+CE QUE JE VEUX EN SORTIE
+1. Les 3 hooks proposés (2 ou 3 répliques chacun) et lequel tu choisis, en une phrase.
+2. Le sketch complet, une réplique par ligne, sous cette forme exacte :
+   QUI : texte de la réplique   [indication de jeu en anglais entre crochets, ex. [smug], [panicked], [whispering]]   (ce qu'on voit à l'écran, en une phrase courte)
+3. 180 à 230 mots de dialogue au total (environ 60 à 70 secondes).
+4. Aucun chiffre en dehors du numéro de la loi. Ne montre pas de vrai code d'attaque utilisable : on voit juste l'Inconnu taper « un bout de code bizarre ». Pas de nom de vraie personne ni de vraie entreprise. Pas d'insulte grossière.

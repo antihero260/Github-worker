@@ -1,0 +1,72 @@
+<!-- Tu crées un notebook. Tu ajoutes une source, tu choisis YouTube, et tu colles le lien de la vidéo. Puis tu demandes : « Donne-moi les 10 points clés pour l'examen. » (15.88 → 24.12 s). Écrit par tools/construire-scenes.py. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s05-tuto" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div id="s05-tuto-cam" class="sc-cam">
+        <div id="s05-tuto-cadre" class="sc-cadre">
+        <div class="decor"><div class="ciel" style="background: radial-gradient(ellipse 90% 60% at 50% 45%, #123a63 0%, #0b1220 78%)"></div><i id="s05-tuto-ray" class="rayons"></i></div>
+        <div id="n-tel" class="tel" style="left: 250px; top: 370px; width: 580px; height: 990px; opacity: 0"><i class="tel-cam"></i><div class="tel-ecran"><div id="n-a" class="nb"><div class="nb-tete"><svg viewBox="0 0 100 100"><defs><linearGradient id="n-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8" /><stop offset="0.55" stop-color="#6366F1" /><stop offset="1" stop-color="#C084FC" /></linearGradient></defs><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="url(#n-g1)" /></svg>Gemini Notebook</div><div class="nb-h">Mes notebooks</div><div id="n-a-btn" class="nb-btn">+ Nouveau notebook</div><div class="nb-carte">Biologie — révisions</div><div class="nb-carte">Histoire — chapitre 3</div></div><div id="n-b" class="nb" style="opacity: 0"><div class="nb-tete"><svg viewBox="0 0 100 100"><defs><linearGradient id="n-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8" /><stop offset="0.55" stop-color="#6366F1" /><stop offset="1" stop-color="#C084FC" /></linearGradient></defs><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="url(#n-g2)" /></svg>Sans titre</div><div class="nb-gris">Ajoute une source pour commencer.</div><div id="n-b-btn" class="nb-btn">+ Ajouter une source</div><div id="n-f" class="nb-feuille" style="opacity: 0"><h4>Ajouter une source</h4><div class="nb-opt"><i></i>PDF</div><div class="nb-opt"><i></i>Site web</div><div id="n-yt" class="nb-opt"><i class="yt"></i>YouTube</div><div class="nb-opt"><i></i>Texte copié</div></div></div><div id="n-c" class="nb" style="opacity: 0"><div class="nb-tete"><svg viewBox="0 0 100 100"><defs><linearGradient id="n-g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8" /><stop offset="0.55" stop-color="#6366F1" /><stop offset="1" stop-color="#C084FC" /></linearGradient></defs><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="url(#n-g3)" /></svg>Lien YouTube</div><div class="nb-champ"><em id="n-c-vide">Colle le lien ici</em><span id="n-c-lien" style="opacity: 0">youtube.com/watch?v=cours-complet-2h</span></div><div id="n-c-ap" class="nb-apercu" style="opacity: 0"><div class="v"><div id="n-c-v-0" class="vplein" style="opacity: 0"><video id="n-c-v-0-v" class="clip" src="assets/video/cours-tableau.mp4" data-start="4.27" data-duration="4.07" data-track-index="5" muted playsinline></video></div></div><p>Cours complet <span>· 2:03:00</span></p></div><div id="n-c-ok" class="nb-ok" style="opacity: 0">✓ Source ajoutée</div></div><div id="n-d" class="nb" style="opacity: 0"><div class="nb-tete"><svg viewBox="0 0 100 100"><defs><linearGradient id="n-g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8" /><stop offset="0.55" stop-color="#6366F1" /><stop offset="1" stop-color="#C084FC" /></linearGradient></defs><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="url(#n-g4)" /></svg>Biologie — révisions</div><div class="nb-chip">1 source · Cours complet (2 h)</div><div id="n-moi" class="nb-moi" style="opacity: 0">Donne-moi les 10 points clés pour l’examen</div><div id="n-saisie" class="nb-saisie"><em id="n-d-vide">Pose une question…</em><span id="n-d-txt"></span><i id="n-env" class="nb-env"></i></div></div></div></div>
+        <svg id="n-tom" class="perso" viewBox="-30 -20 160 290" style="left: 877px; top: 1063px; width: 166px; height: 300px"><g id="n-tom-vie"><g id="n-tom-corps"><g id="n-tom-jg"><g class="c"><rect x="24" y="136" width="24" height="112" rx="8" /></g><g class="p" style="--pc: #38BDF8"><rect x="24" y="136" width="24" height="112" rx="8" /></g></g><g id="n-tom-jd"><g class="c"><rect x="52" y="136" width="24" height="112" rx="8" /></g><g class="p" style="--pc: #38BDF8"><rect x="52" y="136" width="24" height="112" rx="8" /></g></g><g id="n-tom-tronc"><g class="c"><rect x="22" y="52" width="56" height="94" rx="12" /></g><g class="p" style="--pc: #38BDF8"><rect x="22" y="52" width="56" height="94" rx="12" /></g><rect x="30" y="60" width="40" height="7" rx="3.5" fill="rgba(11,18,32,0.25)" /></g><g id="n-tom-bg"><g class="c"><rect x="2" y="54" width="18" height="86" rx="9" /></g><g class="p" style="--pc: #38BDF8"><rect x="2" y="54" width="18" height="86" rx="9" /></g></g><g id="n-tom-bd"><g class="c"><rect x="80" y="54" width="18" height="86" rx="9" /></g><g class="p" style="--pc: #38BDF8"><rect x="80" y="54" width="18" height="86" rx="9" /></g></g><g id="n-tom-tete"><g class="c"><circle cx="50" cy="24" r="22" /></g><g class="p" style="--pc: #38BDF8"><circle cx="50" cy="24" r="22" /></g><g><g id="n-tom-yeux"><circle cx="41" cy="20" r="6.5" fill="#fff" /><circle cx="59" cy="20" r="6.5" fill="#fff" /><g id="n-tom-pup"><circle cx="42" cy="21" r="3" fill="#0B1220" /><circle cx="60" cy="21" r="3" fill="#0B1220" /></g></g><path id="n-tom-bouche" d="M41 32 Q50 40 59 32" fill="none" stroke="#0B1220" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M28 12 Q34 -6 50 -4 Q66 -6 72 12 Q62 4 50 6 Q38 4 28 12 Z" fill="#0B1220" /></g></g></g></g></svg>
+        <i id="n-t1" class="tap" style="left: 490px; top: 640px; opacity: 0"></i>
+        <i id="n-t2" class="tap" style="left: 490px; top: 605px; opacity: 0"></i>
+        <i id="n-t3" class="tap" style="left: 430px; top: 1068px; opacity: 0"></i>
+        <i id="n-t4" class="tap" style="left: 690px; top: 1214px; opacity: 0"></i>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-tuto-cam", { filter: "blur(14px)", scale: 1.12 }, { filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power2.out" }, 0);
+    tl.to("#s05-tuto-cam", { scale: 1.04, duration: 7.84, ease: "none" }, 0.18);
+    tl.fromTo("#s05-tuto-ray", { rotation: 0 }, { rotation: 60, duration: 8.24, ease: "none" }, 0);
+    tl.set("#n-c-v-0", { opacity: 1 }, 4.27);
+    tl.fromTo("#n-c-v-0", { scale: 1.18 }, { scale: 1.02, duration: 3.97, ease: "power2.out", immediateRender: false }, 4.27);
+    tl.fromTo("#n-tel", { opacity: 0, y: 200, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(1.8)", immediateRender: false }, 0.02);
+    tl.fromTo("#n-tom-vie", { y: 0 }, { y: -5, duration: 0.42, repeat: 18, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.0);
+    tl.to("#n-tom-yeux", { scaleY: 0.1, duration: 0.06, yoyo: true, repeat: 1, svgOrigin: "50 20" }, 0.7);
+    tl.to("#n-tom-yeux", { scaleY: 0.1, duration: 0.06, yoyo: true, repeat: 1, svgOrigin: "50 20" }, 3.233);
+    tl.to("#n-tom-yeux", { scaleY: 0.1, duration: 0.06, yoyo: true, repeat: 1, svgOrigin: "50 20" }, 5.767);
+    tl.to("#n-tom-bg", { rotation: 60, svgOrigin: "11 62", duration: 0.18, ease: "back.out(2)" }, 0.2);
+    tl.to("#n-tom-pup", { x: -5, y: 0, duration: 0.15 }, 0.0);
+    tl.set("#s05-tuto-cadre", { x: 0, y: 210, scale: 1.05 }, 0);
+    tl.to("#s05-tuto-cadre", { x: 0, y: 442, scale: 1.3, duration: 0.28, ease: "power3.inOut" }, 0.02);
+    tl.to("#s05-tuto-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.14 }, { filter: "blur(0px)", duration: 0.14 }] }, 0.02);
+    tl.fromTo("#n-t1", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.35, ease: "power2.out", immediateRender: false }, 0.53);
+    tl.fromTo("#n-a-btn", { scale: 1 }, { scale: 0.94, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, 0.53);
+    tl.to("#n-a", { opacity: 0, x: -60, duration: 0.16 }, 0.75);
+    tl.fromTo("#n-b", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 0.81);
+    tl.fromTo("#n-t2", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.35, ease: "power2.out", immediateRender: false }, 1.82);
+    tl.fromTo("#n-f", { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, 1.97);
+    tl.to("#s05-tuto-cadre", { x: 0, y: -135, scale: 1.35, duration: 0.28, ease: "power3.inOut" }, 2.38);
+    tl.to("#s05-tuto-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.14 }, { filter: "blur(0px)", duration: 0.14 }] }, 2.38);
+    tl.fromTo("#n-yt", { backgroundColor: "#0f172a" }, { backgroundColor: "#7f1d1d", duration: 0.15, immediateRender: false }, 3.16);
+    tl.fromTo("#n-t3", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.35, ease: "power2.out", immediateRender: false }, 3.21);
+    tl.to("#n-b", { opacity: 0, x: -60, duration: 0.16 }, 3.46);
+    tl.fromTo("#n-c", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 3.52);
+    tl.to("#s05-tuto-cadre", { x: 0, y: 338, scale: 1.3, duration: 0.28, ease: "power3.inOut" }, 3.67);
+    tl.to("#s05-tuto-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.14 }, { filter: "blur(0px)", duration: 0.14 }] }, 3.67);
+    tl.set("#n-c-vide", { opacity: 0 }, 3.89);
+    tl.fromTo("#n-c-lien", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.14, immediateRender: false }, 3.89);
+    tl.fromTo("#n-c-ap", { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(1.8)", immediateRender: false }, 4.27);
+    tl.fromTo("#n-c-ok", { opacity: 0, y: 20, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(1.8)", immediateRender: false }, 4.8);
+    tl.to("#s05-tuto-cadre", { x: 0, y: 100, scale: 1.25, duration: 0.4, ease: "power3.inOut" }, 4.46);
+    tl.to("#s05-tuto-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.2 }, { filter: "blur(0px)", duration: 0.2 }] }, 4.46);
+    tl.to("#n-c", { opacity: 0, x: -60, duration: 0.16 }, 5.31);
+    tl.fromTo("#n-d", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 5.37);
+    tl.to("#s05-tuto-cadre", { x: 0, y: -72, scale: 1.2, duration: 0.3, ease: "power3.inOut" }, 5.74);
+    tl.to("#s05-tuto-cadre", { keyframes: [{ filter: "blur(9px)", duration: 0.15 }, { filter: "blur(0px)", duration: 0.15 }] }, 5.74);
+    tl.set("#n-d-vide", { opacity: 0 }, 6.35);
+    const q1 = { v: 0 };
+    tl.fromTo(q1, { v: 0 }, { v: 42, duration: 1.62, ease: "none", immediateRender: false, onUpdate: () => { document.querySelector("#n-d-txt").textContent = "Donne-moi les 10 points cl\u00e9s pour l\u2019examen".slice(0, Math.round(q1.v)); } }, 6.35);
+    tl.to("#n-tom-bd", { rotation: -40, svgOrigin: "89 62", duration: 0.15, ease: "power2.out" }, 6.4);
+    tl.to("#n-tom-bg", { rotation: 0, svgOrigin: "11 62", duration: 0.15, ease: "power2.out" }, 6.4);
+    tl.fromTo("#n-t4", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.35, ease: "power2.out", immediateRender: false }, 8.04);
+    tl.to("#s05-tuto-cam", { scale: 1.25, filter: "blur(14px)", duration: 0.2, ease: "power3.in" }, 8.04);
+    window.__timelines["s05-tuto"] = tl;
+  </script>
+</template>

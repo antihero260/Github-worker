@@ -1,0 +1,38 @@
+Tu es un scénariste de sketchs TikTok viraux (format vertical, 60 à 70 secondes). Écris-moi un sketch drôle, vivant et naturel, en français parlé, sur le thème : « ChatGPT ou Claude : lequel prendre ? ».
+
+LE FORMAT
+- Série « Claude au bureau » : des personnages 3D dans un bureau de nuit, en ville. Dialogue uniquement (pas de narrateur).
+- Personnages :
+  • CLAUDE : petit robot orange en forme de cube. Calme, précis, pince-sans-rire, un peu fier de son code.
+  • GPT : robot en forme de sphère blanche avec un anneau vert lumineux. Frimeur, rapide, bavard, sûr de lui.
+  • LÉA : employée, directe, un peu fatiguée de leurs disputes. C'est elle qui doit choisir.
+  • MARC : collègue, arbitre de mauvaise foi, compte les points.
+- Répliques très courtes (3 à 12 mots), ping-pong rapide, vraies réactions (interruptions, silences gênés, mauvaise foi, piques). Pas de phrases qui ressemblent à une fiche produit ou à une liste. Ça doit sonner comme une vraie engueulade de bureau, pas comme un comparatif lu à voix haute.
+
+LE HOOK (le plus important)
+- Les 3 premières secondes décident de tout : on doit entrer directement dans un conflit avec un enjeu fort et une image forte (pas de présentation, pas de « Bonjour », pas de « J'ai une question »).
+- Le spectateur doit vouloir connaître la fin : pose une tension dès la première réplique et ne la résous qu'à la toute fin.
+- Propose 3 hooks différents, puis écris le sketch complet avec le meilleur.
+
+LES FAITS À UTILISER (vérifiés au 11 décembre 2026, n'en invente AUCUN autre, ne donne aucun autre chiffre)
+1. ChatGPT : plus d'un milliard de personnes l'utilisent chaque semaine.
+2. Code : Claude est en tête des classements de programmation.
+3. Images : ChatGPT crée des images (affiche, logo, portrait). Claude ne crée pas de photos ni d'illustrations, mais fait des schémas, des slides et des petites applis.
+4. Gratuit : sur ChatGPT gratuit, on discute sans limite de messages, mais avec des pubs. Claude n'a aucune pub, sur aucune offre, mais sa version gratuite est limitée.
+5. Écriture : Claude a la réputation d'être meilleur pour les textes longs (c'est une réputation, pas une mesure : le dire comme ça).
+6. Les deux ont maintenant un assistant qui travaille tout seul en arrière-plan, sur son propre ordinateur dans le cloud : chez ChatGPT ça s'appelle les « dots », chez Claude « Claude Duet ».
+7. Les dots de ChatGPT sont disponibles en Europe depuis début décembre 2026 ; Claude Duet n'est pas encore disponible en Europe (ni au Royaume-Uni, ni en Suisse). Clin d'œil possible : dans l'épisode précédent, Claude disait déjà « L'Europe, c'est bientôt. »
+8. Vidéo : aucun des deux ne fait de vidéo aujourd'hui (l'appli Sora d'OpenAI a fermé en avril 2026).
+9. Prix : l'abonnement de base payant coûte 20 dollars par mois chez les deux (ChatGPT Plus et Claude Pro).
+
+LA FIN
+- Elle doit être claire : le spectateur doit savoir lequel prendre selon son besoin (en gros : images, gratuit illimité, assistant en Europe → ChatGPT ; code, textes longs, zéro pub → Claude).
+- Puis une chute drôle qui résout la tension du hook (idéalement inattendue, et qui donne envie de revoir la vidéo).
+- Termine par une question pour les commentaires (« Et toi, tu prends lequel ? » ou mieux).
+
+CE QUE JE VEUX EN SORTIE
+1. Les 3 hooks proposés (2 ou 3 répliques chacun) et lequel tu choisis, en une phrase.
+2. Le sketch complet, une réplique par ligne, sous cette forme exacte :
+   QUI : texte de la réplique   [indication de jeu en anglais entre crochets, ex. [smug], [annoyed], [whispering]]   (ce qu'on voit à l'écran, en une phrase courte)
+3. 180 à 230 mots de dialogue au total (environ 60 à 70 secondes).
+4. Ne mets pas de chiffre ni de fait en dehors de la liste ci-dessus. Pas de prénom de vraie personne. Pas d'insulte grossière.

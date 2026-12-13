@@ -1,0 +1,1627 @@
+[
+{
+"text": "Et",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "si",
+"start": 0.2,
+"end": 0.34
+},
+{
+"text": "je",
+"start": 0.34,
+"end": 0.48
+},
+{
+"text": "te",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "disais",
+"start": 0.56,
+"end": 0.92
+},
+{
+"text": "qu",
+"start": 0.92,
+"end": 1.06
+},
+{
+"text": "'une",
+"start": 1.06,
+"end": 1.18
+},
+{
+"text": "intelligence",
+"start": 1.18,
+"end": 1.6
+},
+{
+"text": "artificielle",
+"start": 1.6,
+"end": 2.4
+},
+{
+"text": "venait",
+"start": 2.4,
+"end": 2.72
+},
+{
+"text": "peut",
+"start": 2.72,
+"end": 2.94
+},
+{
+"text": "-être",
+"start": 2.94,
+"end": 3.18
+},
+{
+"text": "de",
+"start": 3.18,
+"end": 3.36
+},
+{
+"text": "résoudre",
+"start": 3.36,
+"end": 3.74
+},
+{
+"text": "un",
+"start": 3.74,
+"end": 3.86
+},
+{
+"text": "problème",
+"start": 3.86,
+"end": 4.08
+},
+{
+"text": "mathématique",
+"start": 4.08,
+"end": 4.82
+},
+{
+"text": "sur",
+"start": 4.82,
+"end": 5.26
+},
+{
+"text": "lequel",
+"start": 5.26,
+"end": 5.5
+},
+{
+"text": "les",
+"start": 5.5,
+"end": 5.7
+},
+{
+"text": "plus",
+"start": 5.7,
+"end": 5.86
+},
+{
+"text": "grands",
+"start": 5.86,
+"end": 6.2
+},
+{
+"text": "génie",
+"start": 6.2,
+"end": 6.42
+},
+{
+"text": "du",
+"start": 6.42,
+"end": 6.58
+},
+{
+"text": "monde",
+"start": 6.58,
+"end": 6.82
+},
+{
+"text": "se",
+"start": 6.82,
+"end": 7.0
+},
+{
+"text": "cassent",
+"start": 7.0,
+"end": 7.34
+},
+{
+"text": "la",
+"start": 7.34,
+"end": 7.5
+},
+{
+"text": "tête",
+"start": 7.5,
+"end": 7.72
+},
+{
+"text": "depuis",
+"start": 7.72,
+"end": 8.02
+},
+{
+"text": "167",
+"start": 8.02,
+"end": 8.9
+},
+{
+"text": "ans",
+"start": 8.9,
+"end": 9.14
+},
+{
+"text": "?",
+"start": 9.14,
+"end": 9.8
+},
+{
+"text": "Eh",
+"start": 9.8,
+"end": 9.96
+},
+{
+"text": "bien,",
+"start": 9.96,
+"end": 10.12
+},
+{
+"text": "ce",
+"start": 10.42,
+"end": 10.58
+},
+{
+"text": "n",
+"start": 10.58,
+"end": 10.62
+},
+{
+"text": "'est",
+"start": 10.62,
+"end": 10.68
+},
+{
+"text": "pas",
+"start": 10.68,
+"end": 10.86
+},
+{
+"text": "de",
+"start": 10.86,
+"end": 10.96
+},
+{
+"text": "la",
+"start": 10.96,
+"end": 11.04
+},
+{
+"text": "science",
+"start": 11.04,
+"end": 11.2
+},
+{
+"text": "-fiction.",
+"start": 11.2,
+"end": 11.54
+},
+{
+"text": "Et",
+"start": 12.08,
+"end": 12.22
+},
+{
+"text": "lia",
+"start": 12.22,
+"end": 12.5
+},
+{
+"text": "en",
+"start": 12.5,
+"end": 12.62
+},
+{
+"text": "question,",
+"start": 12.62,
+"end": 12.94
+},
+{
+"text": "c",
+"start": 13.52,
+"end": 13.6
+},
+{
+"text": "'est",
+"start": 13.6,
+"end": 13.64
+},
+{
+"text": "Claude.",
+"start": 13.64,
+"end": 14.02
+},
+{
+"text": "Tout",
+"start": 15.0,
+"end": 15.18
+},
+{
+"text": "commence",
+"start": 15.18,
+"end": 15.5
+},
+{
+"text": "en",
+"start": 15.5,
+"end": 15.82
+},
+{
+"text": "1859",
+"start": 15.82,
+"end": 16.78
+},
+{
+"text": "avec",
+"start": 16.78,
+"end": 17.4
+},
+{
+"text": "un",
+"start": 17.4,
+"end": 17.58
+},
+{
+"text": "mathématicien",
+"start": 17.58,
+"end": 18.24
+},
+{
+"text": "allemand,",
+"start": 18.24,
+"end": 18.64
+},
+{
+"text": "Bernard",
+"start": 19.14,
+"end": 19.36
+},
+{
+"text": "Riemann.",
+"start": 19.36,
+"end": 19.9
+},
+{
+"text": "Son",
+"start": 20.58,
+"end": 20.7
+},
+{
+"text": "obsession,",
+"start": 20.7,
+"end": 21.0
+},
+{
+"text": "comprendre",
+"start": 21.72,
+"end": 22.12
+},
+{
+"text": "comment",
+"start": 22.12,
+"end": 22.58
+},
+{
+"text": "les",
+"start": 22.58,
+"end": 22.82
+},
+{
+"text": "nombres",
+"start": 22.82,
+"end": 23.02
+},
+{
+"text": "premiers",
+"start": 23.02,
+"end": 23.46
+},
+{
+"text": "sont",
+"start": 23.46,
+"end": 23.64
+},
+{
+"text": "répartis.",
+"start": 23.64,
+"end": 24.16
+},
+{
+"text": "Tu",
+"start": 24.16,
+"end": 24.82
+},
+{
+"text": "sais,",
+"start": 24.82,
+"end": 24.96
+},
+{
+"text": "les",
+"start": 25.26,
+"end": 25.3
+},
+{
+"text": "nombres",
+"start": 25.3,
+"end": 25.54
+},
+{
+"text": "comme",
+"start": 25.54,
+"end": 25.84
+},
+{
+"text": "2,",
+"start": 25.84,
+"end": 26.36
+},
+{
+"text": "3,",
+"start": 26.62,
+"end": 26.9
+},
+{
+"text": "5,",
+"start": 27.28,
+"end": 27.5
+},
+{
+"text": "7,",
+"start": 27.82,
+"end": 28.06
+},
+{
+"text": "11,",
+"start": 28.4,
+"end": 28.6
+},
+{
+"text": "13,",
+"start": 28.9,
+"end": 29.16
+},
+{
+"text": "ceux",
+"start": 29.44,
+"end": 30.06
+},
+{
+"text": "qui",
+"start": 30.06,
+"end": 30.2
+},
+{
+"text": "ne",
+"start": 30.2,
+"end": 30.3
+},
+{
+"text": "sont",
+"start": 30.3,
+"end": 30.4
+},
+{
+"text": "divisibles",
+"start": 30.4,
+"end": 30.92
+},
+{
+"text": "que",
+"start": 30.92,
+"end": 31.1
+},
+{
+"text": "par",
+"start": 31.1,
+"end": 31.28
+},
+{
+"text": "1",
+"start": 31.28,
+"end": 31.62
+},
+{
+"text": "et",
+"start": 31.62,
+"end": 31.94
+},
+{
+"text": "eux",
+"start": 31.94,
+"end": 32.1
+},
+{
+"text": "-mêmes.",
+"start": 32.1,
+"end": 32.34
+},
+{
+"text": "À",
+"start": 32.98,
+"end": 33.1
+},
+{
+"text": "première",
+"start": 33.1,
+"end": 33.3
+},
+{
+"text": "vue,",
+"start": 33.3,
+"end": 33.62
+},
+{
+"text": "leur",
+"start": 33.88,
+"end": 33.96
+},
+{
+"text": "apparition",
+"start": 33.96,
+"end": 34.4
+},
+{
+"text": "semble",
+"start": 34.4,
+"end": 34.84
+},
+{
+"text": "complètement",
+"start": 34.84,
+"end": 35.36
+},
+{
+"text": "désordonnée.",
+"start": 35.36,
+"end": 36.04
+},
+{
+"text": "Mais",
+"start": 36.6,
+"end": 36.76
+},
+{
+"text": "Riemann",
+"start": 36.76,
+"end": 37.1
+},
+{
+"text": "soupçonnait",
+"start": 37.1,
+"end": 37.66
+},
+{
+"text": "qu",
+"start": 37.66,
+"end": 37.74
+},
+{
+"text": "'une",
+"start": 37.74,
+"end": 37.82
+},
+{
+"text": "structure",
+"start": 37.82,
+"end": 38.12
+},
+{
+"text": "mathématique",
+"start": 38.12,
+"end": 38.84
+},
+{
+"text": "se",
+"start": 38.84,
+"end": 39.06
+},
+{
+"text": "cachait",
+"start": 39.06,
+"end": 39.48
+},
+{
+"text": "derrière",
+"start": 39.48,
+"end": 39.68
+},
+{
+"text": "ce",
+"start": 39.68,
+"end": 39.94
+},
+{
+"text": "désordre.",
+"start": 39.94,
+"end": 40.36
+},
+{
+"text": "Imagine",
+"start": 40.9,
+"end": 41.36
+},
+{
+"text": "une",
+"start": 41.36,
+"end": 41.74
+},
+{
+"text": "immense",
+"start": 41.74,
+"end": 42.14
+},
+{
+"text": "route",
+"start": 42.14,
+"end": 42.52
+},
+{
+"text": "sur",
+"start": 42.52,
+"end": 42.92
+},
+{
+"text": "laquelle",
+"start": 42.92,
+"end": 43.18
+},
+{
+"text": "les",
+"start": 43.18,
+"end": 43.38
+},
+{
+"text": "nombres",
+"start": 43.38,
+"end": 43.6
+},
+{
+"text": "premiers",
+"start": 43.6,
+"end": 44.04
+},
+{
+"text": "apparaissent",
+"start": 44.04,
+"end": 44.6
+},
+{
+"text": "à",
+"start": 44.6,
+"end": 44.7
+},
+{
+"text": "des",
+"start": 44.7,
+"end": 44.82
+},
+{
+"text": "endroits",
+"start": 44.82,
+"end": 45.18
+},
+{
+"text": "qui",
+"start": 45.18,
+"end": 45.34
+},
+{
+"text": "semblent",
+"start": 45.34,
+"end": 45.7
+},
+{
+"text": "presque",
+"start": 45.7,
+"end": 46.0
+},
+{
+"text": "aléatoires.",
+"start": 46.0,
+"end": 46.74
+},
+{
+"text": "On",
+"start": 47.42,
+"end": 47.56
+},
+{
+"text": "sait",
+"start": 47.56,
+"end": 47.74
+},
+{
+"text": "qu",
+"start": 47.74,
+"end": 47.88
+},
+{
+"text": "'ils",
+"start": 47.88,
+"end": 47.92
+},
+{
+"text": "deviennent",
+"start": 47.92,
+"end": 48.22
+},
+{
+"text": "de",
+"start": 48.22,
+"end": 48.4
+},
+{
+"text": "plus",
+"start": 48.4,
+"end": 48.58
+},
+{
+"text": "en",
+"start": 48.58,
+"end": 48.72
+},
+{
+"text": "plus",
+"start": 48.72,
+"end": 48.86
+},
+{
+"text": "rares",
+"start": 48.86,
+"end": 49.22
+},
+{
+"text": "quand",
+"start": 49.22,
+"end": 49.36
+},
+{
+"text": "les",
+"start": 49.36,
+"end": 49.5
+},
+{
+"text": "nombres",
+"start": 49.5,
+"end": 49.68
+},
+{
+"text": "grandissent.",
+"start": 49.68,
+"end": 50.3
+},
+{
+"text": "Mais",
+"start": 50.3,
+"end": 50.98
+},
+{
+"text": "peut",
+"start": 50.98,
+"end": 51.22
+},
+{
+"text": "-on",
+"start": 51.22,
+"end": 51.36
+},
+{
+"text": "prédire",
+"start": 51.36,
+"end": 51.78
+},
+{
+"text": "précisément",
+"start": 51.78,
+"end": 52.52
+},
+{
+"text": "leur",
+"start": 52.52,
+"end": 52.7
+},
+{
+"text": "répartition",
+"start": 52.7,
+"end": 53.32
+},
+{
+"text": "?",
+"start": 53.32,
+"end": 54.02
+},
+{
+"text": "C",
+"start": 54.02,
+"end": 54.36
+},
+{
+"text": "'est",
+"start": 54.36,
+"end": 54.4
+},
+{
+"text": "là",
+"start": 54.4,
+"end": 54.58
+},
+{
+"text": "qu",
+"start": 54.58,
+"end": 54.72
+},
+{
+"text": "'intervient",
+"start": 54.72,
+"end": 55.12
+},
+{
+"text": "l",
+"start": 55.12,
+"end": 55.28
+},
+{
+"text": "'hypothèse",
+"start": 55.28,
+"end": 55.66
+},
+{
+"text": "de",
+"start": 55.66,
+"end": 55.8
+},
+{
+"text": "Riemann.",
+"start": 55.8,
+"end": 56.14
+},
+{
+"text": "Riemann",
+"start": 57.02,
+"end": 57.56
+},
+{
+"text": "a",
+"start": 57.56,
+"end": 57.8
+},
+{
+"text": "étudié",
+"start": 57.8,
+"end": 58.16
+},
+{
+"text": "une",
+"start": 58.16,
+"end": 58.28
+},
+{
+"text": "fonction",
+"start": 58.28,
+"end": 58.66
+},
+{
+"text": "appelée",
+"start": 58.66,
+"end": 59.16
+},
+{
+"text": "la",
+"start": 59.16,
+"end": 59.28
+},
+{
+"text": "fonction",
+"start": 59.28,
+"end": 59.52
+},
+{
+"text": "zeta.",
+"start": 59.52,
+"end": 60.18
+},
+{
+"text": "Cette",
+"start": 60.72,
+"end": 60.9
+},
+{
+"text": "fonction",
+"start": 60.9,
+"end": 61.24
+},
+{
+"text": "possède",
+"start": 61.24,
+"end": 61.64
+},
+{
+"text": "des",
+"start": 61.64,
+"end": 61.82
+},
+{
+"text": "points",
+"start": 61.82,
+"end": 62.0
+},
+{
+"text": "particuliers",
+"start": 62.0,
+"end": 62.7
+},
+{
+"text": "appelés",
+"start": 62.7,
+"end": 63.18
+},
+{
+"text": "les",
+"start": 63.18,
+"end": 63.34
+},
+{
+"text": "zéro.",
+"start": 63.34,
+"end": 63.68
+},
+{
+"text": "Son",
+"start": 64.26,
+"end": 64.48
+},
+{
+"text": "hypothèse",
+"start": 64.48,
+"end": 65.06
+},
+{
+"text": "affirme",
+"start": 65.06,
+"end": 65.56
+},
+{
+"text": "que",
+"start": 65.56,
+"end": 65.72
+},
+{
+"text": "tous",
+"start": 65.72,
+"end": 65.98
+},
+{
+"text": "ces",
+"start": 65.98,
+"end": 66.22
+},
+{
+"text": "zéro",
+"start": 66.22,
+"end": 66.48
+},
+{
+"text": "non",
+"start": 66.48,
+"end": 66.76
+},
+{
+"text": "-trivio",
+"start": 66.76,
+"end": 67.22
+},
+{
+"text": "se",
+"start": 67.22,
+"end": 67.7
+},
+{
+"text": "trouvent",
+"start": 67.7,
+"end": 67.98
+},
+{
+"text": "exactement",
+"start": 67.98,
+"end": 68.56
+},
+{
+"text": "sur",
+"start": 68.56,
+"end": 69.02
+},
+{
+"text": "une",
+"start": 69.02,
+"end": 69.18
+},
+{
+"text": "même",
+"start": 69.18,
+"end": 69.38
+},
+{
+"text": "ligne",
+"start": 69.38,
+"end": 69.66
+},
+{
+"text": "verticale.",
+"start": 69.66,
+"end": 70.68
+},
+{
+"text": "Celle",
+"start": 70.68,
+"end": 71.1
+},
+{
+"text": "dont",
+"start": 71.1,
+"end": 71.26
+},
+{
+"text": "la",
+"start": 71.26,
+"end": 71.38
+},
+{
+"text": "partie",
+"start": 71.38,
+"end": 71.64
+},
+{
+"text": "réelle",
+"start": 71.64,
+"end": 72.16
+},
+{
+"text": "vaut",
+"start": 72.16,
+"end": 72.5
+},
+{
+"text": "un",
+"start": 72.5,
+"end": 72.72
+},
+{
+"text": "demi.",
+"start": 72.72,
+"end": 72.96
+},
+{
+"text": "Mais",
+"start": 73.8,
+"end": 73.94
+},
+{
+"text": "pourquoi",
+"start": 73.94,
+"end": 74.34
+},
+{
+"text": "est",
+"start": 74.34,
+"end": 74.52
+},
+{
+"text": "-ce",
+"start": 74.52,
+"end": 74.62
+},
+{
+"text": "important",
+"start": 74.62,
+"end": 74.94
+},
+{
+"text": "?",
+"start": 74.94,
+"end": 75.66
+},
+{
+"text": "Parce",
+"start": 75.66,
+"end": 75.88
+},
+{
+"text": "que",
+"start": 75.88,
+"end": 76.04
+},
+{
+"text": "cela",
+"start": 76.04,
+"end": 76.18
+},
+{
+"text": "permettrait",
+"start": 76.18,
+"end": 76.68
+},
+{
+"text": "de",
+"start": 76.68,
+"end": 76.84
+},
+{
+"text": "mieux",
+"start": 76.84,
+"end": 77.06
+},
+{
+"text": "comprendre",
+"start": 77.06,
+"end": 77.52
+},
+{
+"text": "et",
+"start": 77.52,
+"end": 77.82
+},
+{
+"text": "contrôler",
+"start": 77.82,
+"end": 78.3
+},
+{
+"text": "les",
+"start": 78.3,
+"end": 78.5
+},
+{
+"text": "écarts",
+"start": 78.5,
+"end": 78.9
+},
+{
+"text": "entre",
+"start": 78.9,
+"end": 79.22
+},
+{
+"text": "nos",
+"start": 79.22,
+"end": 79.4
+},
+{
+"text": "estimations",
+"start": 79.4,
+"end": 80.1
+},
+{
+"text": "et",
+"start": 80.1,
+"end": 80.52
+},
+{
+"text": "la",
+"start": 80.52,
+"end": 80.64
+},
+{
+"text": "véritable",
+"start": 80.64,
+"end": 81.18
+},
+{
+"text": "répartition",
+"start": 81.18,
+"end": 81.84
+},
+{
+"text": "des",
+"start": 81.84,
+"end": 82.02
+},
+{
+"text": "nombres",
+"start": 82.02,
+"end": 82.22
+},
+{
+"text": "premiers.",
+"start": 82.22,
+"end": 82.66
+},
+{
+"text": "Et",
+"start": 83.46,
+"end": 83.6
+},
+{
+"text": "maintenant,",
+"start": 83.6,
+"end": 83.92
+},
+{
+"text": "retour",
+"start": 84.36,
+"end": 84.56
+},
+{
+"text": "en",
+"start": 84.56,
+"end": 84.8
+},
+{
+"text": "2026.",
+"start": 84.8,
+"end": 85.44
+},
+{
+"text": "Un",
+"start": 86.24,
+"end": 86.32
+},
+{
+"text": "mathématicien",
+"start": 86.32,
+"end": 86.98
+},
+{
+"text": "d",
+"start": 86.98,
+"end": 87.12
+},
+{
+"text": "'entropique,",
+"start": 87.12,
+"end": 87.64
+},
+{
+"text": "Levent",
+"start": 88.0,
+"end": 88.26
+},
+{
+"text": "Alpege,",
+"start": 88.26,
+"end": 88.94
+},
+{
+"text": "affirme",
+"start": 89.34,
+"end": 89.68
+},
+{
+"text": "avoir",
+"start": 89.68,
+"end": 89.82
+},
+{
+"text": "trouvé",
+"start": 89.82,
+"end": 90.14
+},
+{
+"text": "une",
+"start": 90.14,
+"end": 90.32
+},
+{
+"text": "démonstration",
+"start": 90.32,
+"end": 90.96
+},
+{
+"text": "avec",
+"start": 90.96,
+"end": 91.32
+},
+{
+"text": "l",
+"start": 91.32,
+"end": 91.52
+},
+{
+"text": "'aide",
+"start": 91.52,
+"end": 91.56
+},
+{
+"text": "de",
+"start": 91.56,
+"end": 91.74
+},
+{
+"text": "Claude.",
+"start": 91.74,
+"end": 92.14
+},
+{
+"text": "Le",
+"start": 92.7,
+"end": 92.82
+},
+{
+"text": "plus",
+"start": 92.82,
+"end": 92.96
+},
+{
+"text": "impressionnant",
+"start": 92.96,
+"end": 93.52
+},
+{
+"text": "?",
+"start": 93.52,
+"end": 94.04
+},
+{
+"text": "Cette",
+"start": 94.04,
+"end": 94.22
+},
+{
+"text": "démonstration",
+"start": 94.22,
+"end": 94.86
+},
+{
+"text": "a",
+"start": 94.86,
+"end": 95.14
+},
+{
+"text": "été",
+"start": 95.14,
+"end": 95.28
+},
+{
+"text": "formalisée",
+"start": 95.28,
+"end": 95.9
+},
+{
+"text": "avec",
+"start": 95.9,
+"end": 96.16
+},
+{
+"text": "Lean,",
+"start": 96.16,
+"end": 96.56
+},
+{
+"text": "un",
+"start": 96.96,
+"end": 97.14
+},
+{
+"text": "système",
+"start": 97.14,
+"end": 97.44
+},
+{
+"text": "informatique",
+"start": 97.44,
+"end": 98.0
+},
+{
+"text": "capable",
+"start": 98.0,
+"end": 98.42
+},
+{
+"text": "de",
+"start": 98.42,
+"end": 98.76
+},
+{
+"text": "vérifier",
+"start": 98.76,
+"end": 99.18
+},
+{
+"text": "rigoureusement",
+"start": 99.18,
+"end": 99.94
+},
+{
+"text": "les",
+"start": 99.94,
+"end": 100.14
+},
+{
+"text": "preuves",
+"start": 100.14,
+"end": 100.42
+},
+{
+"text": "mathématiques.",
+"start": 100.42,
+"end": 100.98
+},
+{
+"text": "Alors,",
+"start": 101.66,
+"end": 102.14
+},
+{
+"text": "est",
+"start": 102.64,
+"end": 102.74
+},
+{
+"text": "-ce",
+"start": 102.74,
+"end": 102.8
+},
+{
+"text": "que",
+"start": 102.8,
+"end": 102.9
+},
+{
+"text": "l",
+"start": 102.9,
+"end": 103.0
+},
+{
+"text": "'intelligence",
+"start": 103.0,
+"end": 103.4
+},
+{
+"text": "artificielle",
+"start": 103.4,
+"end": 104.16
+},
+{
+"text": "vient",
+"start": 104.16,
+"end": 104.34
+},
+{
+"text": "de",
+"start": 104.34,
+"end": 104.5
+},
+{
+"text": "résoudre",
+"start": 104.5,
+"end": 105.0
+},
+{
+"text": "un",
+"start": 105.0,
+"end": 105.12
+},
+{
+"text": "des",
+"start": 105.12,
+"end": 105.26
+},
+{
+"text": "plus",
+"start": 105.26,
+"end": 105.44
+},
+{
+"text": "grands",
+"start": 105.44,
+"end": 105.8
+},
+{
+"text": "mystères",
+"start": 105.8,
+"end": 106.24
+},
+{
+"text": "des",
+"start": 106.24,
+"end": 106.36
+},
+{
+"text": "mathématiques",
+"start": 106.36,
+"end": 106.88
+},
+{
+"text": "?",
+"start": 106.88,
+"end": 107.42
+},
+{
+"text": "C",
+"start": 107.42,
+"end": 107.66
+},
+{
+"text": "'est",
+"start": 107.66,
+"end": 107.74
+},
+{
+"text": "potentiellement",
+"start": 107.74,
+"end": 108.46
+},
+{
+"text": "historique.",
+"start": 108.46,
+"end": 109.16
+},
+{
+"text": "Mais",
+"start": 109.68,
+"end": 109.86
+},
+{
+"text": "les",
+"start": 109.86,
+"end": 109.96
+},
+{
+"text": "mathématiciens",
+"start": 109.96,
+"end": 110.64
+},
+{
+"text": "doivent",
+"start": 110.64,
+"end": 110.82
+},
+{
+"text": "encore",
+"start": 110.82,
+"end": 111.1
+},
+{
+"text": "examiner",
+"start": 111.1,
+"end": 111.78
+},
+{
+"text": "et",
+"start": 111.78,
+"end": 111.98
+},
+{
+"text": "comprendre",
+"start": 111.98,
+"end": 112.42
+},
+{
+"text": "cette",
+"start": 112.42,
+"end": 112.74
+},
+{
+"text": "démonstration",
+"start": 112.74,
+"end": 113.4
+},
+{
+"text": "en",
+"start": 113.4,
+"end": 113.56
+},
+{
+"text": "profondeur.",
+"start": 113.56,
+"end": 114.22
+},
+{
+"text": "Une",
+"start": 114.7,
+"end": 114.9
+},
+{
+"text": "chose",
+"start": 114.9,
+"end": 115.14
+},
+{
+"text": "est",
+"start": 115.14,
+"end": 115.24
+},
+{
+"text": "sûre.",
+"start": 115.24,
+"end": 115.64
+},
+{
+"text": "L",
+"start": 116.06,
+"end": 116.18
+},
+{
+"text": "'intelligence",
+"start": 116.18,
+"end": 116.58
+},
+{
+"text": "artificielle",
+"start": 116.58,
+"end": 117.38
+},
+{
+"text": "est",
+"start": 117.38,
+"end": 117.56
+},
+{
+"text": "peut",
+"start": 117.56,
+"end": 117.8
+},
+{
+"text": "-être",
+"start": 117.8,
+"end": 118.04
+},
+{
+"text": "en",
+"start": 118.04,
+"end": 118.2
+},
+{
+"text": "train",
+"start": 118.2,
+"end": 118.32
+},
+{
+"text": "de",
+"start": 118.32,
+"end": 118.46
+},
+{
+"text": "changer",
+"start": 118.46,
+"end": 118.8
+},
+{
+"text": "notre",
+"start": 118.8,
+"end": 119.02
+},
+{
+"text": "façon",
+"start": 119.02,
+"end": 119.44
+},
+{
+"text": "de",
+"start": 119.44,
+"end": 119.62
+},
+{
+"text": "faire",
+"start": 119.62,
+"end": 119.78
+},
+{
+"text": "des",
+"start": 119.78,
+"end": 119.92
+},
+{
+"text": "mathématiques.",
+"start": 119.92,
+"end": 120.48
+}
+]

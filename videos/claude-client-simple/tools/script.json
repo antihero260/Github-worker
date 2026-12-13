@@ -1,0 +1,186 @@
+{
+ "voix": {
+  "VICTOR": "1CRtnGIBWpqgmk46JFQu",
+  "LEA": "fBpCO0Kf0krKLYGOu65w",
+  "MARC": "kENkNtk0xyzG09WW40xE",
+  "CLAUDE": "MIuhjMla9d1GsjEn0qCp"
+ },
+ "repliques": [
+  [
+   "VICTOR",
+   "Léa, pourquoi te payer ? Claude fait tout."
+  ],
+  [
+   "MARC",
+   "Ah, ça commence bien."
+  ],
+  [
+   "LEA",
+   "Bon… tu as regardé le site ?"
+  ],
+  [
+   "VICTOR",
+   "Oui. Finalement, le bleu, j'aime pas."
+  ],
+  [
+   "LEA",
+   "Tu l'as validé hier."
+  ],
+  [
+   "VICTOR",
+   "Hier, j'aimais bien."
+  ],
+  [
+   "CLAUDE",
+   "Je conserve cette phrase dans les archives."
+  ],
+  [
+   "VICTOR",
+   "Mets du rouge. Et ma photo partout."
+  ],
+  [
+   "LEA",
+   "Même sur la page de contact ?"
+  ],
+  [
+   "VICTOR",
+   "Bah oui. Faut humaniser l'entreprise."
+  ],
+  [
+   "MARC",
+   "Quelle entreprise ? C'est devenu son album de famille."
+  ],
+  [
+   "LEA",
+   "Claude, corrige ton formulaire, il n'envoie rien."
+  ],
+  [
+   "CLAUDE",
+   "Effectivement. J'avais oublié de le connecter."
+  ],
+  [
+   "VICTOR",
+   "Bon, c'est simple, il suffit de demander."
+  ],
+  [
+   "MARC",
+   "Ça fait un."
+  ],
+  [
+   "VICTOR",
+   "Tu comptes vraiment me facturer ça ?"
+  ],
+  [
+   "LEA",
+   "Bah oui, Victor. C'est mon travail."
+  ],
+  [
+   "VICTOR",
+   "Mais t'as utilisé l'IA, ça t'a rien coûté !"
+  ],
+  [
+   "LEA",
+   "Tiens, fais-le toi-même."
+  ],
+  [
+   "VICTOR",
+   "Regarde, c'est simple. Fais-moi un site."
+  ],
+  [
+   "MARC",
+   "Ça fait deux."
+  ],
+  [
+   "VICTOR",
+   "Pourquoi mon nom, c'est « Victore » ?"
+  ],
+  [
+   "CLAUDE",
+   "Félicitations pour votre salon de toilettage canin."
+  ],
+  [
+   "VICTOR",
+   "Mais je vends des meubles !"
+  ],
+  [
+   "LEA",
+   "Clique sur contact."
+  ],
+  [
+   "VICTOR",
+   "Ça me renvoie sur ma photo !"
+  ],
+  [
+   "MARC",
+   "Ah bah, la photo, c'est réussi."
+  ],
+  [
+   "VICTOR",
+   "Léa… t'es dispo demain ?"
+  ],
+  [
+   "LEA",
+   "Devis signé, acompte versé, validation définitive."
+  ],
+  [
+   "VICTOR",
+   "D'accord… mais on garde ma photo ?"
+  ],
+  [
+   "LEA",
+   "Sur la page À propos."
+  ],
+  [
+   "LEA",
+   "L'outil aide. Savoir l'utiliser et vérifier, c'est le métier."
+  ],
+  [
+   "CLAUDE",
+   "Je retire Léa du devis, du coup ?"
+  ],
+  [
+   "MARC",
+   "Et toi, c'était quoi, ton pire « c'est simple » ?"
+  ]
+ ],
+ "jeu": [
+  "smug",
+  "whispering",
+  "restrained",
+  "casual",
+  "confused",
+  "unbothered",
+  "deadpan",
+  "enthusiastic",
+  "skeptical",
+  "confident",
+  "whispering",
+  "focused",
+  "calm",
+  "dismissive",
+  "whispering",
+  "surprised",
+  "firm",
+  "incredulous",
+  "calm",
+  "smug",
+  "whispering",
+  "confused",
+  "deadpan",
+  "panicking",
+  "amused",
+  "distressed",
+  "mocking",
+  "embarrassed",
+  "firm",
+  "hopeful",
+  "patient",
+  "calm",
+  "deadpan",
+  "amused"
+ ],
+ "dit": {
+  "17": "Mais t'as utilisé l'I-A, ça t'a rien coûté !",
+  "21": "Pourquoi mon nom, c'est « Victoreu » ?"
+ }
+}

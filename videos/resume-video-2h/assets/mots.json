@@ -1,0 +1,980 @@
+[
+{
+"i": 0,
+"text": "ARRÊTE",
+"start": 0.04,
+"end": 0.32
+},
+{
+"i": 1,
+"text": "DE",
+"start": 0.33,
+"end": 0.44
+},
+{
+"i": 2,
+"text": "REGARDER",
+"start": 0.44,
+"end": 0.9
+},
+{
+"i": 3,
+"text": "DES",
+"start": 0.9,
+"end": 1.07
+},
+{
+"i": 4,
+"text": "VIDÉOS",
+"start": 1.07,
+"end": 1.41
+},
+{
+"i": 5,
+"text": "DE",
+"start": 1.41,
+"end": 1.52
+},
+{
+"i": 6,
+"text": "2",
+"start": 1.52,
+"end": 1.75
+},
+{
+"i": 7,
+"text": "HEURES",
+"start": 1.75,
+"end": 2.03
+},
+{
+"i": 8,
+"text": "POUR",
+"start": 2.14,
+"end": 2.32
+},
+{
+"i": 9,
+"text": "RÉVISER.",
+"start": 2.32,
+"end": 2.86
+},
+{
+"i": 10,
+"text": "JULIE",
+"start": 3,
+"end": 3.29
+},
+{
+"i": 11,
+"text": "L'A",
+"start": 3.32,
+"end": 3.48
+},
+{
+"i": 12,
+"text": "FAIT :",
+"start": 3.48,
+"end": 4
+},
+{
+"i": 13,
+"text": "VEILLE",
+"start": 4,
+"end": 4.4
+},
+{
+"i": 14,
+"text": "D'EXAMEN,",
+"start": 4.4,
+"end": 4.99
+},
+{
+"i": 15,
+"text": "UNE",
+"start": 5.09,
+"end": 5.29
+},
+{
+"i": 16,
+"text": "VIDÉO",
+"start": 5.29,
+"end": 5.63
+},
+{
+"i": 17,
+"text": "DE",
+"start": 5.63,
+"end": 5.75
+},
+{
+"i": 18,
+"text": "2",
+"start": 5.76,
+"end": 6.02
+},
+{
+"i": 19,
+"text": "HEURES…",
+"start": 6.03,
+"end": 6.6
+},
+{
+"i": 20,
+"text": "ELLE",
+"start": 6.6,
+"end": 6.78
+},
+{
+"i": 21,
+"text": "DORT",
+"start": 7.05,
+"end": 7.12
+},
+{
+"i": 22,
+"text": "À",
+"start": 7.12,
+"end": 7.18
+},
+{
+"i": 23,
+"text": "LA",
+"start": 7.18,
+"end": 7.34
+},
+{
+"i": 24,
+"text": "40E",
+"start": 7.34,
+"end": 7.82
+},
+{
+"i": 25,
+"text": "MINUTE.",
+"start": 7.93,
+"end": 8.68
+},
+{
+"i": 26,
+"text": "TOM,",
+"start": 8.72,
+"end": 9.01
+},
+{
+"i": 27,
+"text": "LUI,",
+"start": 9.04,
+"end": 9.38
+},
+{
+"i": 28,
+"text": "A",
+"start": 9.38,
+"end": 9.45
+},
+{
+"i": 29,
+"text": "EU",
+"start": 9.45,
+"end": 9.59
+},
+{
+"i": 30,
+"text": "LE",
+"start": 9.59,
+"end": 9.73
+},
+{
+"i": 31,
+"text": "RÉSUMÉ",
+"start": 9.73,
+"end": 10.15
+},
+{
+"i": 32,
+"text": "EN",
+"start": 10.15,
+"end": 10.26
+},
+{
+"i": 33,
+"text": "30",
+"start": 10.3,
+"end": 10.71
+},
+{
+"i": 34,
+"text": "SECONDES.",
+"start": 10.71,
+"end": 11.28
+},
+{
+"i": 35,
+"text": "SON",
+"start": 11.32,
+"end": 11.48
+},
+{
+"i": 36,
+"text": "SECRET :",
+"start": 11.48,
+"end": 12.08
+},
+{
+"i": 37,
+"text": "GEMINI",
+"start": 12.12,
+"end": 12.61
+},
+{
+"i": 38,
+"text": "NOTEBOOK,",
+"start": 12.63,
+"end": 13.47
+},
+{
+"i": 39,
+"text": "L'OUTIL",
+"start": 13.47,
+"end": 13.9
+},
+{
+"i": 40,
+"text": "DE",
+"start": 13.9,
+"end": 14.02
+},
+{
+"i": 41,
+"text": "GOOGLE",
+"start": 14.02,
+"end": 14.38
+},
+{
+"i": 42,
+"text": "QU'ON",
+"start": 14.38,
+"end": 14.68
+},
+{
+"i": 43,
+"text": "APPELAIT",
+"start": 14.68,
+"end": 15.16
+},
+{
+"i": 44,
+"text": "NOTEBOOKLM.",
+"start": 15.16,
+"end": 15.9
+},
+{
+"i": 45,
+"text": "TU",
+"start": 16,
+"end": 16.09
+},
+{
+"i": 46,
+"text": "CRÉES",
+"start": 16.09,
+"end": 16.41
+},
+{
+"i": 47,
+"text": "UN",
+"start": 16.41,
+"end": 16.53
+},
+{
+"i": 48,
+"text": "NOTEBOOK.",
+"start": 16.54,
+"end": 17.2
+},
+{
+"i": 49,
+"text": "TU",
+"start": 17.2,
+"end": 17.31
+},
+{
+"i": 50,
+"text": "AJOUTES",
+"start": 17.31,
+"end": 17.7
+},
+{
+"i": 51,
+"text": "UNE",
+"start": 17.7,
+"end": 17.87
+},
+{
+"i": 52,
+"text": "SOURCE,",
+"start": 17.87,
+"end": 18.36
+},
+{
+"i": 53,
+"text": "TU",
+"start": 18.36,
+"end": 18.51
+},
+{
+"i": 54,
+"text": "CHOISIS",
+"start": 18.51,
+"end": 19.04
+},
+{
+"i": 55,
+"text": "YOUTUBE,",
+"start": 19.04,
+"end": 19.6
+},
+{
+"i": 56,
+"text": "ET",
+"start": 19.6,
+"end": 19.69
+},
+{
+"i": 57,
+"text": "TU",
+"start": 19.69,
+"end": 19.77
+},
+{
+"i": 58,
+"text": "COLLES",
+"start": 19.77,
+"end": 20.06
+},
+{
+"i": 59,
+"text": "LE",
+"start": 20.06,
+"end": 20.15
+},
+{
+"i": 60,
+"text": "LIEN",
+"start": 20.15,
+"end": 20.34
+},
+{
+"i": 61,
+"text": "DE",
+"start": 20.34,
+"end": 20.48
+},
+{
+"i": 62,
+"text": "LA",
+"start": 20.48,
+"end": 20.68
+},
+{
+"i": 63,
+"text": "VIDÉO.",
+"start": 20.68,
+"end": 21.2
+},
+{
+"i": 64,
+"text": "PUIS",
+"start": 21.24,
+"end": 21.48
+},
+{
+"i": 65,
+"text": "TU",
+"start": 21.48,
+"end": 21.61
+},
+{
+"i": 66,
+"text": "DEMANDES :",
+"start": 21.62,
+"end": 22.28
+},
+{
+"i": 67,
+"text": "« DONNE-MOI",
+"start": 22.28,
+"end": 22.67
+},
+{
+"i": 68,
+"text": "LES",
+"start": 22.67,
+"end": 22.78
+},
+{
+"i": 69,
+"text": "10",
+"start": 22.83,
+"end": 23.05
+},
+{
+"i": 70,
+"text": "POINTS",
+"start": 23.05,
+"end": 23.23
+},
+{
+"i": 71,
+"text": "CLÉS",
+"start": 23.33,
+"end": 23.47
+},
+{
+"i": 72,
+"text": "POUR",
+"start": 23.48,
+"end": 23.65
+},
+{
+"i": 73,
+"text": "L'EXAMEN. »",
+"start": 23.65,
+"end": 24.06
+},
+{
+"i": 74,
+"text": "LE",
+"start": 24.24,
+"end": 24.34
+},
+{
+"i": 75,
+"text": "RÉSUMÉ",
+"start": 24.34,
+"end": 24.76
+},
+{
+"i": 76,
+"text": "TOMBE,",
+"start": 24.76,
+"end": 25.11
+},
+{
+"i": 77,
+"text": "ET",
+"start": 25.11,
+"end": 25.25
+},
+{
+"i": 78,
+"text": "CHAQUE",
+"start": 25.25,
+"end": 25.67
+},
+{
+"i": 79,
+"text": "POINT",
+"start": 25.67,
+"end": 26.02
+},
+{
+"i": 80,
+"text": "RENVOIE",
+"start": 26.02,
+"end": 26.51
+},
+{
+"i": 81,
+"text": "AU",
+"start": 26.51,
+"end": 26.65
+},
+{
+"i": 82,
+"text": "PASSAGE",
+"start": 26.65,
+"end": 27.03
+},
+{
+"i": 83,
+"text": "EXACT",
+"start": 27.27,
+"end": 27.49
+},
+{
+"i": 84,
+"text": "DE",
+"start": 27.49,
+"end": 27.63
+},
+{
+"i": 85,
+"text": "LA",
+"start": 27.63,
+"end": 27.69
+},
+{
+"i": 86,
+"text": "VIDÉO.",
+"start": 27.76,
+"end": 28.4
+},
+{
+"i": 87,
+"text": "MAIS",
+"start": 28.44,
+"end": 28.67
+},
+{
+"i": 88,
+"text": "VOILÀ",
+"start": 28.67,
+"end": 29
+},
+{
+"i": 89,
+"text": "CE",
+"start": 29.01,
+"end": 29.14
+},
+{
+"i": 90,
+"text": "QUE",
+"start": 29.14,
+"end": 29.34
+},
+{
+"i": 91,
+"text": "PERSONNE",
+"start": 29.34,
+"end": 29.88
+},
+{
+"i": 92,
+"text": "NE",
+"start": 29.88,
+"end": 29.98
+},
+{
+"i": 93,
+"text": "TE",
+"start": 30.03,
+"end": 30.14
+},
+{
+"i": 94,
+"text": "DIT.",
+"start": 30.14,
+"end": 30.6
+},
+{
+"i": 95,
+"text": "IL",
+"start": 30.64,
+"end": 30.75
+},
+{
+"i": 96,
+"text": "NE",
+"start": 30.75,
+"end": 30.9
+},
+{
+"i": 97,
+"text": "REGARDE",
+"start": 30.9,
+"end": 31.44
+},
+{
+"i": 98,
+"text": "PAS",
+"start": 31.44,
+"end": 31.67
+},
+{
+"i": 99,
+"text": "LA",
+"start": 31.67,
+"end": 31.82
+},
+{
+"i": 100,
+"text": "VIDÉO :",
+"start": 31.82,
+"end": 32.4
+},
+{
+"i": 101,
+"text": "IL",
+"start": 32.4,
+"end": 32.52
+},
+{
+"i": 102,
+"text": "LIT",
+"start": 32.52,
+"end": 32.64
+},
+{
+"i": 103,
+"text": "SEULEMENT",
+"start": 32.74,
+"end": 33.24
+},
+{
+"i": 104,
+"text": "LA",
+"start": 33.24,
+"end": 33.36
+},
+{
+"i": 105,
+"text": "TRANSCRIPTION,",
+"start": 33.36,
+"end": 34.28
+},
+{
+"i": 106,
+"text": "CE",
+"start": 34.28,
+"end": 34.42
+},
+{
+"i": 107,
+"text": "QUI",
+"start": 34.69,
+"end": 34.7
+},
+{
+"i": 108,
+"text": "EST",
+"start": 34.7,
+"end": 34.95
+},
+{
+"i": 109,
+"text": "DIT.",
+"start": 34.95,
+"end": 35.46
+},
+{
+"i": 110,
+"text": "PAS",
+"start": 35.52,
+"end": 35.64
+},
+{
+"i": 111,
+"text": "DE",
+"start": 35.64,
+"end": 35.74
+},
+{
+"i": 112,
+"text": "SOUS-TITRES,",
+"start": 35.74,
+"end": 36.4
+},
+{
+"i": 113,
+"text": "MÊME",
+"start": 36.4,
+"end": 36.61
+},
+{
+"i": 114,
+"text": "AUTOMATIQUES ?",
+"start": 36.61,
+"end": 37.4
+},
+{
+"i": 115,
+"text": "PAS",
+"start": 37.44,
+"end": 37.61
+},
+{
+"i": 116,
+"text": "DE",
+"start": 37.61,
+"end": 37.73
+},
+{
+"i": 117,
+"text": "RÉSUMÉ.",
+"start": 37.76,
+"end": 38.39
+},
+{
+"i": 118,
+"text": "ET",
+"start": 38.44,
+"end": 38.575
+},
+{
+"i": 119,
+"text": "CE",
+"start": 38.575,
+"end": 38.71
+},
+{
+"i": 120,
+"text": "QUE",
+"start": 38.71,
+"end": 38.87
+},
+{
+"i": 121,
+"text": "LE",
+"start": 38.87,
+"end": 38.97
+},
+{
+"i": 122,
+"text": "PROF",
+"start": 38.97,
+"end": 39.17
+},
+{
+"i": 123,
+"text": "ÉCRIT",
+"start": 39.18,
+"end": 39.44
+},
+{
+"i": 124,
+"text": "AU",
+"start": 39.44,
+"end": 39.54
+},
+{
+"i": 125,
+"text": "TABLEAU",
+"start": 39.54,
+"end": 39.9
+},
+{
+"i": 126,
+"text": "SANS",
+"start": 39.9,
+"end": 40.11
+},
+{
+"i": 127,
+"text": "LE",
+"start": 40.11,
+"end": 40.21
+},
+{
+"i": 128,
+"text": "DIRE,",
+"start": 40.21,
+"end": 40.6
+},
+{
+"i": 129,
+"text": "IL",
+"start": 40.6,
+"end": 40.73
+},
+{
+"i": 130,
+"text": "NE",
+"start": 40.73,
+"end": 40.86
+},
+{
+"i": 131,
+"text": "LE",
+"start": 40.86,
+"end": 40.99
+},
+{
+"i": 132,
+"text": "VOIT",
+"start": 40.99,
+"end": 41.23
+},
+{
+"i": 133,
+"text": "PAS.",
+"start": 41.25,
+"end": 41.68
+},
+{
+"i": 134,
+"text": "RETIENS",
+"start": 41.72,
+"end": 42.25
+},
+{
+"i": 135,
+"text": "ÇA :",
+"start": 42.26,
+"end": 42.6
+},
+{
+"i": 136,
+"text": "L'IA",
+"start": 42.6,
+"end": 42.89
+},
+{
+"i": 137,
+"text": "RÉSUME",
+"start": 42.89,
+"end": 43.33
+},
+{
+"i": 138,
+"text": "CE",
+"start": 43.33,
+"end": 43.48
+},
+{
+"i": 139,
+"text": "QUI",
+"start": 43.48,
+"end": 43.7
+},
+{
+"i": 140,
+"text": "EST",
+"start": 43.7,
+"end": 43.91
+},
+{
+"i": 141,
+"text": "DIT,",
+"start": 43.92,
+"end": 44.29
+},
+{
+"i": 142,
+"text": "PAS",
+"start": 44.29,
+"end": 44.5
+},
+{
+"i": 143,
+"text": "CE",
+"start": 44.51,
+"end": 44.54
+},
+{
+"i": 144,
+"text": "QUI",
+"start": 44.75,
+"end": 44.88
+},
+{
+"i": 145,
+"text": "EST",
+"start": 44.88,
+"end": 45.1
+},
+{
+"i": 146,
+"text": "MONTRÉ.",
+"start": 45.1,
+"end": 45.84
+},
+{
+"i": 147,
+"text": "ET",
+"start": 45.88,
+"end": 45.94
+},
+{
+"i": 148,
+"text": "TOI,",
+"start": 45.94,
+"end": 46.17
+},
+{
+"i": 149,
+"text": "C'EST",
+"start": 46.2,
+"end": 46.46
+},
+{
+"i": 150,
+"text": "QUOI",
+"start": 46.46,
+"end": 46.67
+},
+{
+"i": 151,
+"text": "LA",
+"start": 46.67,
+"end": 46.77
+},
+{
+"i": 152,
+"text": "VIDÉO",
+"start": 46.77,
+"end": 47.04
+},
+{
+"i": 153,
+"text": "LA",
+"start": 47.04,
+"end": 47.14
+},
+{
+"i": 154,
+"text": "PLUS",
+"start": 47.14,
+"end": 47.34
+},
+{
+"i": 155,
+"text": "LONGUE",
+"start": 47.35,
+"end": 47.67
+},
+{
+"i": 156,
+"text": "QUE",
+"start": 47.67,
+"end": 47.83
+},
+{
+"i": 157,
+"text": "TU",
+"start": 47.83,
+"end": 47.87
+},
+{
+"i": 158,
+"text": "AS",
+"start": 47.97,
+"end": 48.03
+},
+{
+"i": 159,
+"text": "DÛ",
+"start": 48.03,
+"end": 48.13
+},
+{
+"i": 160,
+"text": "REGARDER",
+"start": 48.13,
+"end": 48.56
+},
+{
+"i": 161,
+"text": "POUR",
+"start": 48.56,
+"end": 48.7
+},
+{
+"i": 162,
+"text": "RÉVISER ?",
+"start": 48.87,
+"end": 49.33
+}
+]
