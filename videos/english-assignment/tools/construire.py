@@ -15,23 +15,44 @@ def r(x):
     return round(float(x), 3)
 
 
-# corrections de la transcription automatique (index des mots -> texte ; "" = mot fusionné avec le précédent)
-CORR = {12: "Actuarial", 15: "UFHB.", 16: "", 40: "Actuarial", 80: "doors",
-        85: "best", 86: "and", 87: "worst", 88: "", 93: "holidays.", 101: "Grand-Bassam", 115: "laughed",
-        141: "palu,", 142: "", 240: "Conclusion.", 241: "To", 242: "conclude,", 243: "English", 244: "is", 245: "a", 246: "key",
-        247: "for my", 248: "", 249: "future."}
-MOTS = []
-for i, (s, e, w, p) in enumerate(W):
-    t = CORR.get(i, w.strip())
-    if t == "":
-        MOTS[-1][1] = e
-        continue
-    MOTS.append([s, e, t, i])
+# sous-titres = script de l'utilisateur, mot pour mot ; temps pris sur la transcription (alignement difflib)
+import difflib, re, sys
+SANS_FOND = "--sans-fond" in sys.argv
+SCRIPT = """Hello, my name is Prince Koffi. I'm a Master 2 student in Actuarial Science at UFHB. Today, I will answer three questions.
+Question 1: Importance of English for your future career.
+English is very important for my career. In actuarial science, most books, articles and software are in English. I also want to study abroad one day, so I need a good English level. And today, almost all resources on the internet are in English. So English opens many doors for me.
+Question 2: Best or/and worst experience during your last holidays?
+My best experience was a trip to Grand-Bassam with my friends. We went to the beach, we ate grilled fish, and we laughed a lot. It was a very relaxing day after a hard year.
+My worst experience was when I got sick for one week. I had malaria, so I stayed at home and I could not do anything. It was boring and difficult. But it taught me to take care of my health.
+Identify your mistakes in learning English.
+First, my mistakes. I always translate from French in my head, so I speak slowly. Also, I was shy and afraid to make mistakes, so I did not speak enough.
+Now, my tips to boost my English. Listen to English every day, with music, videos or podcasts. Watch movies with English subtitles. Repeat sentences out loud. And speak without fear, because mistakes help us learn.
+To conclude, English is a key for my future. Thank you for watching!"""
+norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower().replace("one", "1").replace("two", "2").replace("three", "3") if x.lower() in ("one,", "one", "two,", "two") else x.lower())
+SW = SCRIPT.split()
+TW = [w[2].strip() for w in W]
+sm = difflib.SequenceMatcher(None, [norm(x) for x in SW], [norm(x) for x in TW], autojunk=False)
+tps = [None] * len(SW)
+for blk in sm.get_matching_blocks():
+    for k in range(blk.size):
+        tps[blk.a + k] = (W[blk.b + k][0], W[blk.b + k][1])
+# mots non reconnus : remplacements 1 pour 1 dans les blocs "replace", sinon interpolation
+for op, a1, a2, b1, b2 in sm.get_opcodes():
+    if op == "replace" and a2 > a1:
+        t0, t1 = W[b1][0], W[b2 - 1][1]
+        for k in range(a1, a2):
+            tps[k] = (t0 + (t1 - t0) * (k - a1) / (a2 - a1), t0 + (t1 - t0) * (k - a1 + 1) / (a2 - a1))
+for k in range(len(SW)):
+    if tps[k] is None:
+        g = next((tps[j][1] for j in range(k - 1, -1, -1) if tps[j]), 0)
+        d = next((tps[j][0] for j in range(k + 1, len(SW)) if tps[j]), g + 0.3)
+        tps[k] = (g, max(g + 0.05, d))
+MOTS = [[tps[k][0], tps[k][1], SW[k]] for k in range(len(SW))]
 # phrases : coupe à la ponctuation ou à 5 mots
 PHR, cur = [], []
 for m in MOTS:
     cur.append(m)
-    if m[2][-1] in ".,?!" or len(cur) >= 5:
+    if m[2][-1] in ".,?!:" or len(cur) >= 5:
         PHR.append(cur); cur = []
 if cur:
     PHR.append(cur)
@@ -42,9 +63,9 @@ H.append(f'<video id="vid" src="assets/montage.mp4" data-start="0" data-duration
 H.append('<div class="degrade-haut"></div><div class="degrade-bas"></div>')
 
 # questions : (index du 1er mot, index du dernier mot lu, numéro, texte)
-QUESTIONS = [(23, 31, "QUESTION 1", "Importance of English for your future career"),
-             (83, 93, "QUESTION 2", "Best and worst experience during your last holidays"),
-             (169, 174, "QUESTION 3", "Your mistakes in learning English and the best tips to boost your English")]
+QUESTIONS = [(23, 31, "QUESTION 1", "Importance of English for your future career."),
+             (83, 93, "QUESTION 2", "Best or/and worst experience during your last holidays?"),
+             (169, 174, "QUESTION 3", "Identify your mistakes in learning English and give the best strategy or tips to boost your English.")]
 T = lambda i: W[i][0]
 TE = lambda i: W[i][1]
 # bandeau du haut (intro puis questions)
@@ -61,7 +82,7 @@ for k, (t0, t1, a, b) in enumerate(BANDEAUX):
 # écran de titre pendant la lecture de chaque question
 for k, (a, b, num, txt) in enumerate(QUESTIONS):
     t0, t1 = T(a) - 0.15, TE(b) + 0.3
-    H.append(f'<div class="ecran" id="ec{k}"><div class="ec-num">{num}</div><div class="ec-txt">{escape(txt)}</div></div>')
+    H.append(f'<div class="ecran" id="ec{k}"><div class="ec-num">{num}</div><div class="ec-txt{" long" if len(txt) > 70 else ""}">{escape(txt)}</div></div>')
     J.append(f'tl.fromTo("#ec{k}", {{ opacity: 0, scale: 0.85, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }}, {r(t0)});')
     J.append(f'tl.to("#ec{k}", {{ opacity: 0, scale: 0.6, y: -520, duration: 0.35, ease: "power3.in" }}, {r(t1 - 0.35)});')
     J.append(f'tl.fromTo("#vid", {{ scale: 1 }}, {{ scale: 1.06, duration: 0.5, ease: "power2.out", immediateRender: false }}, {r(t0)});')
@@ -102,5 +123,7 @@ window.__timelines["main"] = tl;
 </script>
 </body></html>
 '''
+if SANS_FOND:
+    page = page.replace('<div id="root"', '<div id="root" class="sans-fond"')
 (ICI / "index.html").write_text(page)
 print("ok", len(PHR), "phrases")

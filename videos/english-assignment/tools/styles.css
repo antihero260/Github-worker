@@ -20,3 +20,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .st { position: absolute; left: 60px; right: 60px; top: 1400px; display: flex; justify-content: center; opacity: 0; }
 .st-in { display: inline-block; max-width: 960px; padding: 18px 30px 22px; border-radius: 22px; background: rgba(0,0,0,0.78);
   font-weight: 800; font-size: 60px; line-height: 1.22; color: #FFFFFF; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.ecran .ec-txt.long { font-size: 46px; }
+.sans-fond .st-in { background: none; box-shadow: none; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+  text-shadow: 0 4px 14px rgba(0,0,0,0.9), 0 0 4px #000; }
